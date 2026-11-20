@@ -8,7 +8,7 @@ import { TENSES } from './tense-data';
   standalone: true,
   imports: [RouterLink, TenseTimelineComponent],
   template: `
-    <main class="min-h-screen bg-[#F7F5F0] px-4 py-6 text-[#344C4B] sm:px-6 sm:py-10 lg:px-10"><div class="mx-auto max-w-5xl">
+    <main class="min-h-screen bg-[#F7F5F0] px-5 py-8 text-[#4B5B5B] sm:px-8 sm:py-12"><div [class]="tense()?.slug === 'present-simple' ? 'mx-auto max-w-5xl' : 'mx-auto max-w-3xl'">
       <a routerLink="/2-bac/tenses" class="inline-flex min-h-11 items-center font-semibold text-[#0A6B6B] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">← All tenses</a>
       @if (tense(); as item) {
         @if (item.slug === 'present-simple') {
