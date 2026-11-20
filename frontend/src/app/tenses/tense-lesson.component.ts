@@ -1,0 +1,105 @@
+import { Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TenseTimelineComponent } from './tense-timeline.component';
+import { TENSES } from './tense-data';
+
+@Component({
+  selector: 'app-tense-lesson',
+  standalone: true,
+  imports: [RouterLink, TenseTimelineComponent],
+  template: `
+    <main class="min-h-screen bg-[#F7F5F0] px-4 py-6 text-[#344C4B] sm:px-6 sm:py-10 lg:px-10"><div class="mx-auto max-w-5xl">
+      <a routerLink="/2-bac/tenses" class="inline-flex min-h-11 items-center font-semibold text-[#0A6B6B] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">← All tenses</a>
+      @if (tense(); as item) {
+        @if (item.slug === 'present-simple') {
+          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
+            <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Present Simple</h1>
+            <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">You already use this tense every single day. You just don't know its name.</p>
+          </header>
+
+          <nav aria-label="Lesson sections" class="sticky top-0 z-10 -mx-4 mt-5 overflow-x-auto border-y border-[#E1E6E3] bg-[#F7F5F0]/95 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:px-3">
+            <ul class="flex min-w-max gap-2 text-sm font-semibold">
+              <li><a href="#timeline" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Timeline</a></li>
+              <li><a href="#three-uses" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Three uses</a></li>
+              <li><a href="#form-table" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Form</a></li>
+              <li><a href="#common-mistakes" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Common mistakes</a></li>
+              <li><a href="#quick-check" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Quick Check</a></li>
+              <li><a href="#signal-words" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Signal words</a></li>
+            </ul>
+          </nav>
+
+          <section id="timeline" aria-labelledby="timeline-title" class="scroll-mt-24 mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">01 · Habits &amp; routines</p>
+            <h2 id="timeline-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">The same action, day after day</h2>
+            <app-tense-timeline mode="repeated" class="mt-5 block" />
+          </section>
+
+          <!-- No timeline for facts/schedules on purpose — do not add one for visual consistency. -->
+          <section id="three-uses" aria-labelledby="uses-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">02 · When we use it</p>
+            <h2 id="uses-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Three uses</h2>
+            <div class="mt-4 overflow-x-auto rounded-xl border border-[#DDE6E1]">
+              <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+                <caption class="sr-only">Three uses of the Present Simple, with examples and whether a timeline helps.</caption>
+                <thead class="bg-[#F1F8F6] text-[#0B3B3B]"><tr><th scope="col" class="p-4 font-extrabold">Use</th><th scope="col" class="p-4 font-extrabold">Rule</th><th scope="col" class="p-4 font-extrabold">Example</th><th scope="col" class="p-4 font-extrabold">Timeline</th></tr></thead>
+                <tbody class="divide-y divide-[#E5E7E5]">
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Habits &amp; routines</th><td class="p-4 leading-6">Things you do again and again</td><td class="p-4 font-semibold text-[#173E3D]">I wake up at 7.</td><td class="p-4"><span class="font-extrabold text-[#176346]">YES</span> <span class="text-[#536361]">(the timeline above)</span></td></tr>
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Facts &amp; general truths</th><td class="p-4 leading-6">Things that are always true</td><td class="p-4 font-semibold text-[#173E3D]">Water boils at 100°C.</td><td class="p-4"><span class="font-extrabold text-[#536361]">NO</span></td></tr>
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Schedules &amp; timetables</th><td class="p-4 leading-6">Fixed times, even in the future</td><td class="p-4 font-semibold text-[#173E3D]">The train leaves at 6.</td><td class="p-4"><span class="font-extrabold text-[#536361]">NO</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="form-table" aria-labelledby="form-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">03 · How to form it</p>
+            <h2 id="form-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Affirmative, negative, and questions</h2>
+            <div class="mt-4 overflow-x-auto rounded-xl border border-[#DDE6E1]">
+              <table class="w-full min-w-[600px] border-collapse text-left text-sm">
+                <caption class="sr-only">Present Simple forms for I, you, we, they, he, she, and it.</caption>
+                <thead class="bg-[#F1F8F6] text-[#0B3B3B]"><tr><th scope="col" class="p-4 font-extrabold">Subject</th><th scope="col" class="p-4 font-extrabold">Affirmative</th><th scope="col" class="p-4 font-extrabold">Negative</th><th scope="col" class="p-4 font-extrabold">Question</th></tr></thead>
+                <tbody class="divide-y divide-[#E5E7E5]"><tr><th scope="row" class="p-4 font-bold text-[#173E3D]">I/you/we/they</th><td class="p-4">I work</td><td class="p-4">I don't work</td><td class="p-4">Do I work?</td></tr><tr class="bg-[#FFFAEF]"><th scope="row" class="p-4 font-bold text-[#173E3D]">he/she/it</th><td class="p-4 font-bold text-[#805300]">He works</td><td class="p-4">He doesn't work</td><td class="p-4">Does he work?</td></tr></tbody>
+              </table>
+            </div>
+            <aside class="mt-5 rounded-xl border-l-4 border-[#F5A623] bg-[#FFF7E8] p-4 text-sm leading-6 text-[#71420C]" aria-label="Third-person s rule">
+              <p><strong>The -s rule:</strong> with he/she/it the verb takes -s. In negatives/questions the -s moves to does and the main verb goes back to base form: He doesn't work (not 'doesn't works').</p>
+            </aside>
+          </section>
+
+          <section id="common-mistakes" aria-labelledby="mistakes-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">04 · Check the form</p>
+            <h2 id="mistakes-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Common mistakes</h2>
+            <ul class="mt-4 grid gap-3">
+              <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">He go to school.</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">He goes to school.</span><span class="sr-only">Correct form:</span></li>
+              <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">She don't like tea.</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">She doesn't like tea.</span><span class="sr-only">Correct form:</span></li>
+              <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">Do he play football?</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">Does he play football?</span><span class="sr-only">Correct form:</span></li>
+            </ul>
+          </section>
+
+          <section id="quick-check" aria-labelledby="quick-check-title" aria-disabled="true" class="scroll-mt-24 mt-5 rounded-2xl border border-dashed border-[#C9D1CF] bg-[#F1F3F1] p-5 sm:p-6">
+            <h2 id="quick-check-title" class="font-display text-xl font-extrabold text-[#445553]">Quick Check</h2>
+            <p class="mt-2 text-sm text-[#536361]">Coming soon.</p>
+          </section>
+
+          <section id="signal-words" aria-labelledby="signal-words-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">05 · Words to notice</p>
+            <h2 id="signal-words-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Signal words</h2>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Common Present Simple signal words">
+              @for (word of signalWords; track word) { <li class="rounded-full border border-[#D5E5DE] bg-[#F1F8F5] px-4 py-2 text-sm font-bold text-[#075B5B]">{{ word }}</li> }
+            </ul>
+          </section>
+        } @else {
+          <article class="mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-6 shadow-sm sm:p-8"><p class="text-xs font-bold uppercase tracking-[.18em] text-[#0A6B6B]">{{ item.time }} · {{ item.aspect }}</p><h1 class="font-display mt-2 text-3xl font-extrabold text-[#0B3B3B] sm:text-4xl">{{ item.title }}</h1><p class="mt-4 leading-7">This lesson is coming soon. You can try a quick practice question while we prepare the full explanation.</p><a [routerLink]="['/2-bac/tenses', item.slug, 'practice']" class="mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#0A6B6B] px-5 font-bold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Practice {{ item.title }} <span aria-hidden="true" class="ml-2">→</span></a></article>
+        }
+      } @else {
+        <section class="mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-6" role="alert"><h1 class="font-display text-2xl font-extrabold text-[#0B3B3B]">Tense not found</h1><p class="mt-2">Choose one of the 12 tenses to continue.</p><a routerLink="/2-bac/tenses" class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#0A6B6B] underline">Browse tenses</a></section>
+      }
+    </div></main>
+  `,
+})
+export class TenseLessonComponent {
+  readonly slug = input.required<string>();
+  protected readonly signalWords = ['always', 'usually', 'often', 'sometimes', 'never', 'every day', 'on Mondays'];
+  protected readonly tense = computed(() => TENSES.find((item) => item.slug === this.slug()) ?? null);
+}
