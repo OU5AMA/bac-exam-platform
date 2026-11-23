@@ -188,6 +188,21 @@ export const routes: Routes = [
     title: 'National Exam Prep · 9issemi',
   },
   {
+    path: '2-bac/tenses',
+    loadComponent: () => import('./tenses/tenses-list.component').then((m) => m.TensesListComponent),
+    title: 'English Tenses · 2 Bac · 9issemi',
+  },
+  {
+    path: '2-bac/tenses/:slug/practice',
+    loadComponent: () => import('./tenses/tense-practice.component').then((m) => m.TensePracticeComponent),
+    title: 'Tense Practice · 9issemi',
+  },
+  {
+    path: '2-bac/tenses/:slug',
+    loadComponent: () => import('./tenses/tense-lesson.component').then((m) => m.TenseLessonComponent),
+    title: 'Tense Lesson · 9issemi',
+  },
+  {
     path: '2-bac/reading',
     loadComponent: () => import('./reading/reading-list.component').then((m) => m.ReadingListComponent),
     title: 'Reading Practice · 2 Bac · 9issemi',
