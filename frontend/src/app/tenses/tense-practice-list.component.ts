@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
@@ -86,9 +86,17 @@ export class TensePracticeListComponent {
         this.exercises.set(response.exercises ?? []);
         this.loading.set(false);
       },
-      error: () => {
+      error: (error: HttpErrorResponse) => {
         this.exercises.set([]);
-        this.error.set('Please check your connection and try again.');
+        console.error('Could not load tense practice sets.', {
+          slug,
+          status: error.status,
+          url: error.url,
+          message: error.message,
+        });
+        this.error.set(error.status
+          ? `The practice service returned HTTP ${error.status}. Please try again later.`
+          : 'The practice service could not be reached. Check your connection and try again.');
         this.loading.set(false);
       },
     });
