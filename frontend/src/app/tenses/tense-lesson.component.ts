@@ -77,9 +77,10 @@ import { TENSES } from './tense-data';
             </ul>
           </section>
 
-          <section id="quick-check" aria-labelledby="quick-check-title" aria-disabled="true" class="scroll-mt-24 mt-5 rounded-2xl border border-dashed border-[#C9D1CF] bg-[#F1F3F1] p-5 sm:p-6">
+          <section id="quick-check" aria-labelledby="quick-check-title" class="scroll-mt-24 mt-5 rounded-2xl border border-dashed border-[#C9D1CF] bg-[#F1F3F1] p-5 sm:p-6">
             <h2 id="quick-check-title" class="font-display text-xl font-extrabold text-[#445553]">Quick Check</h2>
-            <p class="mt-2 text-sm text-[#536361]">Coming soon.</p>
+            <p class="mt-2 text-sm text-[#536361]">Choose a Present Simple practice set.</p>
+            <a routerLink="/2-bac/tenses/present-simple/practice" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#0A6B6B] px-4 font-bold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Browse practice sets <span aria-hidden="true" class="ml-2">→</span></a>
           </section>
 
           <section id="signal-words" aria-labelledby="signal-words-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">

@@ -156,6 +156,45 @@ public class GrammarExercisesController {
         return result;
     }
 
+    @GetMapping("/practice/{topicSlug}/exercises")
+    public Map<String, Object> listPracticeExercises(@PathVariable String topicSlug) {
+        validateTenseSlug(topicSlug);
+        List<Map<String, Object>> exercises = jdbc.query("""
+            SELECT exercise_id, COUNT(*) AS question_count
+            FROM grammar_questions
+            WHERE topic_slug = ? AND active = TRUE AND exercise_id IS NOT NULL
+            GROUP BY exercise_id
+            ORDER BY exercise_id
+            """, (rs, row) -> {
+                String exerciseId = rs.getString("exercise_id");
+                Map<String, Object> exercise = new LinkedHashMap<>();
+                exercise.put("exerciseId", exerciseId);
+                exercise.put("title", exerciseTitle(exerciseId));
+                exercise.put("questionCount", rs.getLong("question_count"));
+                return exercise;
+            }, topicSlug);
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("topicSlug", topicSlug);
+        result.put("exercises", exercises);
+        return result;
+    }
+
+    private String exerciseTitle(String exerciseId) {
+        Map<String, String> labels = Map.of(
+            "aff", "Affirmative",
+            "neg", "Negative",
+            "all", "All Forms",
+            "fi", "Fill-in",
+            "mc", "Multiple Choice"
+        );
+        return java.util.Arrays.stream(exerciseId.split("-"))
+            .filter(part -> !part.equals("ps"))
+            .map(part -> labels.getOrDefault(part, part.substring(0, 1).toUpperCase(Locale.ROOT) + part.substring(1)))
+            .reduce((left, right) -> left + " " + right)
+            .orElse(exerciseId);
+    }
+
     private void validateTenseSlug(String slug) {
         if (slug == null || !slug.matches("[a-z0-9]+(?:-[a-z0-9]+)*")) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid tense slug");

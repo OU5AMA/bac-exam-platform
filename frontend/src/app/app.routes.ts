@@ -194,8 +194,13 @@ export const routes: Routes = [
   },
   {
     path: '2-bac/tenses/:slug/practice',
-    loadComponent: () => import('./tenses/tense-practice.component').then((m) => m.TensePracticeComponent),
-    title: 'Tense Practice · 9issemi',
+    loadComponent: () => import('./tenses/tense-practice-list.component').then((m) => m.TensePracticeListComponent),
+    title: 'Tense Practice Sets · 9issemi',
+  },
+  {
+    path: '2-bac/tenses/:slug/practice/:exerciseId',
+    loadComponent: () => import('./tenses/tense-exercise-placeholder.component').then((m) => m.TenseExercisePlaceholderComponent),
+    title: 'Tense Exercise · 9issemi',
   },
   {
     path: '2-bac/tenses/:slug',
