@@ -199,7 +199,7 @@ export const routes: Routes = [
   },
   {
     path: '2-bac/tenses/:slug/practice/:exerciseId',
-    loadComponent: () => import('./tenses/tense-exercise-fill-in.component').then((m) => m.TenseExerciseFillInComponent),
+    loadComponent: () => import('./tenses/tense-exercise.component').then((m) => m.TenseExerciseComponent),
     title: 'Tense Exercise · 9issemi',
   },
   {
