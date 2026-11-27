@@ -180,6 +180,143 @@ public class GrammarExercisesController {
         return result;
     }
 
+    @GetMapping("/practice/exercises/{exerciseId}")
+    public Map<String, Object> practiceExercise(@PathVariable String exerciseId) {
+        validateExerciseId(exerciseId);
+        List<Map<String, Object>> questions = jdbc.query("""
+            SELECT id, prompt, question_type, choices::text AS choices, difficulty
+            FROM grammar_questions
+            WHERE exercise_id = ? AND active = TRUE
+            ORDER BY id
+            """, (rs, row) -> {
+                try {
+                    Map<String, Object> question = new LinkedHashMap<>();
+                    question.put("id", rs.getString("id"));
+                    question.put("prompt", rs.getString("prompt"));
+                    question.put("question_type", rs.getString("question_type"));
+                    String choices = rs.getString("choices");
+                    question.put("choices", choices == null ? null : objectMapper.readValue(choices, Object.class));
+                    question.put("difficulty", rs.getString("difficulty"));
+                    return question;
+                } catch (Exception exception) {
+                    throw new IllegalStateException("Could not read practice question", exception);
+                }
+            }, exerciseId);
+
+        if (questions.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Exercise not found");
+        }
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("exerciseId", exerciseId);
+        result.put("questions", questions);
+        return result;
+    }
+
+    @PostMapping("/practice/check")
+    public Map<String, Object> checkPracticeAnswer(@RequestBody Map<String, Object> request) {
+        String exerciseId = requiredRequestString(request, "exerciseId");
+        String questionId = requiredRequestString(request, "questionId");
+        String answer = requiredRequestString(request, "answer");
+        validateExerciseId(exerciseId);
+
+        List<PracticeQuestionAnswer> questions = practiceAnswerKey(exerciseId, questionId);
+        if (questions.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Question not found in this exercise");
+        }
+        PracticeQuestionAnswer question = questions.getFirst();
+        List<String> accepted = acceptedWithCanonical(question);
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("questionId", question.id());
+        result.put("correct", matches(answer, accepted));
+        result.put("canonicalAnswer", question.correctAnswer());
+        result.put("explanation", question.explanation());
+        return result;
+    }
+
+    @PostMapping("/practice/exercises/{exerciseId}/submit")
+    public Map<String, Object> submitPracticeExercise(@PathVariable String exerciseId,
+            @RequestBody Map<String, Object> request) {
+        validateExerciseId(exerciseId);
+        Map<String, Object> answers = stringKeyMap(request.get("answers"));
+        List<PracticeQuestionAnswer> questions = practiceAnswerKey(exerciseId, null);
+        if (questions.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Exercise not found");
+        }
+
+        Map<String, PracticeQuestionAnswer> questionsById = new HashMap<>();
+        questions.forEach(question -> questionsById.put(question.id(), question));
+        if (answers.size() != questionsById.size() || !questionsById.keySet().containsAll(answers.keySet())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Submit one answer for every question in this exercise");
+        }
+
+        List<Map<String, Object>> feedback = new ArrayList<>();
+        int score = 0;
+        for (PracticeQuestionAnswer question : questions) {
+            boolean correct = matches(String.valueOf(answers.get(question.id())), acceptedWithCanonical(question));
+            if (correct) score++;
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("questionId", question.id());
+            item.put("correct", correct);
+            item.put("canonicalAnswer", question.correctAnswer());
+            item.put("explanation", question.explanation());
+            feedback.add(item);
+        }
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("exerciseId", exerciseId);
+        result.put("score", score);
+        result.put("maxScore", questions.size());
+        result.put("feedback", feedback);
+        return result;
+    }
+
+    private List<PracticeQuestionAnswer> practiceAnswerKey(String exerciseId, String questionId) {
+        String sql = """
+            SELECT id, correct_answer, accepted_answers::text AS accepted_answers, explanation
+            FROM grammar_questions
+            WHERE exercise_id = ? AND active = TRUE
+            """ + (questionId == null ? " ORDER BY id" : " AND id = ?");
+        return jdbc.query(sql, (rs, row) -> {
+            try {
+                List<String> acceptedAnswers = objectMapper.readValue(rs.getString("accepted_answers"),
+                    objectMapper.getTypeFactory().constructCollectionType(List.class, String.class));
+                return new PracticeQuestionAnswer(
+                    rs.getString("id"),
+                    rs.getString("correct_answer"),
+                    acceptedAnswers,
+                    rs.getString("explanation")
+                );
+            } catch (Exception exception) {
+                throw new IllegalStateException("Could not read practice answer key", exception);
+            }
+        }, questionId == null ? new Object[] { exerciseId } : new Object[] { exerciseId, questionId });
+    }
+
+    private List<String> acceptedWithCanonical(PracticeQuestionAnswer question) {
+        List<String> accepted = new ArrayList<>(question.acceptedAnswers());
+        if (accepted.stream().noneMatch(answer -> normalize(answer).equals(normalize(question.correctAnswer())))) {
+            accepted.add(question.correctAnswer());
+        }
+        return accepted;
+    }
+
+    private String requiredRequestString(Map<String, Object> request, String key) {
+        Object value = request.get(key);
+        if (!(value instanceof String text) || text.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, key + " is required");
+        }
+        return text;
+    }
+
+    private void validateExerciseId(String exerciseId) {
+        if (exerciseId == null || !exerciseId.matches("[a-z0-9]+(?:-[a-z0-9]+)*")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid exercise id");
+        }
+    }
+
+    private record PracticeQuestionAnswer(String id, String correctAnswer, List<String> acceptedAnswers,
+            String explanation) {}
+
     private String exerciseTitle(String exerciseId) {
         Map<String, String> labels = Map.of(
             "aff", "Affirmative",

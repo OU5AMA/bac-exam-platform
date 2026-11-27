@@ -82,6 +82,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/vocabulary/unit/*").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/grammar/unit/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/grammar/practice/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/grammar/practice/check",
+                                "/api/grammar/practice/exercises/*/submit").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/grammar/exercises/*/grade").permitAll()
                         .requestMatchers("/actuator/health").permitAll()
                         .requestMatchers("/oauth2/**", "/login/oauth2/**").permitAll()
