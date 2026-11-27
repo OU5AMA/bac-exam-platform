@@ -235,3 +235,13 @@ app-tense-timeline .ongoing-until-past-pulse-three { left: 70%; animation-delay:
   app-tense-timeline .ongoing-until-past-line,
   app-tense-timeline .ongoing-until-past-pulse { animation: none; opacity: 1; transform: none; }
 }
+
+/* Scoped to the Future Simple timeline variant. */
+app-tense-timeline .future-point-track { position: relative; height: 1.5rem; margin: .7rem 0 0; }
+app-tense-timeline .future-point-line { position: absolute; top: .6rem; left: 5%; right: 10%; height: 2px; background: #91B8A8; }
+app-tense-timeline .future-point-now-line { position: absolute; z-index: 1; top: .08rem; left: 5%; height: 1.15rem; border-left: 2px solid #0B3B3B; }
+app-tense-timeline .future-point-dot { position: absolute; z-index: 2; top: .2rem; right: 9%; width: .85rem; height: .85rem; border: 2px solid #fff; border-radius: 50%; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; animation: future-point-arrive 2.4s ease-in-out infinite; }
+@keyframes future-point-arrive { 0%, 100% { transform: scale(.88); box-shadow: 0 0 0 2px #C96C13, 0 0 0 0 rgba(245, 166, 35, 0); } 50% { transform: scale(1.12); box-shadow: 0 0 0 2px #C96C13, 0 0 0 .45rem rgba(245, 166, 35, .2); } }
+@media (prefers-reduced-motion: reduce) {
+  app-tense-timeline .future-point-dot { animation: none; transform: none; }
+}
