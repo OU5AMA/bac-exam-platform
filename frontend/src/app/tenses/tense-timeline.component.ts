@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export type TenseTimelineMode = 'repeated' | 'completed';
+export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing';
 
 @Component({
   selector: 'app-tense-timeline',
@@ -29,7 +29,7 @@ export type TenseTimelineMode = 'repeated' | 'completed';
           </li>
         </ol>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Same action. Again and again. That's a habit.</figcaption>
-      } @else {
+      } @else if (mode() === 'completed') {
         <div class="completed-timeline relative mt-2" role="img" aria-label="An action happened in the past, finished, and is separate from now">
           <div class="completed-line" aria-hidden="true"></div>
           <div class="completed-marker" aria-hidden="true"><span class="completed-dot"></span><span class="completion-ring"></span></div>
@@ -37,6 +37,15 @@ export type TenseTimelineMode = 'repeated' | 'completed';
           <p class="mb-0 mt-4 max-w-xs text-sm font-semibold leading-5 text-[#173E3D]">The action happened and finished before now.</p>
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">A finished action in the past.</figcaption>
+      } @else {
+        <div class="ongoing-timeline relative mt-2" role="img" aria-label="An action began earlier and is still happening now">
+          <div class="ongoing-base" aria-hidden="true"></div>
+          <div class="ongoing-span" aria-hidden="true"></div>
+          <span class="ongoing-pulse" aria-hidden="true"></span>
+          <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Earlier</span><span>Now</span></div>
+          <p class="mb-0 mt-4 max-w-xs text-sm font-semibold leading-5 text-[#173E3D]">The action continues through the present moment.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Still in progress now.</figcaption>
       }
     </figure>
   `,
@@ -66,9 +75,22 @@ export type TenseTimelineMode = 'repeated' | 'completed';
       24% { opacity: 1; transform: scale(1.35); }
       40%, 100% { opacity: 1; transform: scale(.75); }
     }
+    .ongoing-timeline { min-height: 7rem; padding-top: .25rem; }
+    .ongoing-base { position: absolute; top: 1.35rem; left: .25rem; right: .25rem; height: .25rem; border-radius: 9999px; background: #D4E5DE; }
+    .ongoing-span { position: absolute; top: 1.35rem; left: 10%; width: 68%; height: .25rem; border-radius: 9999px; background: #0A6B6B; transform-origin: left center; animation: ongoing-stretch 2.4s ease-in-out infinite; }
+    .ongoing-pulse { position: absolute; z-index: 1; top: 1.05rem; left: 77%; width: .85rem; height: .85rem; border-radius: 9999px; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; animation: ongoing-pulse 1.8s ease-in-out infinite; }
+    @keyframes ongoing-stretch {
+      0%, 100% { transform: scaleX(.84); opacity: .82; }
+      50% { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes ongoing-pulse {
+      0%, 100% { box-shadow: 0 0 0 2px #C96C13, 0 0 0 0 rgba(10, 107, 107, 0); }
+      50% { box-shadow: 0 0 0 2px #C96C13, 0 0 0 .55rem rgba(10, 107, 107, .2); }
+    }
     @media (prefers-reduced-motion: reduce) {
       .timeline-dot { animation: none; opacity: 1; transform: none; }
       .completed-dot, .completion-ring { animation: none; opacity: 1; transform: none; }
+      .ongoing-span, .ongoing-pulse { animation: none; opacity: 1; transform: none; }
     }
   `],
 })
