@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing';
+export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present';
 export type TenseTimelineTimeframe = 'present' | 'past';
 
 @Component({
@@ -38,6 +38,18 @@ export type TenseTimelineTimeframe = 'present' | 'past';
           <p class="mb-0 mt-4 max-w-xs text-sm font-semibold leading-5 text-[#173E3D]">The action happened and finished before now.</p>
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">A finished action in the past.</figcaption>
+      } @else if (mode() === 'past_to_present') {
+        <div class="past-to-present-timeline relative mt-2" role="img" aria-label="An action started in the past and connects to the present">
+          <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Past</span><span>Now</span></div>
+          <div class="connection-track" aria-hidden="true">
+            <span class="connection-origin"></span>
+            <span class="connection-bar"></span>
+            <span class="connection-arrow">→</span>
+            <span class="connection-now-line"></span>
+          </div>
+          <p class="mb-0 mt-4 text-sm font-semibold leading-5 text-[#173E3D]">The action began earlier and connects to now.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Past action. Present connection.</figcaption>
       } @else if (timeframe() === 'past') {
         <div class="past-ongoing-timeline mt-2" role="img" aria-label="An action was in progress at 7 pm when another action happened at 8 pm">
           <div class="grid grid-cols-3 items-end text-center text-xs font-bold text-[#173E3D] sm:text-sm">
@@ -106,11 +118,19 @@ export type TenseTimelineTimeframe = 'present' | 'past';
       0%, 100% { transform: scaleX(.88); opacity: .86; }
       50% { transform: scaleX(1); opacity: 1; }
     }
+    .past-to-present-timeline { min-height: 7rem; }
+    .connection-track { position: relative; height: 1.25rem; margin-top: 1rem; }
+    .connection-origin { position: absolute; z-index: 1; top: .2rem; left: 8%; width: .8rem; height: .8rem; border: 2px solid #fff; border-radius: 9999px; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; }
+    .connection-bar { position: absolute; top: .46rem; left: 8%; right: 10%; height: .25rem; border-radius: 9999px; background: #0A6B6B; }
+    .connection-arrow { position: absolute; top: -.05rem; right: 7%; color: #0A6B6B; font-size: 1.4rem; font-weight: 900; animation: now-arrow-pulse 1.8s ease-in-out infinite; }
+    .connection-now-line { position: absolute; top: -.2rem; right: 5%; height: 1.25rem; border-right: 2px solid #0B3B3B; }
+    @keyframes now-arrow-pulse { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
       .timeline-dot { animation: none; opacity: 1; transform: none; }
       .completed-dot, .completion-ring { animation: none; opacity: 1; transform: none; }
       .ongoing-span, .ongoing-pulse { animation: none; opacity: 1; transform: none; }
       .past-event-span { animation: none; opacity: 1; transform: none; }
+      .connection-arrow { animation: none; opacity: 1; transform: none; }
     }
   `],
 })
