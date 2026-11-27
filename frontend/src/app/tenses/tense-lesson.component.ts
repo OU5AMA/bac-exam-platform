@@ -328,6 +328,67 @@ import { TENSES } from './tense-data';
               @for (word of futureSimpleSignalWords; track word) { <li class="rounded-full border border-[#D5E5DE] bg-[#F1F8F5] px-4 py-2 text-sm font-bold text-[#075B5B]">{{ word }}</li> }
             </ul>
           </section>
+        } @else if (item.slug === 'future-perfect-continuous') {
+          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
+            <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Future Perfect Continuous</h1>
+            <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense for actions that will have been going on for a certain amount of time by a specific future moment. It's the rarest English tense, and it emphasizes duration.</p>
+          </header>
+
+          <nav aria-label="Lesson sections" class="sticky top-0 z-10 -mx-4 mt-5 overflow-x-auto border-y border-[#E1E6E3] bg-[#F7F5F0]/95 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:px-3">
+            <ul class="flex min-w-max gap-2 text-sm font-semibold">
+              <li><a href="#future-perfect-continuous-timeline" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Timeline</a></li>
+              <li><a href="#future-perfect-continuous-form" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Form</a></li>
+              <li><a href="#future-perfect-continuous-mistakes" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Common mistakes</a></li>
+              <li><a href="#future-perfect-continuous-signal-words" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Signal words</a></li>
+            </ul>
+          </nav>
+
+          <section id="future-perfect-continuous-timeline" aria-labelledby="future-perfect-continuous-timeline-title" class="scroll-mt-24 mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">01 · Duration by a future moment</p>
+            <h2 id="future-perfect-continuous-timeline-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">An ongoing action measured at a future point</h2>
+            <app-tense-timeline mode="future_ongoing_duration" class="mt-5 block" />
+          </section>
+
+          <section id="future-perfect-continuous-form" aria-labelledby="future-perfect-continuous-form-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">02 · How to form it</p>
+            <h2 id="future-perfect-continuous-form-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Affirmative, negative, and questions</h2>
+            <div class="mt-4 overflow-x-auto rounded-xl border border-[#DDE6E1]">
+              <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+                <caption class="sr-only">Future Perfect Continuous affirmative, negative, and question forms.</caption>
+                <thead class="bg-[#F1F8F6] text-[#0B3B3B]"><tr><th scope="col" class="p-4 font-extrabold">Form</th><th scope="col" class="p-4 font-extrabold">Structure</th><th scope="col" class="p-4 font-extrabold">Example</th></tr></thead>
+                <tbody class="divide-y divide-[#E5E7E5]">
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Affirmative</th><td class="p-4 leading-6">Subject + will have been + verb-ing</td><td class="p-4 font-semibold text-[#173E3D]">I will have been studying.</td></tr>
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Negative</th><td class="p-4 leading-6">Subject + will not have been + verb-ing</td><td class="p-4 font-semibold text-[#173E3D]">I will not have been studying.</td></tr>
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Question</th><td class="p-4 leading-6">Will + subject + have been + verb-ing?</td><td class="p-4 font-semibold text-[#173E3D]">Will you have been studying?</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="future-perfect-continuous-mistakes" aria-labelledby="future-perfect-continuous-mistakes-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">03 · Check the form</p>
+            <h2 id="future-perfect-continuous-mistakes-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Common mistakes</h2>
+            <ul class="mt-4 grid gap-3">
+              <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">I will have been work.</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">I will have been working.</span><span class="sr-only">Correct form:</span></li>
+              <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">I will have been knowing.</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">I will have known.</span><span class="sr-only">Correct form:</span></li>
+            </ul>
+            <aside class="mt-4 rounded-xl border-l-4 border-[#F5A623] bg-[#FFF7E8] p-4 text-sm leading-6 text-[#71420C]" aria-label="Stative verbs note">
+              <p class="m-0"><strong>Know</strong> is a stative verb, so it is not normally used in a continuous form.</p>
+            </aside>
+          </section>
+
+          <section id="future-perfect-continuous-signal-words" aria-labelledby="future-perfect-continuous-signal-words-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">04 · Words to notice</p>
+            <h2 id="future-perfect-continuous-signal-words-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Signal words</h2>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Common Future Perfect Continuous signal words">
+              @for (word of futurePerfectContinuousSignalWords; track word) { <li class="rounded-full border border-[#D5E5DE] bg-[#F1F8F5] px-4 py-2 text-sm font-bold text-[#075B5B]">{{ word }}</li> }
+            </ul>
+          </section>
+
+          <aside class="mt-5 rounded-2xl border border-[#E8D6A9] bg-[#FFF7E8] p-5 text-sm leading-6 text-[#71420C] sm:p-6" aria-label="Future Perfect Continuous usage note">
+            <p class="m-0">This tense is rare in everyday English; usually the Future Perfect or Future Continuous is preferred. But it does appear in exams and formal contexts.</p>
+          </aside>
         } @else if (item.slug === 'future-perfect') {
           <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
@@ -705,6 +766,7 @@ export class TenseLessonComponent {
   protected readonly futureSimpleSignalWords = ['tomorrow', 'next week', 'soon', 'in the future', 'later', 'in 2030'];
   protected readonly futureContinuousSignalWords = ['at 8 pm tomorrow', 'this time next week', 'at this time next year', 'in five minutes'];
   protected readonly futurePerfectSignalWords = ['by', 'by then', 'by the time', 'before', 'by next year'];
+  protected readonly futurePerfectContinuousSignalWords = ['by next month', 'for 3 years', 'since 2020'];
   protected readonly presentPerfectContinuousSignalWords = ['for', 'since', 'all day', 'lately', 'recently', 'how long'];
   protected readonly presentPerfectSignalWords = ['just', 'already', 'yet', 'ever', 'never', 'since', 'for', 'so far', 'recently'];
   protected readonly pastSimpleSignalWords = ['yesterday', 'last week', 'in 2010', 'ago'];
