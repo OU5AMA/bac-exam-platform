@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past';
+export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past' | 'ongoing_to_present';
 export type TenseTimelineTimeframe = 'present' | 'past';
 
 @Component({
@@ -38,6 +38,17 @@ export type TenseTimelineTimeframe = 'present' | 'past';
           <p class="mb-0 mt-4 max-w-xs text-sm font-semibold leading-5 text-[#173E3D]">The action happened and finished before now.</p>
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">A finished action in the past.</figcaption>
+      } @else if (mode() === 'ongoing_to_present') {
+        <div class="ongoing-to-present-timeline relative mt-2" role="img" aria-label="An action started in the past, continues now, and is still in progress">
+          <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Past</span><span>Now</span></div>
+          <div class="duration-track" aria-hidden="true">
+            <span class="duration-origin"></span><span class="duration-bar"></span>
+            <span class="duration-pulse duration-pulse-one"></span><span class="duration-pulse duration-pulse-two"></span><span class="duration-pulse duration-pulse-three"></span>
+            <span class="duration-arrow">→</span><span class="duration-now-line"></span>
+          </div>
+          <p class="mb-0 mt-4 text-center text-sm font-semibold leading-5 text-[#173E3D]">It started earlier and is still happening now.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">She has been studying English for three hours.</figcaption>
       } @else if (mode() === 'ordered_past') {
         <div class="ordered-past-timeline mt-2" role="img" aria-label="Action 1, the train left, happened before Action 2, I arrived">
           <div class="grid grid-cols-2 gap-4 text-center text-xs font-bold text-[#173E3D] sm:text-sm">
