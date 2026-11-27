@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past' | 'ongoing_to_present' | 'ongoing_until_past' | 'future_point';
+export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past' | 'ongoing_to_present' | 'ongoing_until_past' | 'future_point' | 'future_ongoing';
 export type TenseTimelineTimeframe = 'present' | 'past';
 
 @Component({
@@ -49,6 +49,20 @@ export type TenseTimelineTimeframe = 'present' | 'past';
           <p class="mb-0 mt-4 text-center text-sm font-semibold leading-5 text-[#173E3D]">The action happens at a later moment.</p>
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">I will call you tomorrow.</figcaption>
+      } @else if (mode() === 'future_ongoing') {
+        <div class="future-ongoing-timeline mt-2" role="img" aria-label="An action will be in progress during a specific time in the future">
+          <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Now</span><span>Future time</span></div>
+          <div class="future-ongoing-track" aria-hidden="true">
+            <span class="future-ongoing-line"></span>
+            <span class="future-ongoing-now-line"></span>
+            <span class="future-ongoing-window"></span>
+            <span class="future-ongoing-pulse future-ongoing-pulse-one"></span>
+            <span class="future-ongoing-pulse future-ongoing-pulse-two"></span>
+            <span class="future-ongoing-moment"></span>
+          </div>
+          <p class="mb-0 mt-4 text-center text-sm font-semibold leading-5 text-[#173E3D]">At that future time, the action will be in progress.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">At 8 pm tomorrow, I will be watching the match.</figcaption>
       } @else if (mode() === 'ongoing_to_present') {
         <div class="ongoing-to-present-timeline relative mt-2" role="img" aria-label="An action started in the past, continues now, and is still in progress">
           <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Past</span><span>Now</span></div>

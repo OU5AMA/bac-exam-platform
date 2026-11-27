@@ -245,3 +245,19 @@ app-tense-timeline .future-point-dot { position: absolute; z-index: 2; top: .2re
 @media (prefers-reduced-motion: reduce) {
   app-tense-timeline .future-point-dot { animation: none; transform: none; }
 }
+
+/* Scoped to the Future Continuous timeline variant. */
+app-tense-timeline .future-ongoing-track { position: relative; height: 1.6rem; margin: .7rem 0 0; }
+app-tense-timeline .future-ongoing-line { position: absolute; top: .72rem; left: 5%; right: 8%; height: 2px; background: #91B8A8; }
+app-tense-timeline .future-ongoing-now-line { position: absolute; z-index: 1; top: .2rem; left: 5%; height: 1.15rem; border-left: 2px solid #0B3B3B; }
+app-tense-timeline .future-ongoing-window { position: absolute; top: .47rem; left: 56%; width: 32%; height: .5rem; border-radius: 9999px; background: #0A6B6B; transform-origin: left; animation: future-ongoing-span 2.8s ease-in-out infinite; }
+app-tense-timeline .future-ongoing-pulse { position: absolute; z-index: 1; top: .55rem; width: .35rem; height: .35rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #0A6B6B; animation: future-ongoing-pulse 1.8s ease-in-out infinite; }
+app-tense-timeline .future-ongoing-pulse-one { left: 66%; }
+app-tense-timeline .future-ongoing-pulse-two { left: 79%; animation-delay: .4s; }
+app-tense-timeline .future-ongoing-moment { position: absolute; z-index: 2; top: .22rem; left: 88%; width: .9rem; height: .9rem; border: 2px solid #fff; border-radius: 50%; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; }
+@keyframes future-ongoing-span { 0%, 100% { opacity: .82; transform: scaleX(.9); } 50% { opacity: 1; transform: scaleX(1); } }
+@keyframes future-ongoing-pulse { 0%, 100% { opacity: .55; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) {
+  app-tense-timeline .future-ongoing-window,
+  app-tense-timeline .future-ongoing-pulse { animation: none; opacity: 1; transform: none; }
+}
