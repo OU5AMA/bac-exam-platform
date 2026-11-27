@@ -147,6 +147,64 @@ import { TENSES } from './tense-data';
               @for (word of presentContinuousSignalWords; track word) { <li class="rounded-full border border-[#D5E5DE] bg-[#F1F8F5] px-4 py-2 text-sm font-bold text-[#075B5B]">{{ word }}</li> }
             </ul>
           </section>
+        } @else if (item.slug === 'past-continuous') {
+          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
+            <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Past Continuous</h1>
+            <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense for actions that were in progress at a specific time in the past.</p>
+          </header>
+
+          <nav aria-label="Lesson sections" class="sticky top-0 z-10 -mx-4 mt-5 overflow-x-auto border-y border-[#E1E6E3] bg-[#F7F5F0]/95 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:px-3">
+            <ul class="flex min-w-max gap-2 text-sm font-semibold">
+              <li><a href="#past-continuous-timeline" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Timeline</a></li>
+              <li><a href="#past-continuous-form" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Form</a></li>
+              <li><a href="#past-continuous-mistakes" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Common mistakes</a></li>
+              <li><a href="#past-continuous-signal-words" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Signal words</a></li>
+            </ul>
+          </nav>
+
+          <section id="past-continuous-timeline" aria-labelledby="past-continuous-timeline-title" class="scroll-mt-24 mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">01 · An action in progress</p>
+            <h2 id="past-continuous-timeline-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">A longer action interrupted</h2>
+            <app-tense-timeline mode="ongoing" timeframe="past" class="mt-5 block" />
+          </section>
+
+          <section id="past-continuous-form" aria-labelledby="past-continuous-form-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">02 · How to form it</p>
+            <h2 id="past-continuous-form-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Affirmative, negative, and questions</h2>
+            <div class="mt-4 overflow-x-auto rounded-xl border border-[#DDE6E1]">
+              <table class="w-full min-w-[620px] border-collapse text-left text-sm">
+                <caption class="sr-only">Past Continuous affirmative, negative, and question forms.</caption>
+                <thead class="bg-[#F1F8F6] text-[#0B3B3B]"><tr><th scope="col" class="p-4 font-extrabold">Form</th><th scope="col" class="p-4 font-extrabold">Structure</th><th scope="col" class="p-4 font-extrabold">Example</th></tr></thead>
+                <tbody class="divide-y divide-[#E5E7E5]">
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Affirmative</th><td class="p-4 leading-6">Subject + was/were + verb-ing</td><td class="p-4 font-semibold text-[#173E3D]">I was reading. / They were playing.</td></tr>
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Negative</th><td class="p-4 leading-6">Subject + was/were + not + verb-ing</td><td class="p-4 font-semibold text-[#173E3D]">I was not reading. / They were not playing.</td></tr>
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Question</th><td class="p-4 leading-6">Was/Were + subject + verb-ing?</td><td class="p-4 font-semibold text-[#173E3D]">Was she reading? / Were they playing?</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="past-continuous-mistakes" aria-labelledby="past-continuous-mistakes-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">03 · Check the form</p>
+            <h2 id="past-continuous-mistakes-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Common mistakes</h2>
+            <ul class="mt-4 grid gap-3">
+              <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">I was go.</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">I was going.</span><span class="sr-only">Correct form:</span></li>
+              <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">They was playing.</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">They were playing.</span><span class="sr-only">Correct form:</span></li>
+              <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">I was knowing.</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">I knew.</span><span class="sr-only">Correct form:</span></li>
+            </ul>
+            <aside class="mt-4 rounded-xl border-l-4 border-[#F5A623] bg-[#FFF7E8] p-4 text-sm leading-6 text-[#71420C]" aria-label="Stative verbs note">
+              <p class="m-0">Stative verbs such as <strong>know</strong> usually describe a state, so they are not normally used in continuous forms.</p>
+            </aside>
+          </section>
+
+          <section id="past-continuous-signal-words" aria-labelledby="past-continuous-signal-words-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">04 · Words to notice</p>
+            <h2 id="past-continuous-signal-words-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Signal words</h2>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Common Past Continuous signal words">
+              @for (word of pastContinuousSignalWords; track word) { <li class="rounded-full border border-[#D5E5DE] bg-[#F1F8F5] px-4 py-2 text-sm font-bold text-[#075B5B]">{{ word }}</li> }
+            </ul>
+          </section>
         } @else if (item.slug === 'past-simple') {
           <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
@@ -222,6 +280,7 @@ export class TenseLessonComponent {
   readonly slug = input.required<string>();
   protected readonly signalWords = ['always', 'usually', 'often', 'sometimes', 'never', 'every day', 'on Mondays'];
   protected readonly presentContinuousSignalWords = ['now', 'right now', 'at the moment', 'currently', 'this week'];
+  protected readonly pastContinuousSignalWords = ['while', 'when', 'at 8 pm yesterday', 'all day yesterday', 'at that moment'];
   protected readonly pastSimpleSignalWords = ['yesterday', 'last week', 'in 2010', 'ago'];
   protected readonly tense = computed(() => TENSES.find((item) => item.slug === this.slug()) ?? null);
 }

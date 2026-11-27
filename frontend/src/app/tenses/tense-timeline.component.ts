@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 
 export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing';
+export type TenseTimelineTimeframe = 'present' | 'past';
 
 @Component({
   selector: 'app-tense-timeline',
@@ -37,6 +38,15 @@ export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing';
           <p class="mb-0 mt-4 max-w-xs text-sm font-semibold leading-5 text-[#173E3D]">The action happened and finished before now.</p>
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">A finished action in the past.</figcaption>
+      } @else if (timeframe() === 'past') {
+        <div class="past-ongoing-timeline mt-2" role="img" aria-label="An action was in progress at 7 pm when another action happened at 8 pm">
+          <div class="grid grid-cols-3 items-end text-center text-xs font-bold text-[#173E3D] sm:text-sm">
+            <span>7 pm</span><span>8 pm <span class="block font-semibold text-[#536361]">He called</span></span><span>9 pm</span>
+          </div>
+          <div class="past-event-track" aria-hidden="true"><span class="past-event-span"></span><span class="past-interruption"></span></div>
+          <p class="mb-0 mt-4 text-center text-sm font-semibold leading-5 text-[#173E3D]">Reading was in progress when the call happened.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">I was reading when he called.</figcaption>
       } @else {
         <div class="ongoing-timeline relative mt-2" role="img" aria-label="An action began earlier and is still happening now">
           <div class="ongoing-base" aria-hidden="true"></div>
@@ -87,13 +97,24 @@ export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing';
       0%, 100% { box-shadow: 0 0 0 2px #C96C13, 0 0 0 0 rgba(10, 107, 107, 0); }
       50% { box-shadow: 0 0 0 2px #C96C13, 0 0 0 .55rem rgba(10, 107, 107, .2); }
     }
+    .past-ongoing-timeline { min-height: 7rem; padding: .5rem .25rem 0; }
+    .past-event-track { position: relative; height: 1rem; margin-top: .55rem; }
+    .past-event-track::before { content: ''; position: absolute; top: .35rem; left: 8%; right: 8%; height: .25rem; border-radius: 9999px; background: #D4E5DE; }
+    .past-event-span { position: absolute; top: .35rem; left: 8%; width: 78%; height: .25rem; border-radius: 9999px; background: #0A6B6B; transform-origin: left center; animation: past-event-stretch 2.4s ease-in-out infinite; }
+    .past-interruption { position: absolute; z-index: 1; top: .06rem; left: calc(50% - .35rem); width: .9rem; height: .9rem; border: 2px solid #fff; border-radius: 9999px; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; }
+    @keyframes past-event-stretch {
+      0%, 100% { transform: scaleX(.88); opacity: .86; }
+      50% { transform: scaleX(1); opacity: 1; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .timeline-dot { animation: none; opacity: 1; transform: none; }
       .completed-dot, .completion-ring { animation: none; opacity: 1; transform: none; }
       .ongoing-span, .ongoing-pulse { animation: none; opacity: 1; transform: none; }
+      .past-event-span { animation: none; opacity: 1; transform: none; }
     }
   `],
 })
 export class TenseTimelineComponent {
   readonly mode = input<TenseTimelineMode>('repeated');
+  readonly timeframe = input<TenseTimelineTimeframe>('present');
 }
