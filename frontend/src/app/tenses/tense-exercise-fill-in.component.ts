@@ -73,6 +73,7 @@ interface SubmitResponse {
                             [value]="answer(question.id, partIndex)"
                             [disabled]="submitted() || feedback()[question.id]?.correct"
                             (input)="updateAnswer(question.id, partIndex, $event)"
+                            (keyup.enter)="$event.preventDefault(); checkAnswer(question)"
                             class="inline-field min-h-10 w-28 rounded-lg border-2 bg-[#FCFDFC] px-2 text-center text-base font-bold text-[#173E3D] outline-none transition focus-visible:ring-2 focus-visible:ring-[#0A6B6B] sm:w-36"
                             [class.border-[#20825A]]="feedback()[question.id]?.correct"
                             [class.border-[#C9554D]]="feedback()[question.id] && !feedback()[question.id].correct"
