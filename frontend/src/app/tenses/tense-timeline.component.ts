@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past' | 'ongoing_to_present';
+export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past' | 'ongoing_to_present' | 'ongoing_until_past';
 export type TenseTimelineTimeframe = 'present' | 'past';
 
 @Component({
@@ -59,6 +59,23 @@ export type TenseTimelineTimeframe = 'present' | 'past';
           <p class="mb-0 mt-3 text-center text-sm font-semibold leading-5 text-[#173E3D]">When I arrived at the station, the train had already left.</p>
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Action 1 happened before Action 2.</figcaption>
+      } @else if (mode() === 'ongoing_until_past') {
+        <div class="ongoing-until-past-timeline mt-2" role="img" aria-label="An ongoing action started earlier in the past and continued until another past event stopped it">
+          <div class="grid grid-cols-2 gap-4 text-center text-xs font-bold text-[#173E3D] sm:text-sm">
+            <p class="m-0">Earlier past<span class="mt-1 block font-semibold text-[#536361]">Studying began</span></p>
+            <p class="m-0">Later past<span class="mt-1 block font-semibold text-[#536361]">Power went out</span></p>
+          </div>
+          <div class="ongoing-until-past-track" aria-hidden="true">
+            <span class="ongoing-until-past-line"></span>
+            <span class="ongoing-until-past-start"></span>
+            <span class="ongoing-until-past-pulse ongoing-until-past-pulse-one"></span>
+            <span class="ongoing-until-past-pulse ongoing-until-past-pulse-two"></span>
+            <span class="ongoing-until-past-pulse ongoing-until-past-pulse-three"></span>
+            <span class="ongoing-until-past-stop"></span>
+          </div>
+          <p class="mb-0 mt-3 text-center text-sm font-semibold leading-5 text-[#173E3D]">The ongoing action lasted up to the later past event.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">She had been studying for three hours when the power went out.</figcaption>
       } @else if (mode() === 'past_to_present') {
         <div class="past-to-present-timeline relative mt-2" role="img" aria-label="An action started in the past and connects to the present">
           <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Past</span><span>Now</span></div>
