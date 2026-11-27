@@ -114,7 +114,7 @@
       { "base": "pay", "past": "paid", "participle": "paid", "arabic": "يدفع" },
       { "base": "say", "past": "said", "participle": "said", "arabic": "يقول" },
       { "base": "hear", "past": "heard", "participle": "heard", "arabic": "يسمع" },
-      { "base": "read", "past": "read /red/", "participle": "read /red/", "arabic": "يقرأ" },
+      { "base": "read", "past": "read /red/", "participle": "read /red/", "arabic": "يقرأ", "note": "Spelling is the same, but pronunciation changes: read /reed/ → read /red/." },
       { "base": "sit", "past": "sat", "participle": "sat", "arabic": "يجلس" },
       { "base": "sleep", "past": "slept", "participle": "slept", "arabic": "ينام" },
       { "base": "win", "past": "won", "participle": "won", "arabic": "يفوز" },

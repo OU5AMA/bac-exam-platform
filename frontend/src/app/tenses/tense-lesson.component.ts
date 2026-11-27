@@ -154,6 +154,11 @@ import { TENSES } from './tense-data';
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense to talk about things that happened and finished in the past.</p>
           </header>
 
+          <aside class="mt-5 flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#E8D6A9] bg-[#FFF7E8] p-5 sm:flex-row sm:items-center" aria-label="Irregular verbs resource">
+            <p class="m-0 text-sm font-semibold leading-6 text-[#71420C]">Review common irregular past forms.</p>
+            <a routerLink="/irregular-verbs" class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#0A6B6B] px-4 text-sm font-extrabold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] sm:w-auto">📥 Download the Irregular Verbs List</a>
+          </aside>
+
           <nav aria-label="Lesson sections" class="sticky top-0 z-10 -mx-4 mt-5 overflow-x-auto border-y border-[#E1E6E3] bg-[#F7F5F0]/95 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:px-3">
             <ul class="flex min-w-max gap-2 text-sm font-semibold">
               <li><a href="#past-timeline" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Timeline</a></li>
@@ -205,7 +210,7 @@ import { TENSES } from './tense-data';
             </ul>
           </section>
         } @else {
-          <article class="mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-6 shadow-sm sm:p-8"><p class="text-xs font-bold uppercase tracking-[.18em] text-[#0A6B6B]">{{ item.time }} · {{ item.aspect }}</p><h1 class="font-display mt-2 text-3xl font-extrabold text-[#0B3B3B] sm:text-4xl">{{ item.title }}</h1><p class="mt-4 leading-7">This lesson is coming soon. You can try a quick practice question while we prepare the full explanation.</p><a [routerLink]="['/2-bac/tenses', item.slug, 'practice']" class="mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#0A6B6B] px-5 font-bold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Practice {{ item.title }} <span aria-hidden="true" class="ml-2">→</span></a></article>
+          <article class="mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-6 shadow-sm sm:p-8"><p class="text-xs font-bold uppercase tracking-[.18em] text-[#0A6B6B]">{{ item.time }} · {{ item.aspect }}</p><h1 class="font-display mt-2 text-3xl font-extrabold text-[#0B3B3B] sm:text-4xl">{{ item.title }}</h1><p class="mt-4 leading-7">This lesson is coming soon. You can try a quick practice question while we prepare the full explanation.</p><a [routerLink]="['/2-bac/tenses', item.slug, 'practice']" class="mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#0A6B6B] px-5 font-bold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Practice {{ item.title }} <span aria-hidden="true" class="ml-2">→</span></a>@if (item.slug === 'present-perfect' || item.slug === 'past-perfect') { <aside class="mt-5 rounded-xl border border-[#E8D6A9] bg-[#FFF7E8] p-4"><a routerLink="/irregular-verbs" class="inline-flex min-h-11 items-center font-bold text-[#0A6B6B] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">📥 Download the Irregular Verbs List</a></aside> }</article>
         }
       } @else {
         <section class="mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-6" role="alert"><h1 class="font-display text-2xl font-extrabold text-[#0B3B3B]">Tense not found</h1><p class="mt-2">Choose one of the 12 tenses to continue.</p><a routerLink="/2-bac/tenses" class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#0A6B6B] underline">Browse tenses</a></section>

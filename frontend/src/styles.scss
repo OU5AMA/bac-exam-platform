@@ -155,3 +155,36 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .auth-input, .auth-btn { transition: none; }
 }
+
+@media print {
+  app-site-navbar,
+  footer,
+  .irregular-print-button,
+  .irregular-verbs-page .resource-intro,
+  .irregular-verbs-page .irregular-group-heading {
+    display: none !important;
+  }
+
+  .irregular-verbs-page {
+    min-height: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+    padding: 0 !important;
+  }
+
+  .irregular-page-shell { max-width: none !important; margin: 0 !important; }
+  .irregular-groups-container { display: block !important; margin: 0 !important; }
+  .irregular-verbs-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 12pt !important;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .irregular-verbs-group > div { overflow: visible !important; margin-top: 0 !important; border: 0 !important; }
+  .irregular-verbs-group table { width: 100% !important; min-width: 0 !important; table-layout: fixed; border-collapse: collapse !important; color: #111 !important; }
+  .irregular-verbs-group caption { caption-side: top; padding: 0 0 6pt; text-align: left; font-weight: 700; }
+  .irregular-verbs-group th,
+  .irregular-verbs-group td { border: 1px solid #444 !important; padding: 5pt 7pt !important; background: #fff !important; color: #111 !important; }
+}

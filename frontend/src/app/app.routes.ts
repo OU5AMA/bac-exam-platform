@@ -188,6 +188,11 @@ export const routes: Routes = [
     title: 'National Exam Prep · 9issemi',
   },
   {
+    path: 'irregular-verbs',
+    loadComponent: () => import('./pages/irregular-verbs.component').then((m) => m.IrregularVerbsComponent),
+    title: 'Irregular Verbs · 9issemi',
+  },
+  {
     path: '2-bac/tenses',
     loadComponent: () => import('./tenses/tenses-list.component').then((m) => m.TensesListComponent),
     title: 'English Tenses · 2 Bac · 9issemi',
