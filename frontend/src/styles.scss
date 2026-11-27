@@ -188,3 +188,15 @@ body {
   .irregular-verbs-group th,
   .irregular-verbs-group td { border: 1px solid #444 !important; padding: 5pt 7pt !important; background: #fff !important; color: #111 !important; }
 }
+
+/* Scoped to the ordered-past timeline variant. */
+app-tense-timeline .ordered-past-track { position: relative; height: 1.4rem; margin: .65rem 0 0; }
+app-tense-timeline .ordered-past-line { position: absolute; top: .55rem; left: 16%; right: 16%; border-top: 2px dashed #91B8A8; }
+app-tense-timeline .ordered-past-dot { position: absolute; z-index: 1; top: .2rem; width: .8rem; height: .8rem; border: 2px solid #fff; border-radius: 9999px; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; }
+app-tense-timeline .ordered-past-dot-first { left: 16%; }
+app-tense-timeline .ordered-past-dot-second { right: 16%; background: #0A6B6B; box-shadow: 0 0 0 2px #084F4F; }
+app-tense-timeline .ordered-past-arrow { position: absolute; z-index: 2; top: -.15rem; left: calc(50% - .7rem); color: #0A6B6B; font-size: 1.35rem; font-weight: 900; animation: before-arrow 1.8s ease-in-out infinite; }
+@keyframes before-arrow { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) {
+  app-tense-timeline .ordered-past-arrow { animation: none; transform: none; }
+}

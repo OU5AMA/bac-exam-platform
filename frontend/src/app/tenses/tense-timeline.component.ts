@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present';
+export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past';
 export type TenseTimelineTimeframe = 'present' | 'past';
 
 @Component({
@@ -38,6 +38,16 @@ export type TenseTimelineTimeframe = 'present' | 'past';
           <p class="mb-0 mt-4 max-w-xs text-sm font-semibold leading-5 text-[#173E3D]">The action happened and finished before now.</p>
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">A finished action in the past.</figcaption>
+      } @else if (mode() === 'ordered_past') {
+        <div class="ordered-past-timeline mt-2" role="img" aria-label="Action 1, the train left, happened before Action 2, I arrived">
+          <div class="grid grid-cols-2 gap-4 text-center text-xs font-bold text-[#173E3D] sm:text-sm">
+            <p class="m-0">Action 1 · earlier<span class="mt-1 block font-semibold text-[#536361]">The train left</span></p>
+            <p class="m-0">Action 2 · later<span class="mt-1 block font-semibold text-[#536361]">I arrived</span></p>
+          </div>
+          <div class="ordered-past-track" aria-hidden="true"><span class="ordered-past-line"></span><span class="ordered-past-dot ordered-past-dot-first"></span><span class="ordered-past-arrow">→</span><span class="ordered-past-dot ordered-past-dot-second"></span></div>
+          <p class="mb-0 mt-3 text-center text-sm font-semibold leading-5 text-[#173E3D]">When I arrived at the station, the train had already left.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Action 1 happened before Action 2.</figcaption>
       } @else if (mode() === 'past_to_present') {
         <div class="past-to-present-timeline relative mt-2" role="img" aria-label="An action started in the past and connects to the present">
           <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Past</span><span>Now</span></div>
