@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past' | 'ongoing_to_present' | 'ongoing_until_past' | 'future_point' | 'future_ongoing';
+export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past' | 'ongoing_to_present' | 'ongoing_until_past' | 'future_point' | 'future_ongoing' | 'future_completed';
 export type TenseTimelineTimeframe = 'present' | 'past';
 
 @Component({
@@ -63,6 +63,22 @@ export type TenseTimelineTimeframe = 'present' | 'past';
           <p class="mb-0 mt-4 text-center text-sm font-semibold leading-5 text-[#173E3D]">At that future time, the action will be in progress.</p>
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">At 8 pm tomorrow, I will be watching the match.</figcaption>
+      } @else if (mode() === 'future_completed') {
+        <div class="future-completed-timeline mt-2" role="img" aria-label="Action 1 finishes before Action 2, a later future deadline">
+          <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Now</span><span>Future</span></div>
+          <div class="future-completed-labels" aria-hidden="true">
+            <span>Action 1 · finish school</span><span>Action 2 · by next June</span>
+          </div>
+          <div class="future-completed-track" aria-hidden="true">
+            <span class="future-completed-line"></span>
+            <span class="future-completed-now-line"></span>
+            <span class="future-completed-dot"></span>
+            <span class="future-completed-arrow">→</span>
+            <span class="future-completed-deadline"></span>
+          </div>
+          <p class="mb-0 mt-3 text-center text-sm font-semibold leading-5 text-[#173E3D]">Action 1 will be finished before the future deadline.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">By next June, I will have finished school.</figcaption>
       } @else if (mode() === 'ongoing_to_present') {
         <div class="ongoing-to-present-timeline relative mt-2" role="img" aria-label="An action started in the past, continues now, and is still in progress">
           <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Past</span><span>Now</span></div>
