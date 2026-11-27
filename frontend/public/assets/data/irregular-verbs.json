@@ -1,0 +1,127 @@
+[
+  {
+    "groupTitle": "Same form in all tenses",
+    "groupDescription": "These verbs don't change (easy group).",
+    "verbs": [
+      { "base": "put", "past": "put", "participle": "put", "arabic": "يضع" },
+      { "base": "cut", "past": "cut", "participle": "cut", "arabic": "يقطع" },
+      { "base": "let", "past": "let", "participle": "let", "arabic": "يسمح" },
+      { "base": "set", "past": "set", "participle": "set", "arabic": "يضبط" },
+      { "base": "cost", "past": "cost", "participle": "cost", "arabic": "يكلف" },
+      { "base": "hit", "past": "hit", "participle": "hit", "arabic": "يضرب" },
+      { "base": "shut", "past": "shut", "participle": "shut", "arabic": "يغلق" }
+    ]
+  },
+  {
+    "groupTitle": "Same past & participle (-d/-t ending)",
+    "groupDescription": "The past and participle are the same.",
+    "verbs": [
+      { "base": "build", "past": "built", "participle": "built", "arabic": "يبني" },
+      { "base": "send", "past": "sent", "participle": "sent", "arabic": "يرسل" },
+      { "base": "spend", "past": "spent", "participle": "spent", "arabic": "ينفق" },
+      { "base": "lend", "past": "lent", "participle": "lent", "arabic": "يقرض" },
+      { "base": "learn", "past": "learnt / learned", "participle": "learnt / learned", "arabic": "يتعلم" },
+      { "base": "bring", "past": "brought", "participle": "brought", "arabic": "يحضر" },
+      { "base": "buy", "past": "bought", "participle": "bought", "arabic": "يشتري" },
+      { "base": "catch", "past": "caught", "participle": "caught", "arabic": "يمسك" },
+      { "base": "think", "past": "thought", "participle": "thought", "arabic": "يفكر" },
+      { "base": "teach", "past": "taught", "participle": "taught", "arabic": "يعلّم" }
+    ]
+  },
+  {
+    "groupTitle": "Vowel change (i → a → u)",
+    "groupDescription": "The vowel shifts through these three sounds.",
+    "verbs": [
+      { "base": "begin", "past": "began", "participle": "begun", "arabic": "يبدأ" },
+      { "base": "drink", "past": "drank", "participle": "drunk", "arabic": "يشرب" },
+      { "base": "sing", "past": "sang", "participle": "sung", "arabic": "يغني" },
+      { "base": "ring", "past": "rang", "participle": "rung", "arabic": "يرن" },
+      { "base": "swim", "past": "swam", "participle": "swum", "arabic": "يسبح" }
+    ]
+  },
+  {
+    "groupTitle": "Vowel change (i → a → o)",
+    "groupDescription": "The vowel shifts from i to a to o.",
+    "verbs": [
+      { "base": "drive", "past": "drove", "participle": "driven", "arabic": "يقود" },
+      { "base": "ride", "past": "rode", "participle": "ridden", "arabic": "يركب" },
+      { "base": "write", "past": "wrote", "participle": "written", "arabic": "يكتب" }
+    ]
+  },
+  {
+    "groupTitle": "Vowel change (ea → o → en)",
+    "groupDescription": "The vowel shifts from ea to o to en.",
+    "verbs": [
+      { "base": "speak", "past": "spoke", "participle": "spoken", "arabic": "يتحدث" },
+      { "base": "break", "past": "broke", "participle": "broken", "arabic": "يكسر" },
+      { "base": "choose", "past": "chose", "participle": "chosen", "arabic": "يختار" },
+      { "base": "steal", "past": "stole", "participle": "stolen", "arabic": "يسرق" },
+      { "base": "wake", "past": "woke", "participle": "woken", "arabic": "يستيقظ" }
+    ]
+  },
+  {
+    "groupTitle": "Other vowel changes",
+    "groupDescription": "These verbs change their vowels in unique ways.",
+    "verbs": [
+      { "base": "take", "past": "took", "participle": "taken", "arabic": "يأخذ" },
+      { "base": "shake", "past": "shook", "participle": "shaken", "arabic": "يهز" },
+      { "base": "fall", "past": "fell", "participle": "fallen", "arabic": "يسقط" },
+      { "base": "see", "past": "saw", "participle": "seen", "arabic": "يرى" },
+      { "base": "eat", "past": "ate", "participle": "eaten", "arabic": "يأكل" },
+      { "base": "give", "past": "gave", "participle": "given", "arabic": "يعطي" },
+      { "base": "forgive", "past": "forgave", "participle": "forgiven", "arabic": "يسامح" },
+      { "base": "go", "past": "went", "participle": "gone", "arabic": "يذهب" },
+      { "base": "know", "past": "knew", "participle": "known", "arabic": "يعرف" },
+      { "base": "grow", "past": "grew", "participle": "grown", "arabic": "ينمو" },
+      { "base": "fly", "past": "flew", "participle": "flown", "arabic": "يطير" },
+      { "base": "show", "past": "showed", "participle": "shown", "arabic": "يظهر" }
+    ]
+  },
+  {
+    "groupTitle": "-ow pattern",
+    "groupDescription": "These verbs all follow the ow → ew → own pattern.",
+    "verbs": [
+      { "base": "blow", "past": "blew", "participle": "blown", "arabic": "ينفخ" },
+      { "base": "draw", "past": "drew", "participle": "drawn", "arabic": "يرسم" },
+      { "base": "throw", "past": "threw", "participle": "thrown", "arabic": "يرمي" }
+    ]
+  },
+  {
+    "groupTitle": "N → T/D change",
+    "groupDescription": "The ending changes to t or d.",
+    "verbs": [
+      { "base": "stand", "past": "stood", "participle": "stood", "arabic": "يقف" },
+      { "base": "understand", "past": "understood", "participle": "understood", "arabic": "يفهم" },
+      { "base": "find", "past": "found", "participle": "found", "arabic": "يجد" },
+      { "base": "bind", "past": "bound", "participle": "bound", "arabic": "يربط" }
+    ]
+  },
+  {
+    "groupTitle": "Unique verbs",
+    "groupDescription": "Important verbs that don't fit a pattern.",
+    "verbs": [
+      { "base": "be", "past": "was / were", "participle": "been", "arabic": "يكون" },
+      { "base": "become", "past": "became", "participle": "become", "arabic": "يصبح" },
+      { "base": "come", "past": "came", "participle": "come", "arabic": "يأتي" },
+      { "base": "run", "past": "ran", "participle": "run", "arabic": "يجري" },
+      { "base": "get", "past": "got", "participle": "got / gotten", "arabic": "يحصل" },
+      { "base": "have", "past": "had", "participle": "had", "arabic": "يملك" },
+      { "base": "hold", "past": "held", "participle": "held", "arabic": "يمسك" },
+      { "base": "keep", "past": "kept", "participle": "kept", "arabic": "يحافظ" },
+      { "base": "lead", "past": "led", "participle": "led", "arabic": "يقود" },
+      { "base": "lose", "past": "lost", "participle": "lost", "arabic": "يفقد" },
+      { "base": "make", "past": "made", "participle": "made", "arabic": "يصنع" },
+      { "base": "pay", "past": "paid", "participle": "paid", "arabic": "يدفع" },
+      { "base": "say", "past": "said", "participle": "said", "arabic": "يقول" },
+      { "base": "hear", "past": "heard", "participle": "heard", "arabic": "يسمع" },
+      { "base": "read", "past": "read /red/", "participle": "read /red/", "arabic": "يقرأ" },
+      { "base": "sit", "past": "sat", "participle": "sat", "arabic": "يجلس" },
+      { "base": "sleep", "past": "slept", "participle": "slept", "arabic": "ينام" },
+      { "base": "win", "past": "won", "participle": "won", "arabic": "يفوز" },
+      { "base": "leave", "past": "left", "participle": "left", "arabic": "يغادر" },
+      { "base": "tell", "past": "told", "participle": "told", "arabic": "يخبر" },
+      { "base": "feel", "past": "felt", "participle": "felt", "arabic": "يشعر" },
+      { "base": "meet", "past": "met", "participle": "met", "arabic": "يلتقي" }
+    ]
+  }
+]
