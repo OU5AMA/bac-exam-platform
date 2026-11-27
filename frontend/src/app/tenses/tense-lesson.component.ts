@@ -90,6 +90,63 @@ import { TENSES } from './tense-data';
               @for (word of signalWords; track word) { <li class="rounded-full border border-[#D5E5DE] bg-[#F1F8F5] px-4 py-2 text-sm font-bold text-[#075B5B]">{{ word }}</li> }
             </ul>
           </section>
+        } @else if (item.slug === 'past-simple') {
+          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
+            <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Past Simple</h1>
+            <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense to talk about things that happened and finished in the past.</p>
+          </header>
+
+          <nav aria-label="Lesson sections" class="sticky top-0 z-10 -mx-4 mt-5 overflow-x-auto border-y border-[#E1E6E3] bg-[#F7F5F0]/95 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:px-3">
+            <ul class="flex min-w-max gap-2 text-sm font-semibold">
+              <li><a href="#past-timeline" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Timeline</a></li>
+              <li><a href="#past-form" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Form</a></li>
+              <li><a href="#past-mistakes" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Common mistakes</a></li>
+              <li><a href="#past-signal-words" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Signal words</a></li>
+            </ul>
+          </nav>
+
+          <section id="past-timeline" aria-labelledby="past-timeline-title" class="scroll-mt-24 mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">01 · A finished action</p>
+            <h2 id="past-timeline-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Before now, and finished</h2>
+            <app-tense-timeline mode="completed" class="mt-5 block" />
+          </section>
+
+          <section id="past-form" aria-labelledby="past-form-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">02 · How to form it</p>
+            <h2 id="past-form-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Affirmative, negative, and questions</h2>
+            <div class="mt-4 overflow-x-auto rounded-xl border border-[#DDE6E1]">
+              <table class="w-full min-w-[600px] border-collapse text-left text-sm">
+                <caption class="sr-only">Past Simple affirmative, negative, and question forms.</caption>
+                <thead class="bg-[#F1F8F6] text-[#0B3B3B]"><tr><th scope="col" class="p-4 font-extrabold">Form</th><th scope="col" class="p-4 font-extrabold">Structure</th><th scope="col" class="p-4 font-extrabold">Example</th></tr></thead>
+                <tbody class="divide-y divide-[#E5E7E5]">
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Affirmative</th><td class="p-4 leading-6">Regular verb + -ed, or an irregular past form</td><td class="p-4 font-semibold text-[#173E3D]">I worked. / I went.</td></tr>
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Negative</th><td class="p-4 leading-6">Subject + didn’t + base verb</td><td class="p-4 font-semibold text-[#173E3D]">I didn’t work. / I didn’t go.</td></tr>
+                  <tr><th scope="row" class="p-4 font-bold text-[#173E3D]">Question</th><td class="p-4 leading-6">Did + subject + base verb?</td><td class="p-4 font-semibold text-[#173E3D]">Did you work? / Did you go?</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <aside class="mt-5 rounded-xl border-l-4 border-[#F5A623] bg-[#FFF7E8] p-4 text-sm leading-6 text-[#71420C]" aria-label="Past Simple helper rule">
+              <p class="m-0">After <strong>did</strong> or <strong>didn’t</strong>, use the base form of the verb.</p>
+            </aside>
+          </section>
+
+          <section id="past-mistakes" aria-labelledby="past-mistakes-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">03 · Check the form</p>
+            <h2 id="past-mistakes-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Common mistakes</h2>
+            <ul class="mt-4 grid gap-3">
+              <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">I did went.</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">I went.</span><span class="sr-only">Correct form:</span></li>
+              <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">I didn't went.</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">I didn't go.</span><span class="sr-only">Correct form:</span></li>
+            </ul>
+          </section>
+
+          <section id="past-signal-words" aria-labelledby="past-signal-words-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">04 · Words to notice</p>
+            <h2 id="past-signal-words-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Signal words</h2>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Common Past Simple signal words">
+              @for (word of pastSimpleSignalWords; track word) { <li class="rounded-full border border-[#D5E5DE] bg-[#F1F8F5] px-4 py-2 text-sm font-bold text-[#075B5B]">{{ word }}</li> }
+            </ul>
+          </section>
         } @else {
           <article class="mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-6 shadow-sm sm:p-8"><p class="text-xs font-bold uppercase tracking-[.18em] text-[#0A6B6B]">{{ item.time }} · {{ item.aspect }}</p><h1 class="font-display mt-2 text-3xl font-extrabold text-[#0B3B3B] sm:text-4xl">{{ item.title }}</h1><p class="mt-4 leading-7">This lesson is coming soon. You can try a quick practice question while we prepare the full explanation.</p><a [routerLink]="['/2-bac/tenses', item.slug, 'practice']" class="mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#0A6B6B] px-5 font-bold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Practice {{ item.title }} <span aria-hidden="true" class="ml-2">→</span></a></article>
         }
@@ -102,5 +159,6 @@ import { TENSES } from './tense-data';
 export class TenseLessonComponent {
   readonly slug = input.required<string>();
   protected readonly signalWords = ['always', 'usually', 'often', 'sometimes', 'never', 'every day', 'on Mondays'];
+  protected readonly pastSimpleSignalWords = ['yesterday', 'last week', 'in 2010', 'ago'];
   protected readonly tense = computed(() => TENSES.find((item) => item.slug === this.slug()) ?? null);
 }
