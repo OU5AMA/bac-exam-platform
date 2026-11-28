@@ -188,6 +188,11 @@ export const routes: Routes = [
     title: 'National Exam Prep · 9issemi',
   },
   {
+    path: 'placement-test',
+    loadComponent: () => import('./pages/placement-test.component').then((m) => m.PlacementTestComponent),
+    title: 'Placement Test · 9issemi',
+  },
+  {
     path: 'irregular-verbs',
     loadComponent: () => import('./pages/irregular-verbs.component').then((m) => m.IrregularVerbsComponent),
     title: 'Irregular Verbs · 9issemi',

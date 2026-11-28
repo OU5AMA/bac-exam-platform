@@ -1,0 +1,1705 @@
+{
+  "metadata": {
+    "title": "Placement Test",
+    "source_title": "Language Hub Beginner to Advanced",
+    "publisher": "Macmillan Education, a division of Springer Nature Limited",
+    "copyright": "© Springer Nature Limited, 2019",
+    "question_count": 70,
+    "total_marks": 70,
+    "time_limit_minutes": 30,
+    "question_type": "multiple_choice",
+    "instructions": "Complete the dialogues below by choosing the correct option (A–D).",
+    "scoring": {
+      "correct_answer": 1,
+      "incorrect_answer": 0,
+      "unanswered": 0
+    }
+  },
+  "example_question": {
+    "number": 0,
+    "dialogue": "Emily: What do you do at the weekends, Yara?\nYara: My sister and I ___ going to the cinema.",
+    "options": [
+      {
+        "id": "A",
+        "text": "like"
+      },
+      {
+        "id": "B",
+        "text": "like to"
+      },
+      {
+        "id": "C",
+        "text": "want"
+      },
+      {
+        "id": "D",
+        "text": "want to"
+      }
+    ],
+    "correct_answer": "A",
+    "is_scored": false
+  },
+  "questions": [
+    {
+      "number": 1,
+      "dialogue": "Manager: Where’s Mr Davidson?\nAssistant: Oh, he’s ___ London today.",
+      "options": [
+        {
+          "id": "A",
+          "text": "in"
+        },
+        {
+          "id": "B",
+          "text": "on"
+        },
+        {
+          "id": "C",
+          "text": "to"
+        },
+        {
+          "id": "D",
+          "text": "at"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "dialogue": "Amirah: Do you like cats?\nChris: No, but there ___ lots of other animals I like.",
+      "options": [
+        {
+          "id": "A",
+          "text": "is"
+        },
+        {
+          "id": "B",
+          "text": "be"
+        },
+        {
+          "id": "C",
+          "text": "are"
+        },
+        {
+          "id": "D",
+          "text": "was"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "dialogue": "Andrew: Where ___ Alicia come from?\nMartin: I think she’s from the United States.",
+      "options": [
+        {
+          "id": "A",
+          "text": "is"
+        },
+        {
+          "id": "B",
+          "text": "do"
+        },
+        {
+          "id": "C",
+          "text": "are"
+        },
+        {
+          "id": "D",
+          "text": "does"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "dialogue": "Teacher: Tell me something about your parents, Lucas.\nStudent: My mother and father ___ both very tall.",
+      "options": [
+        {
+          "id": "A",
+          "text": "is"
+        },
+        {
+          "id": "B",
+          "text": "isn’t"
+        },
+        {
+          "id": "C",
+          "text": "are"
+        },
+        {
+          "id": "D",
+          "text": "aren’t"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "dialogue": "Ayla: That’s a nice table, Sophie! Is it new?\nSophie: Oh no, it’s my ___ old dining table.",
+      "options": [
+        {
+          "id": "A",
+          "text": "mother"
+        },
+        {
+          "id": "B",
+          "text": "mothers"
+        },
+        {
+          "id": "C",
+          "text": "mother’s"
+        },
+        {
+          "id": "D",
+          "text": "mothers’"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "dialogue": "Emma: What do you do after school?\nChloe: I see my friends. Do you visit people, too?\nEmma: No, I ___ go out.",
+      "options": [
+        {
+          "id": "A",
+          "text": "often"
+        },
+        {
+          "id": "B",
+          "text": "never"
+        },
+        {
+          "id": "C",
+          "text": "always"
+        },
+        {
+          "id": "D",
+          "text": "sometimes"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "dialogue": "Katie: Is Charlotte at school today?\nLaura: No, she ___. She’s not well today.",
+      "options": [
+        {
+          "id": "A",
+          "text": "isn’t"
+        },
+        {
+          "id": "B",
+          "text": "aren’t"
+        },
+        {
+          "id": "C",
+          "text": "doesn’t"
+        },
+        {
+          "id": "D",
+          "text": "hasn’t"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "dialogue": "Alex: I’d like to make a cake. ___ eggs have we got?\nAndrea: Three, I think. Let me check.",
+      "options": [
+        {
+          "id": "A",
+          "text": "How big"
+        },
+        {
+          "id": "B",
+          "text": "How much"
+        },
+        {
+          "id": "C",
+          "text": "How many"
+        },
+        {
+          "id": "D",
+          "text": "How long"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "dialogue": "Ifrah: Which bus goes to the hospital?\nAntonia: ___ the 236. It stops outside.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Get"
+        },
+        {
+          "id": "B",
+          "text": "Got"
+        },
+        {
+          "id": "C",
+          "text": "Gets"
+        },
+        {
+          "id": "D",
+          "text": "Getting"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "dialogue": "Father: Are we ready to go?\nDaughter: No, Mum can’t find ___ hat.",
+      "options": [
+        {
+          "id": "A",
+          "text": "its"
+        },
+        {
+          "id": "B",
+          "text": "his"
+        },
+        {
+          "id": "C",
+          "text": "her"
+        },
+        {
+          "id": "D",
+          "text": "their"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "dialogue": "Shop Assistant: Can I help you?\nCustomer: Yes, I’d like to buy ___ trousers.",
+      "options": [
+        {
+          "id": "A",
+          "text": "a"
+        },
+        {
+          "id": "B",
+          "text": "an"
+        },
+        {
+          "id": "C",
+          "text": "this"
+        },
+        {
+          "id": "D",
+          "text": "these"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "dialogue": "Mother: Where’s that fish I bought? It was on the table.\nDaughter: Oh no! The cat ___ it.",
+      "options": [
+        {
+          "id": "A",
+          "text": "eat"
+        },
+        {
+          "id": "B",
+          "text": "eats"
+        },
+        {
+          "id": "C",
+          "text": "is eating"
+        },
+        {
+          "id": "D",
+          "text": "are eating"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "dialogue": "Amanda: I like your new sofa.\nFahima: Thanks. It’s ___ comfortable than the other one we had.",
+      "options": [
+        {
+          "id": "A",
+          "text": "too"
+        },
+        {
+          "id": "B",
+          "text": "very"
+        },
+        {
+          "id": "C",
+          "text": "much"
+        },
+        {
+          "id": "D",
+          "text": "more"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "dialogue": "Alicia: I’m going to the supermarket. Do you want anything?\nPeter: Could you get ___ milk, please?",
+      "options": [
+        {
+          "id": "A",
+          "text": "a"
+        },
+        {
+          "id": "B",
+          "text": "any"
+        },
+        {
+          "id": "C",
+          "text": "some"
+        },
+        {
+          "id": "D",
+          "text": "every"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "dialogue": "Karina: When do you want to play football?\nAniqa: I ___ to play tomorrow, because I don’t need to go to work.",
+      "options": [
+        {
+          "id": "A",
+          "text": "like"
+        },
+        {
+          "id": "B",
+          "text": "likes"
+        },
+        {
+          "id": "C",
+          "text": "liked"
+        },
+        {
+          "id": "D",
+          "text": "’d like"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "dialogue": "Manisha: What did you do at the weekend?\nNicola: I ___ tennis with my friend on Saturday.",
+      "options": [
+        {
+          "id": "A",
+          "text": "play"
+        },
+        {
+          "id": "B",
+          "text": "played"
+        },
+        {
+          "id": "C",
+          "text": "plays"
+        },
+        {
+          "id": "D",
+          "text": "playing"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "dialogue": "Wife: Have we got any cheese in the fridge?\nHusband: No, we haven’t. I’m ___ buy some this afternoon.",
+      "options": [
+        {
+          "id": "A",
+          "text": "go"
+        },
+        {
+          "id": "B",
+          "text": "go to"
+        },
+        {
+          "id": "C",
+          "text": "going"
+        },
+        {
+          "id": "D",
+          "text": "going to"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "dialogue": "Laura: Where ___ you last Tuesday? I tried to phone you.\nBeatriz: Oh, I was visiting my grandmother. I didn’t have my phone with me.",
+      "options": [
+        {
+          "id": "A",
+          "text": "were"
+        },
+        {
+          "id": "B",
+          "text": "was"
+        },
+        {
+          "id": "C",
+          "text": "are"
+        },
+        {
+          "id": "D",
+          "text": "is"
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "dialogue": "Miriam: Are you coming to my party on Tuesday?\nBrian: I’m really sorry, but I ___ to take my daughter to the airport.",
+      "options": [
+        {
+          "id": "A",
+          "text": "has"
+        },
+        {
+          "id": "B",
+          "text": "had"
+        },
+        {
+          "id": "C",
+          "text": "have"
+        },
+        {
+          "id": "D",
+          "text": "having"
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "dialogue": "Saif: Why do you like running?\nIsabella: Because it’s ___ way to keep fit.",
+      "options": [
+        {
+          "id": "A",
+          "text": "best"
+        },
+        {
+          "id": "B",
+          "text": "better"
+        },
+        {
+          "id": "C",
+          "text": "the best"
+        },
+        {
+          "id": "D",
+          "text": "the better"
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "dialogue": "Anna: Have you lived here a long time?\nStefan: Yes, over 40 years. I know ___ of people in this town.",
+      "options": [
+        {
+          "id": "A",
+          "text": "any"
+        },
+        {
+          "id": "B",
+          "text": "lots"
+        },
+        {
+          "id": "C",
+          "text": "more"
+        },
+        {
+          "id": "D",
+          "text": "most"
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "dialogue": "Josef: Why didn’t you come to the cinema last week?\nChloe: I wanted to but I couldn’t. I ___ studying for that test we had on Monday.",
+      "options": [
+        {
+          "id": "A",
+          "text": "was"
+        },
+        {
+          "id": "B",
+          "text": "were"
+        },
+        {
+          "id": "C",
+          "text": "am"
+        },
+        {
+          "id": "D",
+          "text": "been"
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "dialogue": "Anna: That bird’s on the garden table again. I think it’s hungry.\nJuliana: Yes, look! It ___ eat the bread we put there.",
+      "options": [
+        {
+          "id": "A",
+          "text": "is"
+        },
+        {
+          "id": "B",
+          "text": "will"
+        },
+        {
+          "id": "C",
+          "text": "goes to"
+        },
+        {
+          "id": "D",
+          "text": "is going to"
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "dialogue": "Sophie: How long ___ married?\nYing Yue: Two years. I met my husband when I was working in New York.",
+      "options": [
+        {
+          "id": "A",
+          "text": "had you got"
+        },
+        {
+          "id": "B",
+          "text": "did you get"
+        },
+        {
+          "id": "C",
+          "text": "have you been"
+        },
+        {
+          "id": "D",
+          "text": "are you being"
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "dialogue": "David: Have you ___ that new film yet?\nSusanna: No, I haven’t. We could go on Thursday if you like?",
+      "options": [
+        {
+          "id": "A",
+          "text": "see"
+        },
+        {
+          "id": "B",
+          "text": "saw"
+        },
+        {
+          "id": "C",
+          "text": "seen"
+        },
+        {
+          "id": "D",
+          "text": "seeing"
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "dialogue": "Shop Assistant: Excuse me, please. Could I get past?\nCustomer: Oh, I’m sorry. I’m getting in the way, ___ I?",
+      "options": [
+        {
+          "id": "A",
+          "text": "don’t"
+        },
+        {
+          "id": "B",
+          "text": "aren’t"
+        },
+        {
+          "id": "C",
+          "text": "can’t"
+        },
+        {
+          "id": "D",
+          "text": "haven’t"
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "dialogue": "Wife: Advertising is a big business for musicians.\nHusband: Yes, musicians ___ a lot of money for writing short pieces of music.",
+      "options": [
+        {
+          "id": "A",
+          "text": "pay"
+        },
+        {
+          "id": "B",
+          "text": "paid"
+        },
+        {
+          "id": "C",
+          "text": "are paid"
+        },
+        {
+          "id": "D",
+          "text": "are paying"
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "dialogue": "Son: Mum, I’d really like a guitar. Can I have one?\nMother: OK, but if we buy one you ___ have to practise playing it.",
+      "options": [
+        {
+          "id": "A",
+          "text": "will"
+        },
+        {
+          "id": "B",
+          "text": "can"
+        },
+        {
+          "id": "C",
+          "text": "could"
+        },
+        {
+          "id": "D",
+          "text": "must"
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "dialogue": "Juliana: Do you like Brazilian coffee?\nMiriodere: No, I don’t, because it’s ___ strong.",
+      "options": [
+        {
+          "id": "A",
+          "text": "too"
+        },
+        {
+          "id": "B",
+          "text": "such"
+        },
+        {
+          "id": "C",
+          "text": "much"
+        },
+        {
+          "id": "D",
+          "text": "enough"
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "dialogue": "Matthew: Would you like anything from the shop?\nAlicia: Yes, I’d like one of ___ celebrity magazines, please.",
+      "options": [
+        {
+          "id": "A",
+          "text": "most recent"
+        },
+        {
+          "id": "B",
+          "text": "more recent"
+        },
+        {
+          "id": "C",
+          "text": "the most recent"
+        },
+        {
+          "id": "D",
+          "text": "the more recent"
+        }
+      ]
+    },
+    {
+      "number": 31,
+      "dialogue": "Daughter: Mum, my computer is broken again. I really need a new one.\nMother: I ___ buy one if we had the money, but it’s not possible right now.",
+      "options": [
+        {
+          "id": "A",
+          "text": "will"
+        },
+        {
+          "id": "B",
+          "text": "may"
+        },
+        {
+          "id": "C",
+          "text": "should"
+        },
+        {
+          "id": "D",
+          "text": "would"
+        }
+      ]
+    },
+    {
+      "number": 32,
+      "dialogue": "Mother: ___ you packed your suitcase yet? We’re leaving early tomorrow morning.\nSon: I’ll do it later. It won’t take long.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Did"
+        },
+        {
+          "id": "B",
+          "text": "Have"
+        },
+        {
+          "id": "C",
+          "text": "Will"
+        },
+        {
+          "id": "D",
+          "text": "Are"
+        }
+      ]
+    },
+    {
+      "number": 33,
+      "dialogue": "Lucas: Do you play the piano, Natasha?\nNatasha: Well, I ___ play when I was younger, but I’m not sure I remember now.",
+      "options": [
+        {
+          "id": "A",
+          "text": "can"
+        },
+        {
+          "id": "B",
+          "text": "can’t"
+        },
+        {
+          "id": "C",
+          "text": "could"
+        },
+        {
+          "id": "D",
+          "text": "couldn’t"
+        }
+      ]
+    },
+    {
+      "number": 34,
+      "dialogue": "Martina: What did the doctor say about your stomach pains?\nPadma: He asked me what I ___ for the last two days.",
+      "options": [
+        {
+          "id": "A",
+          "text": "eat"
+        },
+        {
+          "id": "B",
+          "text": "had eaten"
+        },
+        {
+          "id": "C",
+          "text": "was eating"
+        },
+        {
+          "id": "D",
+          "text": "would eat"
+        }
+      ]
+    },
+    {
+      "number": 35,
+      "dialogue": "Daughter: Everyone has arrived apart from Pamela.\nMother: Don’t worry, she phoned me this morning and said she ___ be a bit late.",
+      "options": [
+        {
+          "id": "A",
+          "text": "can"
+        },
+        {
+          "id": "B",
+          "text": "must"
+        },
+        {
+          "id": "C",
+          "text": "should"
+        },
+        {
+          "id": "D",
+          "text": "would"
+        }
+      ]
+    },
+    {
+      "number": 36,
+      "dialogue": "Vincent: Did you see the weather forecast? It’s going to be extremely hot this weekend.\nPauline: I know, I can’t believe it! It ___ since Monday.",
+      "options": [
+        {
+          "id": "A",
+          "text": "rains"
+        },
+        {
+          "id": "B",
+          "text": "has been raining"
+        },
+        {
+          "id": "C",
+          "text": "is raining"
+        },
+        {
+          "id": "D",
+          "text": "was raining"
+        }
+      ]
+    },
+    {
+      "number": 37,
+      "dialogue": "Ameena: What colour are you going to paint the living room?\nCharlotte: I ___ probably choose something bright, like yellow.",
+      "options": [
+        {
+          "id": "A",
+          "text": "will"
+        },
+        {
+          "id": "B",
+          "text": "may"
+        },
+        {
+          "id": "C",
+          "text": "can"
+        },
+        {
+          "id": "D",
+          "text": "might"
+        }
+      ]
+    },
+    {
+      "number": 38,
+      "dialogue": "Victor: I’d love to go back in history to see how people lived hundreds of years ago.\nSimon: Me too! If I ___ choose, I’d probably travel to ancient Rome.",
+      "options": [
+        {
+          "id": "A",
+          "text": "can"
+        },
+        {
+          "id": "B",
+          "text": "will"
+        },
+        {
+          "id": "C",
+          "text": "could"
+        },
+        {
+          "id": "D",
+          "text": "would"
+        }
+      ]
+    },
+    {
+      "number": 39,
+      "dialogue": "Stephen: The concert was fantastic yesterday. You ___ have come.\nYuuto: I know. I wanted to, but I had to work late.",
+      "options": [
+        {
+          "id": "A",
+          "text": "must"
+        },
+        {
+          "id": "B",
+          "text": "could"
+        },
+        {
+          "id": "C",
+          "text": "ought"
+        },
+        {
+          "id": "D",
+          "text": "should"
+        }
+      ]
+    },
+    {
+      "number": 40,
+      "dialogue": "Katie: Would you like to go sightseeing or to the beach this afternoon?\nMatthew: I don’t mind, I’ll let you decide.\nKatie: OK, let’s go sightseeing, ___ we?",
+      "options": [
+        {
+          "id": "A",
+          "text": "should"
+        },
+        {
+          "id": "B",
+          "text": "shall"
+        },
+        {
+          "id": "C",
+          "text": "might"
+        },
+        {
+          "id": "D",
+          "text": "would"
+        }
+      ]
+    },
+    {
+      "number": 41,
+      "dialogue": "Amanda: It said on the news that the president also owns all the national newspapers.\nAndrew: That ___ be right! I don’t think that’s true.",
+      "options": [
+        {
+          "id": "A",
+          "text": "must"
+        },
+        {
+          "id": "B",
+          "text": "can’t"
+        },
+        {
+          "id": "C",
+          "text": "won’t"
+        },
+        {
+          "id": "D",
+          "text": "would"
+        }
+      ]
+    },
+    {
+      "number": 42,
+      "dialogue": "Assistant: That meeting was really difficult. What would you have done if you ___ in my position?\nManager: Oh, I think you managed it very well.",
+      "options": [
+        {
+          "id": "A",
+          "text": "are"
+        },
+        {
+          "id": "B",
+          "text": "were"
+        },
+        {
+          "id": "C",
+          "text": "had been"
+        },
+        {
+          "id": "D",
+          "text": "would be"
+        }
+      ]
+    },
+    {
+      "number": 43,
+      "dialogue": "Natalia: My new smartphone doesn’t seem to work.\nKatie: Oh dear! Perhaps you should take it ___ and ask for a refund.",
+      "options": [
+        {
+          "id": "A",
+          "text": "up"
+        },
+        {
+          "id": "B",
+          "text": "out"
+        },
+        {
+          "id": "C",
+          "text": "away"
+        },
+        {
+          "id": "D",
+          "text": "back"
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "dialogue": "Chris: I wish I could be with our cousins …\nAlison: Me too! By this time tomorrow they ___ on a Greek beach while we’re revising for our history test.",
+      "options": [
+        {
+          "id": "A",
+          "text": "sunbathe"
+        },
+        {
+          "id": "B",
+          "text": "will sunbathe"
+        },
+        {
+          "id": "C",
+          "text": "will be sunbathing"
+        },
+        {
+          "id": "D",
+          "text": "will have sunbathed"
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "dialogue": "Son: Are you OK, Mum? You don’t seem very relaxed.\nMother: I just wish I ___ an aisle seat so that I could get up and walk around more easily.",
+      "options": [
+        {
+          "id": "A",
+          "text": "had chosen"
+        },
+        {
+          "id": "B",
+          "text": "have chosen"
+        },
+        {
+          "id": "C",
+          "text": "would choose"
+        },
+        {
+          "id": "D",
+          "text": "should choose"
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "dialogue": "Nicola: I love this picture, but won’t it cost a fortune?\nVictor: No, it’s just a copy. The original, ___ is a portrait of the artist’s friend, sold for €4 million!",
+      "options": [
+        {
+          "id": "A",
+          "text": "whose"
+        },
+        {
+          "id": "B",
+          "text": "which"
+        },
+        {
+          "id": "C",
+          "text": "whom"
+        },
+        {
+          "id": "D",
+          "text": "that"
+        }
+      ]
+    },
+    {
+      "number": 47,
+      "dialogue": "Laura: I can’t believe how talented this artist was.\nEmily: I know, it’s amazing. ___ he was almost 90 when he did them, his paintings are beautiful.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Since"
+        },
+        {
+          "id": "B",
+          "text": "Besides"
+        },
+        {
+          "id": "C",
+          "text": "Although"
+        },
+        {
+          "id": "D",
+          "text": "Therefore"
+        }
+      ]
+    },
+    {
+      "number": 48,
+      "dialogue": "Andrea: I want to buy some new shoes for the winter.\nShan: Well, I ___ looking for a new pair of boots for weeks, but I can’t find anything I like.",
+      "options": [
+        {
+          "id": "A",
+          "text": "am"
+        },
+        {
+          "id": "B",
+          "text": "was"
+        },
+        {
+          "id": "C",
+          "text": "had been"
+        },
+        {
+          "id": "D",
+          "text": "have been"
+        }
+      ]
+    },
+    {
+      "number": 49,
+      "dialogue": "Client: I don’t have much money – just enough to ___.\nAccountant: Well, let me suggest a way of helping you save more.",
+      "options": [
+        {
+          "id": "A",
+          "text": "get by"
+        },
+        {
+          "id": "B",
+          "text": "pay off"
+        },
+        {
+          "id": "C",
+          "text": "do with"
+        },
+        {
+          "id": "D",
+          "text": "make up"
+        }
+      ]
+    },
+    {
+      "number": 50,
+      "dialogue": "Pablo: In April next year I ___ here for ten years exactly.\nAlison: Wow! It really doesn’t seem that long.",
+      "options": [
+        {
+          "id": "A",
+          "text": "will live"
+        },
+        {
+          "id": "B",
+          "text": "will be living"
+        },
+        {
+          "id": "C",
+          "text": "am going to live"
+        },
+        {
+          "id": "D",
+          "text": "will have been living"
+        }
+      ]
+    },
+    {
+      "number": 51,
+      "dialogue": "Student: Is it true that it took Bell and Watson ages to invent the telephone?\nTeacher: Yes. When they finally succeeded, they ___ on it for about 30 years.",
+      "options": [
+        {
+          "id": "A",
+          "text": "must work"
+        },
+        {
+          "id": "B",
+          "text": "had been working"
+        },
+        {
+          "id": "C",
+          "text": "have worked"
+        },
+        {
+          "id": "D",
+          "text": "would be working"
+        }
+      ]
+    },
+    {
+      "number": 52,
+      "dialogue": "Rachel: This would be a lovely place to sit on a dry day.\nNatasha: Yes, I know. I just wish the rain ___.",
+      "options": [
+        {
+          "id": "A",
+          "text": "would stop"
+        },
+        {
+          "id": "B",
+          "text": "has stopped"
+        },
+        {
+          "id": "C",
+          "text": "will have stopped"
+        },
+        {
+          "id": "D",
+          "text": "would be stopping"
+        }
+      ]
+    },
+    {
+      "number": 53,
+      "dialogue": "Student: What’s today’s lesson going to be about?\nTeacher: Today we’re going to learn about a tribe ___ descendants live in Lima, the capital of Peru.",
+      "options": [
+        {
+          "id": "A",
+          "text": "who"
+        },
+        {
+          "id": "B",
+          "text": "which"
+        },
+        {
+          "id": "C",
+          "text": "whose"
+        },
+        {
+          "id": "D",
+          "text": "whom"
+        }
+      ]
+    },
+    {
+      "number": 54,
+      "dialogue": "Andrea: Did your town have a good market?\nKatie: Yes. When I was young we ___ there every Saturday looking for bargains.",
+      "options": [
+        {
+          "id": "A",
+          "text": "had gone"
+        },
+        {
+          "id": "B",
+          "text": "would go"
+        },
+        {
+          "id": "C",
+          "text": "were going"
+        },
+        {
+          "id": "D",
+          "text": "had been going"
+        }
+      ]
+    },
+    {
+      "number": 55,
+      "dialogue": "Daughter: Joanna has been really supportive. I’m so lucky to have her as a friend.\nMother: Yes. Just think – if you hadn’t sat next to her in class at school, you ___ so close now.",
+      "options": [
+        {
+          "id": "A",
+          "text": "won’t be"
+        },
+        {
+          "id": "B",
+          "text": "wouldn’t be"
+        },
+        {
+          "id": "C",
+          "text": "wouldn’t have been"
+        },
+        {
+          "id": "D",
+          "text": "aren’t"
+        }
+      ]
+    },
+    {
+      "number": 56,
+      "dialogue": "David: Did you see the headline this evening?\nNicola: Yes – the Prime Minister was ___ to resign today.",
+      "options": [
+        {
+          "id": "A",
+          "text": "charged"
+        },
+        {
+          "id": "B",
+          "text": "argued"
+        },
+        {
+          "id": "C",
+          "text": "struggled"
+        },
+        {
+          "id": "D",
+          "text": "forced"
+        }
+      ]
+    },
+    {
+      "number": 57,
+      "dialogue": "Student: I’m concerned about the chemical test results I’ve just had from the river.\nProfessor: It ___ be a good idea to check the acid levels as well then.",
+      "options": [
+        {
+          "id": "A",
+          "text": "must"
+        },
+        {
+          "id": "B",
+          "text": "should"
+        },
+        {
+          "id": "C",
+          "text": "might"
+        },
+        {
+          "id": "D",
+          "text": "ought"
+        }
+      ]
+    },
+    {
+      "number": 58,
+      "dialogue": "Aamir: They’ve just announced that our train has been delayed.\nLaura: That’s annoying. We ___ have rushed to get here after all.",
+      "options": [
+        {
+          "id": "A",
+          "text": "needn’t"
+        },
+        {
+          "id": "B",
+          "text": "could"
+        },
+        {
+          "id": "C",
+          "text": "should"
+        },
+        {
+          "id": "D",
+          "text": "mustn’t"
+        }
+      ]
+    },
+    {
+      "number": 59,
+      "dialogue": "Liam: So, your Dad’s got a laptop!\nCian: Yes, I bought it for him last year – until then he ___ a typewriter!",
+      "options": [
+        {
+          "id": "A",
+          "text": "used"
+        },
+        {
+          "id": "B",
+          "text": "has used"
+        },
+        {
+          "id": "C",
+          "text": "has been using"
+        },
+        {
+          "id": "D",
+          "text": "had been using"
+        }
+      ]
+    },
+    {
+      "number": 60,
+      "dialogue": "Isabella: The flight is fully booked, so I won’t be able to go to Barbados next week.\nSafia: If you ___ the ticket sooner, you’d have found a seat.",
+      "options": [
+        {
+          "id": "A",
+          "text": "had booked"
+        },
+        {
+          "id": "B",
+          "text": "were booking"
+        },
+        {
+          "id": "C",
+          "text": "booked"
+        },
+        {
+          "id": "D",
+          "text": "would have booked"
+        }
+      ]
+    },
+    {
+      "number": 61,
+      "dialogue": "Receptionist: You ___ taken a taxi to the hotel since you arrived so late.\nCustomer: It was OK, actually. There was a direct bus service from the airport.",
+      "options": [
+        {
+          "id": "A",
+          "text": "will have"
+        },
+        {
+          "id": "B",
+          "text": "should have"
+        },
+        {
+          "id": "C",
+          "text": "might have"
+        },
+        {
+          "id": "D",
+          "text": "would have"
+        }
+      ]
+    },
+    {
+      "number": 62,
+      "dialogue": "Sophie: Have they finished interviewing for the manager’s position yet?\nRafi: No, but they ___ all the candidates by next Friday.",
+      "options": [
+        {
+          "id": "A",
+          "text": "won’t see"
+        },
+        {
+          "id": "B",
+          "text": "would see"
+        },
+        {
+          "id": "C",
+          "text": "haven’t seen"
+        },
+        {
+          "id": "D",
+          "text": "will have seen"
+        }
+      ]
+    },
+    {
+      "number": 63,
+      "dialogue": "Athlete: ___ hard I try, I can’t run any faster.\nCoach: You’ve improved a lot. I wouldn’t worry about it.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Though"
+        },
+        {
+          "id": "B",
+          "text": "Whereas"
+        },
+        {
+          "id": "C",
+          "text": "However"
+        },
+        {
+          "id": "D",
+          "text": "Considering"
+        }
+      ]
+    },
+    {
+      "number": 64,
+      "dialogue": "Laura: That’s a really beautiful painting. The colours are so vivid.\nJeremy: Yes, it’s amazing to think it was lost for years and ___.",
+      "options": [
+        {
+          "id": "A",
+          "text": "must be restored"
+        },
+        {
+          "id": "B",
+          "text": "had to be restored"
+        },
+        {
+          "id": "C",
+          "text": "has been restoring"
+        },
+        {
+          "id": "D",
+          "text": "would be restoring"
+        }
+      ]
+    },
+    {
+      "number": 65,
+      "dialogue": "Charlotte: I saw the photos from the film festival. Was that you with the actor from The Hobbit?\nNiall: Yes, it was! ___ did I imagine I would ever actually meet him.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Not"
+        },
+        {
+          "id": "B",
+          "text": "Much"
+        },
+        {
+          "id": "C",
+          "text": "Hardly"
+        },
+        {
+          "id": "D",
+          "text": "Little"
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "dialogue": "Pauline: I hear you got soaked on the golf course this morning.\nChris: Yes. I wish I ___ listened to the weather forecast.",
+      "options": [
+        {
+          "id": "A",
+          "text": "had"
+        },
+        {
+          "id": "B",
+          "text": "have"
+        },
+        {
+          "id": "C",
+          "text": "would have"
+        },
+        {
+          "id": "D",
+          "text": "should have"
+        }
+      ]
+    },
+    {
+      "number": 67,
+      "dialogue": "Laura: How was the meeting?\nRicardo: It finished late because Victor didn’t arrive until 5 pm. He told me he ___ been given the wrong directions.",
+      "options": [
+        {
+          "id": "A",
+          "text": "has"
+        },
+        {
+          "id": "B",
+          "text": "had"
+        },
+        {
+          "id": "C",
+          "text": "should have"
+        },
+        {
+          "id": "D",
+          "text": "would have"
+        }
+      ]
+    },
+    {
+      "number": 68,
+      "dialogue": "Andrew: I picked up some of that cat food you wanted.\nPedro: Oh good. Once ___ to these new cat biscuits, they won’t want to go back to the other stuff.",
+      "options": [
+        {
+          "id": "A",
+          "text": "we’ve switched"
+        },
+        {
+          "id": "B",
+          "text": "we’ll be switching"
+        },
+        {
+          "id": "C",
+          "text": "we’ll have switched"
+        },
+        {
+          "id": "D",
+          "text": "we’ve been switched"
+        }
+      ]
+    },
+    {
+      "number": 69,
+      "dialogue": "Antonia: Has your son done well in his exams?\nPhillip: Yes. Only once ___ he wasn’t sufficiently prepared, but he can take that one again.",
+      "options": [
+        {
+          "id": "A",
+          "text": "he found"
+        },
+        {
+          "id": "B",
+          "text": "he has found"
+        },
+        {
+          "id": "C",
+          "text": "did he find"
+        },
+        {
+          "id": "D",
+          "text": "could he find"
+        }
+      ]
+    },
+    {
+      "number": 70,
+      "dialogue": "Son: I had a bit of a stomach ache this morning.\nMother: Oh dear! Well, I did say you ___ eaten that chicken last night.",
+      "options": [
+        {
+          "id": "A",
+          "text": "wouldn’t have"
+        },
+        {
+          "id": "B",
+          "text": "couldn’t have"
+        },
+        {
+          "id": "C",
+          "text": "mustn’t have"
+        },
+        {
+          "id": "D",
+          "text": "shouldn’t have"
+        }
+      ]
+    }
+  ],
+  "answer_key": {
+    "1": "A",
+    "2": "C",
+    "3": "D",
+    "4": "C",
+    "5": "C",
+    "6": "B",
+    "7": "A",
+    "8": "C",
+    "9": "A",
+    "10": "C",
+    "11": "D",
+    "12": "C",
+    "13": "D",
+    "14": "C",
+    "15": "D",
+    "16": "B",
+    "17": "D",
+    "18": "A",
+    "19": "C",
+    "20": "C",
+    "21": "B",
+    "22": "A",
+    "23": "D",
+    "24": "C",
+    "25": "C",
+    "26": "B",
+    "27": "C",
+    "28": "A",
+    "29": "A",
+    "30": "C",
+    "31": "D",
+    "32": "B",
+    "33": "C",
+    "34": "B",
+    "35": "D",
+    "36": "B",
+    "37": "A",
+    "38": "C",
+    "39": "D",
+    "40": "B",
+    "41": "B",
+    "42": "C",
+    "43": "D",
+    "44": "C",
+    "45": "A",
+    "46": "B",
+    "47": "C",
+    "48": "D",
+    "49": "A",
+    "50": "D",
+    "51": "B",
+    "52": "A",
+    "53": "C",
+    "54": "B",
+    "55": "B",
+    "56": "D",
+    "57": "C",
+    "58": "A",
+    "59": "D",
+    "60": "A",
+    "61": "B",
+    "62": "D",
+    "63": "C",
+    "64": "B",
+    "65": "D",
+    "66": "A",
+    "67": "B",
+    "68": "A",
+    "69": "C",
+    "70": "D"
+  },
+  "placement_levels": [
+    {
+      "question_range": "1-6",
+      "min_question": 1,
+      "max_question": 6,
+      "level": "Language Hub Beginner"
+    },
+    {
+      "question_range": "7-20",
+      "min_question": 7,
+      "max_question": 20,
+      "level": "Language Hub Elementary"
+    },
+    {
+      "question_range": "21-34",
+      "min_question": 21,
+      "max_question": 34,
+      "level": "Language Hub Pre-Intermediate"
+    },
+    {
+      "question_range": "35-48",
+      "min_question": 35,
+      "max_question": 48,
+      "level": "Language Hub Intermediate"
+    },
+    {
+      "question_range": "49-62",
+      "min_question": 49,
+      "max_question": 62,
+      "level": "Language Hub Upper Intermediate"
+    },
+    {
+      "question_range": "63-70",
+      "min_question": 63,
+      "max_question": 70,
+      "level": "Language Hub Advanced"
+    }
+  ],
+  "teacher_instructions": [
+    "Allow a maximum of 30 minutes for the Test.",
+    "The questions in the Placement Test become progressively difficult. Students should only attempt as many questions as they feel they are able to within the time allowed.",
+    "Placement of candidates according to the scores on the Test is based on the assumption that students have attempted to answer all 70 questions.",
+    "Placement is at the teacher’s discretion."
+  ],
+  "placement_guidance": [
+    "A score of 18/70 would mean a candidate would probably be ready for Pre-Intermediate.",
+    "A score of 27/70 would place a candidate in the second half of Pre-Intermediate.",
+    "A score above 60 would place students at Advanced."
+  ]
+}
