@@ -20,7 +20,8 @@ import { EasterEggService } from './easter-egg.service';
 
         <nav aria-label="Main navigation" class="flex items-center gap-2 sm:gap-5">
           <a routerLink="/2-bac" routerLinkActive="text-[#0A6B6B]" [routerLinkActiveOptions]="{ exact: false }" class="inline-flex min-h-11 items-center rounded-sm px-2 text-sm font-semibold hover:text-[#0A6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] sm:px-3">Courses</a>
-          <a routerLink="/2-bac/reading" routerLinkActive="text-[#0A6B6B]" class="hidden min-h-11 items-center rounded-sm px-3 text-sm font-semibold hover:text-[#0A6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] sm:inline-flex">Reading</a>
+          <a routerLink="/2-bac/tenses" routerLinkActive="text-[#0A6B6B]" class="hidden min-h-11 items-center rounded-sm px-3 text-sm font-semibold hover:text-[#0A6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] sm:inline-flex">Tenses</a>
+          <a routerLink="/irregular-verbs" routerLinkActive="text-[#0A6B6B]" class="hidden min-h-11 items-center rounded-sm px-3 text-sm font-semibold hover:text-[#0A6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] sm:inline-flex">Irregular Verbs</a>
         </nav>
 
         <div #accountBoundary class="relative flex shrink-0 items-center gap-2">

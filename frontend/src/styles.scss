@@ -155,3 +155,142 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .auth-input, .auth-btn { transition: none; }
 }
+
+@media print {
+  app-site-navbar,
+  footer,
+  .irregular-print-button,
+  .irregular-verbs-page .resource-intro,
+  .irregular-verbs-page .irregular-group-heading {
+    display: none !important;
+  }
+
+  .irregular-verbs-page {
+    min-height: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+    padding: 0 !important;
+  }
+
+  .irregular-page-shell { max-width: none !important; margin: 0 !important; }
+  .irregular-groups-container { display: block !important; margin: 0 !important; }
+  .irregular-verbs-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 12pt !important;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .irregular-verbs-group > div { overflow: visible !important; margin-top: 0 !important; border: 0 !important; }
+  .irregular-verbs-group table { width: 100% !important; min-width: 0 !important; table-layout: fixed; border-collapse: collapse !important; color: #111 !important; }
+  .irregular-verbs-group caption { caption-side: top; padding: 0 0 6pt; text-align: left; font-weight: 700; }
+  .irregular-verbs-group th,
+  .irregular-verbs-group td { border: 1px solid #444 !important; padding: 5pt 7pt !important; background: #fff !important; color: #111 !important; }
+}
+
+/* Scoped to the ordered-past timeline variant. */
+app-tense-timeline .ordered-past-track { position: relative; height: 1.4rem; margin: .65rem 0 0; }
+app-tense-timeline .ordered-past-line { position: absolute; top: .55rem; left: 16%; right: 16%; border-top: 2px dashed #91B8A8; }
+app-tense-timeline .ordered-past-dot { position: absolute; z-index: 1; top: .2rem; width: .8rem; height: .8rem; border: 2px solid #fff; border-radius: 9999px; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; }
+app-tense-timeline .ordered-past-dot-first { left: 16%; }
+app-tense-timeline .ordered-past-dot-second { right: 16%; background: #0A6B6B; box-shadow: 0 0 0 2px #084F4F; }
+app-tense-timeline .ordered-past-arrow { position: absolute; z-index: 2; top: -.15rem; left: calc(50% - .7rem); color: #0A6B6B; font-size: 1.35rem; font-weight: 900; animation: before-arrow 1.8s ease-in-out infinite; }
+@keyframes before-arrow { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) {
+  app-tense-timeline .ordered-past-arrow { animation: none; transform: none; }
+}
+
+/* Scoped to the ongoing past-to-present timeline variant. */
+app-tense-timeline .duration-track { position: relative; height: 1.25rem; margin-top: 1rem; }
+app-tense-timeline .duration-origin { position: absolute; z-index: 2; top: .2rem; left: 8%; width: .8rem; height: .8rem; border: 2px solid #fff; border-radius: 50%; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; }
+app-tense-timeline .duration-bar { position: absolute; top: .46rem; left: 8%; right: 10%; height: .25rem; border-radius: 9999px; background: #0A6B6B; transform-origin: left; animation: duration-extend 2.6s ease-in-out infinite; }
+app-tense-timeline .duration-pulse { position: absolute; z-index: 1; top: .36rem; width: .45rem; height: .45rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #0A6B6B; animation: duration-pulse 1.8s ease-in-out infinite; }
+app-tense-timeline .duration-pulse-one { left: 30%; }
+app-tense-timeline .duration-pulse-two { left: 52%; animation-delay: .3s; }
+app-tense-timeline .duration-pulse-three { left: 74%; animation-delay: .6s; }
+app-tense-timeline .duration-arrow { position: absolute; top: -.05rem; right: 7%; color: #0A6B6B; font-size: 1.4rem; font-weight: 900; }
+app-tense-timeline .duration-now-line { position: absolute; top: -.2rem; right: 5%; height: 1.25rem; border-right: 2px solid #0B3B3B; }
+@keyframes duration-extend { 0%, 100% { opacity: .8; transform: scaleX(.9); } 50% { opacity: 1; transform: scaleX(1); } }
+@keyframes duration-pulse { 0%, 100% { opacity: .55; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) {
+  app-tense-timeline .duration-bar,
+  app-tense-timeline .duration-pulse { animation: none; opacity: 1; transform: none; }
+}
+
+/* Scoped to the Past Perfect Continuous timeline variant. */
+app-tense-timeline .ongoing-until-past-track { position: relative; height: 1.5rem; margin: .7rem 0 0; }
+app-tense-timeline .ongoing-until-past-line { position: absolute; top: .58rem; left: 8%; right: 10%; height: .3rem; border-radius: 9999px; background: #0A6B6B; transform-origin: left; animation: past-duration-flow 2.8s ease-in-out infinite; }
+app-tense-timeline .ongoing-until-past-start,
+app-tense-timeline .ongoing-until-past-stop { position: absolute; z-index: 2; top: .3rem; width: .85rem; height: .85rem; border: 2px solid #fff; border-radius: 50%; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; }
+app-tense-timeline .ongoing-until-past-start { left: 7%; }
+app-tense-timeline .ongoing-until-past-stop { right: 9%; background: #9B3D2D; box-shadow: 0 0 0 2px #7D2E23; }
+app-tense-timeline .ongoing-until-past-pulse { position: absolute; z-index: 1; top: .52rem; width: .4rem; height: .4rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #0A6B6B; animation: past-duration-pulse 1.8s ease-in-out infinite; }
+app-tense-timeline .ongoing-until-past-pulse-one { left: 28%; }
+app-tense-timeline .ongoing-until-past-pulse-two { left: 49%; animation-delay: .3s; }
+app-tense-timeline .ongoing-until-past-pulse-three { left: 70%; animation-delay: .6s; }
+@keyframes past-duration-flow { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+@keyframes past-duration-pulse { 0%, 100% { opacity: .58; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) {
+  app-tense-timeline .ongoing-until-past-line,
+  app-tense-timeline .ongoing-until-past-pulse { animation: none; opacity: 1; transform: none; }
+}
+
+/* Scoped to the Future Simple timeline variant. */
+app-tense-timeline .future-point-track { position: relative; height: 1.5rem; margin: .7rem 0 0; }
+app-tense-timeline .future-point-line { position: absolute; top: .6rem; left: 5%; right: 10%; height: 2px; background: #91B8A8; }
+app-tense-timeline .future-point-now-line { position: absolute; z-index: 1; top: .08rem; left: 5%; height: 1.15rem; border-left: 2px solid #0B3B3B; }
+app-tense-timeline .future-point-dot { position: absolute; z-index: 2; top: .2rem; right: 9%; width: .85rem; height: .85rem; border: 2px solid #fff; border-radius: 50%; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; animation: future-point-arrive 2.4s ease-in-out infinite; }
+@keyframes future-point-arrive { 0%, 100% { transform: scale(.88); box-shadow: 0 0 0 2px #C96C13, 0 0 0 0 rgba(245, 166, 35, 0); } 50% { transform: scale(1.12); box-shadow: 0 0 0 2px #C96C13, 0 0 0 .45rem rgba(245, 166, 35, .2); } }
+@media (prefers-reduced-motion: reduce) {
+  app-tense-timeline .future-point-dot { animation: none; transform: none; }
+}
+
+/* Scoped to the Future Continuous timeline variant. */
+app-tense-timeline .future-ongoing-track { position: relative; height: 1.6rem; margin: .7rem 0 0; }
+app-tense-timeline .future-ongoing-line { position: absolute; top: .72rem; left: 5%; right: 8%; height: 2px; background: #91B8A8; }
+app-tense-timeline .future-ongoing-now-line { position: absolute; z-index: 1; top: .2rem; left: 5%; height: 1.15rem; border-left: 2px solid #0B3B3B; }
+app-tense-timeline .future-ongoing-window { position: absolute; top: .47rem; left: 56%; width: 32%; height: .5rem; border-radius: 9999px; background: #0A6B6B; transform-origin: left; animation: future-ongoing-span 2.8s ease-in-out infinite; }
+app-tense-timeline .future-ongoing-pulse { position: absolute; z-index: 1; top: .55rem; width: .35rem; height: .35rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #0A6B6B; animation: future-ongoing-pulse 1.8s ease-in-out infinite; }
+app-tense-timeline .future-ongoing-pulse-one { left: 66%; }
+app-tense-timeline .future-ongoing-pulse-two { left: 79%; animation-delay: .4s; }
+app-tense-timeline .future-ongoing-moment { position: absolute; z-index: 2; top: .22rem; left: 88%; width: .9rem; height: .9rem; border: 2px solid #fff; border-radius: 50%; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; }
+@keyframes future-ongoing-span { 0%, 100% { opacity: .82; transform: scaleX(.9); } 50% { opacity: 1; transform: scaleX(1); } }
+@keyframes future-ongoing-pulse { 0%, 100% { opacity: .55; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) {
+  app-tense-timeline .future-ongoing-window,
+  app-tense-timeline .future-ongoing-pulse { animation: none; opacity: 1; transform: none; }
+}
+
+/* Scoped to the Future Perfect timeline variant. */
+app-tense-timeline .future-completed-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .65rem; text-align: center; font-size: .75rem; font-weight: 700; line-height: 1.25rem; color: #173E3D; }
+app-tense-timeline .future-completed-track { position: relative; height: 1.65rem; margin: .1rem 0 0; }
+app-tense-timeline .future-completed-line { position: absolute; top: .75rem; left: 5%; right: 8%; height: 2px; background: #91B8A8; }
+app-tense-timeline .future-completed-now-line { position: absolute; z-index: 1; top: .2rem; left: 5%; height: 1.15rem; border-left: 2px solid #0B3B3B; }
+app-tense-timeline .future-completed-dot,
+app-tense-timeline .future-completed-deadline { position: absolute; z-index: 2; top: .34rem; width: .85rem; height: .85rem; border: 2px solid #fff; border-radius: 50%; }
+app-tense-timeline .future-completed-dot { left: 59%; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; animation: future-completion-mark 2.4s ease-in-out infinite; }
+app-tense-timeline .future-completed-deadline { right: 8%; background: #0A6B6B; box-shadow: 0 0 0 2px #084F4F; }
+app-tense-timeline .future-completed-arrow { position: absolute; z-index: 1; top: .1rem; left: 75%; color: #0A6B6B; font-size: 1.25rem; font-weight: 900; animation: future-before-arrow 1.8s ease-in-out infinite; }
+@keyframes future-completion-mark { 0%, 100% { transform: scale(.88); } 50% { transform: scale(1.12); } }
+@keyframes future-before-arrow { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) {
+  app-tense-timeline .future-completed-dot,
+  app-tense-timeline .future-completed-arrow { animation: none; transform: none; }
+}
+
+/* Scoped to the Future Perfect Continuous timeline variant. */
+app-tense-timeline .future-duration-track { position: relative; height: 1.6rem; margin: .7rem 0 0; }
+app-tense-timeline .future-duration-now-line { position: absolute; z-index: 1; top: .2rem; left: 5%; height: 1.15rem; border-left: 2px solid #0B3B3B; }
+app-tense-timeline .future-duration-bar { position: absolute; top: .62rem; left: 5%; right: 8%; height: .3rem; border-radius: 9999px; background: #0A6B6B; transform-origin: left; animation: future-duration-extend 2.8s ease-in-out infinite; }
+app-tense-timeline .future-duration-pulse { position: absolute; z-index: 1; top: .55rem; width: .4rem; height: .4rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #0A6B6B; animation: future-duration-pulse 1.8s ease-in-out infinite; }
+app-tense-timeline .future-duration-pulse-one { left: 28%; }
+app-tense-timeline .future-duration-pulse-two { left: 49%; animation-delay: .3s; }
+app-tense-timeline .future-duration-pulse-three { left: 70%; animation-delay: .6s; }
+app-tense-timeline .future-duration-marker { position: absolute; z-index: 2; top: .34rem; right: 7%; width: .85rem; height: .85rem; border: 2px solid #fff; border-radius: 50%; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; }
+@keyframes future-duration-extend { 0%, 100% { opacity: .82; transform: scaleX(.9); } 50% { opacity: 1; transform: scaleX(1); } }
+@keyframes future-duration-pulse { 0%, 100% { opacity: .55; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) {
+  app-tense-timeline .future-duration-bar,
+  app-tense-timeline .future-duration-pulse { animation: none; opacity: 1; transform: none; }
+}
