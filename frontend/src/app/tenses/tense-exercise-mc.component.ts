@@ -1,6 +1,17 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { IrregularVerbsPopupComponent } from '../shared/irregular-verbs-popup.component';
+
+const IRREGULAR_VERB_SLUGS = new Set([
+  'past-simple',
+  'present-perfect',
+  'present-perfect-continuous',
+  'past-perfect',
+  'past-perfect-continuous',
+  'future-perfect',
+  'future-perfect-continuous',
+]);
 
 interface McQuestion {
   id: string;
@@ -24,7 +35,7 @@ interface McSubmitResponse {
 @Component({
   selector: 'app-tense-exercise-mc',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, IrregularVerbsPopupComponent],
   template: `
     <main class="min-h-screen bg-[#F7F5F0] px-5 py-8 text-[#4B5B5B] sm:px-8 sm:py-12">
       <div class="mx-auto max-w-4xl">
@@ -34,6 +45,10 @@ interface McSubmitResponse {
           <h1 class="font-display mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{{ title() }}</h1>
           <p class="mt-2 text-sm leading-6 text-white/90">Choose one answer for each question, then submit the exercise.</p>
         </header>
+
+        @if (showIrregularVerbs()) {
+          <div class="mt-4 flex justify-end"><app-irregular-verbs-popup /></div>
+        }
 
         @if (loading()) {
           <section class="mt-5 rounded-2xl bg-white p-6" aria-busy="true" aria-live="polite">Loading questions…</section>
@@ -117,6 +132,7 @@ export class TenseExerciseMcComponent {
     if (known[id]) return known[id];
     return id.split('-').map((word) => word ? word[0].toUpperCase() + word.slice(1) : '').join(' ');
   });
+  protected readonly showIrregularVerbs = computed(() => IRREGULAR_VERB_SLUGS.has(this.slug()));
 
   constructor() {
     this.route.paramMap.subscribe((params) => {
