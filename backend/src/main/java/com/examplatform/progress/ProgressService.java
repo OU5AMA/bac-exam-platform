@@ -21,6 +21,7 @@ public class ProgressService {
         if (request.score() > request.maxScore()) {
             throw new IllegalArgumentException("Score cannot be greater than maxScore.");
         }
+        ProgressSkill.from(request.skill());
         streakService.recordActivity(user);
         UserProgress saved = userProgressRepository.save(new UserProgress(user, request));
         return new ProgressSaveResponse(saved.getId(), saved.getUnitNumber(), saved.getSkill(), saved.getScore(), saved.getMaxScore(), saved.getRecordedAt());

@@ -10,26 +10,19 @@ import { ClassPanelComponent } from '../classes/class-panel.component';
 
 type TimeRange = 'week' | 'month' | 'all';
 type MasterySkill = 'Vocabulary' | 'Grammar' | 'Reading' | 'Function' | 'Writing';
-type TimelineDataset = { label: string; data: number[]; color: string };
+type TimelineDataset = { label: string; data: (number | null)[]; color: string };
 type TimelineRangeData = { labels: string[]; datasets: TimelineDataset[] };
 type ProgressRecord = { unitNumber: number; skill: string; score: number; maxScore: number; recordedAt: string };
 type BadgeDisplay = { code: string; title: string; description: string; icon: string; background: string; foreground: string };
 type PointsSummary = { individualPoints: number; className: string | null; classPoints: number | null };
 
 const TIMELINE_SERIES = [
-  { label: 'Reading Comprehension', color: '#16A34A' },
-  { label: 'Vocabulary', color: '#7C3AED' },
-  { label: 'Grammar', color: '#F97316' },
-  { label: 'Function', color: '#2563EB' },
-  { label: 'Writing', color: '#DC2626' },
+  { label: 'Reading Comprehension', skill: 'Reading' as MasterySkill, color: '#16A34A' },
+  { label: 'Vocabulary', skill: 'Vocabulary' as MasterySkill, color: '#7C3AED' },
+  { label: 'Grammar', skill: 'Grammar' as MasterySkill, color: '#F97316' },
+  { label: 'Function', skill: 'Function' as MasterySkill, color: '#2563EB' },
+  { label: 'Writing', skill: 'Writing' as MasterySkill, color: '#DC2626' },
 ];
-
-function createTimelineData(labels: string[], values: number[][]): TimelineRangeData {
-  return {
-    labels,
-    datasets: TIMELINE_SERIES.map((series, index) => ({ ...series, data: values[index] })),
-  };
-}
 
 const BADGE_CATALOG: Record<string, BadgeDisplay> = {
   GRAMMAR_GURU: { code: 'GRAMMAR_GURU', title: 'Grammar Guru', description: 'Scored 100% on a grammar exercise.', icon: '✓', background: '#E8F0FE', foreground: '#174EA6' },
@@ -152,6 +145,18 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
             <div class="relative mt-5 h-80 w-full sm:h-96">
               <canvas #progressChart role="img" [attr.aria-label]="currentChart() === 'timeline' ? 'Line chart titled Exam Progress, showing Reading Comprehension, Vocabulary, Grammar, Function, and Writing scores for ' + selectedTimeRangeLabel() + '.' : 'Radar chart titled Skill Mastery, showing Vocabulary, Grammar, Reading, Function, and Writing mastery percentages for ' + selectedUnitLabel() + '.'" aria-describedby="progress-chart-description"></canvas>
             </div>
+            @if (currentChart() === 'timeline') {
+              @if (progressLoading()) {
+                <p class="mt-3 text-sm text-[#536361]" role="status">Loading your saved scores…</p>
+              } @else if (progressError()) {
+                <div class="mt-3 flex flex-wrap items-center gap-3 text-sm text-[#7A1810]" role="alert">
+                  <span>Score history is temporarily unavailable.</span>
+                  <button type="button" (click)="reloadProgress()" class="min-h-11 rounded-lg border border-[#0A6B6B] px-4 font-bold text-[#075B5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Try again</button>
+                </div>
+              } @else if (!activeTimeline().labels.length) {
+                <p class="mt-3 rounded-xl border border-dashed border-[#C9D8D1] bg-white/70 p-4 text-sm leading-6 text-[#4B5B5B]" role="status">Your score history will appear here after you complete a scored exercise.</p>
+              }
+            }
             @if (currentChart() === 'mastery' && selectedUnit() === 'current') {
               <section aria-labelledby="started-units-heading" class="mt-6 border-t border-[#E5E7E5] pt-5">
                 <h3 id="started-units-heading" class="font-display text-base font-bold text-[#0B3B3B]">Your started units</h3>
@@ -184,7 +189,7 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
                   <table id="progress-chart-data" [attr.aria-label]="'Exam Progress scores for ' + selectedTimeRangeLabel()" class="min-w-[42rem] w-full border-collapse text-left text-sm">
                     <caption class="sr-only">Exam Progress scores for {{ selectedTimeRangeLabel() }}</caption>
                     <thead><tr class="border-b border-[#DDE5E1] text-[#173E3D]"><th scope="col" class="px-2 py-2 font-bold">{{ selectedTimeRangeLabel() === 'Last Week' ? 'Day' : 'Period' }}</th>@for (dataset of activeTimeline().datasets; track dataset.label) { <th scope="col" class="px-2 py-2 font-bold">{{ dataset.label }}</th> }</tr></thead>
-                    <tbody>@for (period of activeTimeline().labels; track $index; let periodIndex = $index) { <tr class="border-b border-[#EDF0EE] last:border-0"><th scope="row" class="px-2 py-2 font-semibold text-[#173E3D]">{{ period }}</th>@for (dataset of activeTimeline().datasets; track dataset.label) { <td class="px-2 py-2 text-[#4B5B5B]">{{ dataset.data[periodIndex] }}</td> }</tr> }</tbody>
+                    <tbody>@for (period of activeTimeline().labels; track $index; let periodIndex = $index) { <tr class="border-b border-[#EDF0EE] last:border-0"><th scope="row" class="px-2 py-2 font-semibold text-[#173E3D]">{{ period }}</th>@for (dataset of activeTimeline().datasets; track dataset.label) { <td class="px-2 py-2 text-[#4B5B5B]">{{ dataset.data[periodIndex] ?? '—' }}</td> }</tr> }</tbody>
                   </table>
                 } @else {
                   <table id="progress-chart-data" [attr.aria-label]="'Skill Mastery percentages for ' + selectedUnitLabel()" class="min-w-72 w-full border-collapse text-left text-sm">
@@ -233,39 +238,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     ...Array.from({ length: 10 }, (_, index) => ({ value: String(index + 1), label: `Unit ${index + 1}` })),
   ];
 
-  private readonly timelineRanges: Record<TimeRange, TimelineRangeData> = {
-    week: createTimelineData(
-      ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-      [
-        [70, 72, 75, 74, 78, 82, 85],
-        [60, 63, 65, 68, 70, 72, 75],
-        [55, 58, 60, 62, 65, 68, 70],
-        [80, 82, 84, 85, 88, 90, 92],
-        [45, 48, 50, 54, 58, 62, 65],
-      ],
-    ),
-    month: createTimelineData(
-      ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-      [
-        [62, 67, 73, 80],
-        [52, 59, 66, 73],
-        [43, 51, 60, 68],
-        [71, 76, 82, 89],
-        [32, 41, 51, 62],
-      ],
-    ),
-    all: createTimelineData(
-      ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
-      [
-        [60, 65, 70, 75, 80, 85],
-        [50, 60, 65, 70, 75, 80],
-        [40, 50, 55, 65, 70, 75],
-        [70, 75, 80, 85, 90, 95],
-        [30, 40, 45, 55, 60, 70],
-      ],
-    ),
-  };
-  protected readonly activeTimeline = computed(() => this.timelineRanges[this.selectedTimeRange()]);
+  protected readonly activeTimeline = computed(() => this.createTimeline(this.selectedTimeRange()));
 
   protected readonly masterySkills = computed(() => (['Vocabulary', 'Grammar', 'Reading', 'Function', 'Writing'] as MasterySkill[]).map((label) => ({
     label,
@@ -296,6 +269,12 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
         next: (summary) => this.pointsSummary.set(summary),
         error: () => this.pointsError.set(true),
       });
+    this.reloadProgress();
+  }
+
+  protected reloadProgress(): void {
+    this.progressLoading.set(true);
+    this.progressError.set(false);
     this.http.get<ProgressRecord[]>('/api/progress/history')
       .pipe(finalize(() => this.progressLoading.set(false)))
       .subscribe({
@@ -335,6 +314,59 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
 
   protected selectedUnitLabel(): string {
     return this.unitOptions.find((option) => option.value === this.selectedUnit())?.label ?? 'All Units';
+  }
+
+  private createTimeline(range: TimeRange): TimelineRangeData {
+    const now = new Date();
+    const cutoff = new Date(now);
+    if (range === 'week') cutoff.setDate(cutoff.getDate() - 6);
+    if (range === 'month') cutoff.setDate(cutoff.getDate() - 29);
+    cutoff.setHours(0, 0, 0, 0);
+
+    const groups = new Map<string, { label: string; skills: Map<MasterySkill, { score: number; maxScore: number }> }>();
+    for (const record of this.progressRecords()) {
+      const skill = this.normalizeSkill(record.skill);
+      const date = new Date(record.recordedAt);
+      if (!skill || !Number.isFinite(date.getTime()) || date > now || (range !== 'all' && date < cutoff)) continue;
+
+      let bucketDate = new Date(date);
+      let key: string;
+      let label: string;
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      if (range === 'week') {
+        key = `${date.getFullYear()}-${month}-${day}`;
+        label = date.toLocaleDateString(undefined, { weekday: 'short' });
+      } else if (range === 'month') {
+        bucketDate.setDate(bucketDate.getDate() - ((bucketDate.getDay() + 6) % 7));
+        bucketDate.setHours(0, 0, 0, 0);
+        key = `${bucketDate.getFullYear()}-${String(bucketDate.getMonth() + 1).padStart(2, '0')}-${String(bucketDate.getDate()).padStart(2, '0')}`;
+        label = `Week of ${bucketDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+      } else {
+        key = `${date.getFullYear()}-${month}`;
+        label = date.toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+      }
+
+      const group = groups.get(key) ?? { label, skills: new Map<MasterySkill, { score: number; maxScore: number }>() };
+      const totals = group.skills.get(skill) ?? { score: 0, maxScore: 0 };
+      totals.score += record.score;
+      totals.maxScore += record.maxScore;
+      group.skills.set(skill, totals);
+      groups.set(key, group);
+    }
+
+    const keys = [...groups.keys()].sort();
+    return {
+      labels: keys.map((key) => groups.get(key)!.label),
+      datasets: TIMELINE_SERIES.map((series) => ({
+        label: series.label,
+        color: series.color,
+        data: keys.map((key) => {
+          const totals = groups.get(key)!.skills.get(series.skill);
+          return totals ? Math.round((totals.score / totals.maxScore) * 100) : null;
+        }),
+      })),
+    };
   }
 
   private calculateSkillMastery(skill: MasterySkill, unit: string): number {
@@ -412,7 +444,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
             labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 16, color: '#344747' },
           },
           tooltip: {
-            callbacks: { label: (context) => `${context.dataset.label}: ${context.parsed.y} / 100` },
+            callbacks: { label: (context) => context.parsed.y === null ? '' : `${context.dataset.label}: ${context.parsed.y} / 100` },
           },
         },
         scales: {
