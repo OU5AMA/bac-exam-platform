@@ -4,6 +4,8 @@ import com.examplatform.user.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class ProgressService {
     private final UserProgressRepository userProgressRepository;
@@ -22,5 +24,12 @@ public class ProgressService {
         streakService.recordActivity(user);
         UserProgress saved = userProgressRepository.save(new UserProgress(user, request));
         return new ProgressSaveResponse(saved.getId(), saved.getUnitNumber(), saved.getSkill(), saved.getScore(), saved.getMaxScore(), saved.getRecordedAt());
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProgressRecordResponse> getProgressHistory(User user) {
+        return userProgressRepository.findByUser_IdOrderByRecordedAtAsc(user.getId()).stream()
+                .map(ProgressRecordResponse::from)
+                .toList();
     }
 }
