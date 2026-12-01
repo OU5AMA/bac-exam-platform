@@ -1,0 +1,23 @@
+{
+  "id": "unit-2_normal_2",
+  "title": "Unit 2 · Humour · Normal 2",
+  "difficulty": "normal",
+  "grid": { "rows": 13, "cols": 13 },
+  "words": [
+    { "answer": "ENTERTAIN", "clue": "To amuse or interest an audience.", "row": 2, "col": 3, "direction": "down" },
+    { "answer": "LAUGHTER", "clue": "The sound or act of laughing.", "row": 8, "col": 2, "direction": "across" },
+    { "answer": "AUDIENCE", "clue": "The people watching or listening to a show.", "row": 5, "col": 11, "direction": "down" },
+    { "answer": "PERFORM", "clue": "To present a show, song, or other work to people.", "row": 5, "col": 2, "direction": "across" },
+    { "answer": "STANDUP", "clue": "Comedy performed by one person speaking to an audience.", "row": 4, "col": 6, "direction": "across" },
+    { "answer": "SKETCH", "clue": "A short comic scene or performance.", "row": 12, "col": 5, "direction": "across" },
+    { "answer": "SCRIPT", "clue": "The written words for a play, film, or show.", "row": 1, "col": 2, "direction": "down" },
+    { "answer": "CHUCKLE", "clue": "A quiet or brief laugh.", "row": 3, "col": 6, "direction": "across" },
+    { "answer": "SNICKER", "clue": "A small, often partly hidden laugh.", "row": 6, "col": 12, "direction": "down" },
+    { "answer": "FOOLISH", "clue": "Silly or lacking good sense.", "row": 5, "col": 10, "direction": "down" },
+    { "answer": "PRANK", "clue": "A playful trick played on someone.", "row": 11, "col": 5, "direction": "across" },
+    { "answer": "TEASE", "clue": "To make fun of someone in a playful way.", "row": 7, "col": 5, "direction": "across" },
+    { "answer": "JESTER", "clue": "A performer who entertained people with jokes long ago.", "row": 10, "col": 4, "direction": "across" },
+    { "answer": "RIDICULOUS", "clue": "So silly or unreasonable that it may make people laugh.", "row": 6, "col": 3, "direction": "across" },
+    { "answer": "AMUSEMENT", "clue": "Enjoyment or entertainment that makes you smile.", "row": 4, "col": 8, "direction": "down" }
+  ]
+}

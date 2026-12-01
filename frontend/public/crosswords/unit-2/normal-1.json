@@ -1,0 +1,23 @@
+{
+  "id": "unit-2_normal_1",
+  "title": "Unit 2 · Humour · Normal 1",
+  "difficulty": "normal",
+  "grid": { "rows": 13, "cols": 13 },
+  "words": [
+    { "answer": "COMEDIAN", "clue": "A person who tells jokes or performs comedy.", "row": 6, "col": 5, "direction": "across" },
+    { "answer": "GIGGLING", "clue": "Laughing in a light, repeated way.", "row": 5, "col": 10, "direction": "down" },
+    { "answer": "AMUSING", "clue": "Funny or entertaining.", "row": 5, "col": 7, "direction": "down" },
+    { "answer": "COMEDY", "clue": "A show or story made to make people laugh.", "row": 6, "col": 5, "direction": "down" },
+    { "answer": "HUMOUR", "clue": "The quality of being funny.", "row": 3, "col": 6, "direction": "down" },
+    { "answer": "SATIRE", "clue": "Humour that criticizes people or society.", "row": 5, "col": 11, "direction": "down" },
+    { "answer": "LAUGH", "clue": "The sound you make when something is funny.", "row": 4, "col": 4, "direction": "across" },
+    { "answer": "FUNNY", "clue": "Making you laugh or smile.", "row": 11, "col": 8, "direction": "across" },
+    { "answer": "SMILE", "clue": "A happy expression made with your mouth.", "row": 1, "col": 4, "direction": "down" },
+    { "answer": "CLOWN", "clue": "A comic performer often wearing bright clothes and makeup.", "row": 2, "col": 12, "direction": "down" },
+    { "answer": "SILLY", "clue": "Funny in a playful or foolish way.", "row": 1, "col": 4, "direction": "across" },
+    { "answer": "JOKE", "clue": "Something said or done to make people laugh.", "row": 5, "col": 1, "direction": "across" },
+    { "answer": "WIT", "clue": "The ability to say clever and funny things.", "row": 9, "col": 6, "direction": "across" },
+    { "answer": "PUN", "clue": "A joke that plays on the different meanings of a word.", "row": 10, "col": 9, "direction": "down" },
+    { "answer": "JOY", "clue": "A feeling of great happiness.", "row": 4, "col": 2, "direction": "down" }
+  ]
+}
