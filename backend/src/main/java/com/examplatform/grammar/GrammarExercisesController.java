@@ -183,6 +183,15 @@ public class GrammarExercisesController {
     @GetMapping("/practice/exercises/{exerciseId}")
     public Map<String, Object> practiceExercise(@PathVariable String exerciseId) {
         validateExerciseId(exerciseId);
+        String topicSlug = jdbc.query("""
+            SELECT topic_slug
+            FROM grammar_questions
+            WHERE exercise_id = ? AND active = TRUE
+            LIMIT 1
+            """, rs -> rs.next() ? rs.getString("topic_slug") : null, exerciseId);
+        if (topicSlug == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Exercise not found");
+        }
         List<Map<String, Object>> questions = jdbc.query("""
             SELECT id, prompt, question_type, choices::text AS choices, difficulty
             FROM grammar_questions
@@ -208,6 +217,7 @@ public class GrammarExercisesController {
         }
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("exerciseId", exerciseId);
+        result.put("topicSlug", topicSlug);
         result.put("questions", questions);
         return result;
     }

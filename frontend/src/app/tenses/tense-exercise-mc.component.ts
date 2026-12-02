@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IrregularVerbsPopupComponent } from '../shared/irregular-verbs-popup.component';
+import { exerciseMode, tenseName } from './tense-exercise-labels';
 
 const IRREGULAR_VERB_SLUGS = new Set([
   'past-simple',
@@ -23,6 +24,7 @@ interface McQuestion {
 
 interface McExerciseResponse {
   exerciseId: string;
+  topicSlug: string;
   questions: McQuestion[];
 }
 
@@ -41,8 +43,8 @@ interface McSubmitResponse {
       <div class="mx-auto max-w-4xl">
         <a [routerLink]="['/2-bac/tenses', slug()]" class="inline-flex min-h-11 items-center font-semibold text-[#0A6B6B] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">← Back to lesson</a>
         <header class="mt-5 rounded-2xl bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-8">
-          <p class="text-xs font-bold uppercase tracking-[.18em] text-[#F5C56D]">Present Simple · Practice</p>
-          <h1 class="font-display mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{{ title() }}</h1>
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-[#F5C56D]">{{ tenseTitle() }} · Practice</p>
+          <h1 class="font-display mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{{ modeTitle() }}</h1>
           <p class="mt-2 text-sm leading-6 text-white/90">Choose one answer for each question, then submit the exercise.</p>
         </header>
 
@@ -112,6 +114,7 @@ export class TenseExerciseMcComponent {
   private readonly route = inject(ActivatedRoute);
   protected readonly slug = signal('');
   protected readonly exerciseId = signal('');
+  protected readonly topicSlug = signal('');
   protected readonly questions = signal<McQuestion[]>([]);
   protected readonly selected = signal<Record<string, string>>({});
   protected readonly loading = signal(true);
@@ -122,21 +125,15 @@ export class TenseExerciseMcComponent {
   protected readonly unsupportedCount = computed(() => this.questions().filter((question) => question.question_type !== 'multiple_choice' || !Array.isArray(question.choices) || question.choices.length !== 3).length);
   protected readonly answeredCount = computed(() => Object.keys(this.selected()).length);
   protected readonly allAnswered = computed(() => this.questions().length > 0 && this.answeredCount() === this.questions().length);
-  protected readonly title = computed(() => {
-    const known: Record<string, string> = {
-      'ps-aff-mc': 'Present Simple: Affirmative (Multiple Choice)',
-      'ps-neg-mc': 'Present Simple: Negative (Multiple Choice)',
-      'ps-all-mc': 'Present Simple: All Forms (Multiple Choice)',
-    };
-    const id = this.exerciseId();
-    if (known[id]) return known[id];
-    return id.split('-').map((word) => word ? word[0].toUpperCase() + word.slice(1) : '').join(' ');
-  });
+  protected readonly tenseTitle = computed(() => tenseName(this.topicSlug() || this.slug()));
+  protected readonly modeTitle = computed(() => exerciseMode(this.exerciseId()));
   protected readonly showIrregularVerbs = computed(() => IRREGULAR_VERB_SLUGS.has(this.slug()));
 
   constructor() {
     this.route.paramMap.subscribe((params) => {
-      this.slug.set(params.get('slug') ?? '');
+      const slug = params.get('slug') ?? '';
+      this.slug.set(slug);
+      this.topicSlug.set(slug);
       this.exerciseId.set(params.get('exerciseId') ?? '');
       this.loadQuestions();
     });
@@ -149,6 +146,7 @@ export class TenseExerciseMcComponent {
     this.error.set('');
     this.http.get<McExerciseResponse>(`/api/grammar/practice/exercises/${encodeURIComponent(exerciseId)}`).subscribe({
       next: (response) => {
+        this.topicSlug.set(response.topicSlug ?? this.slug());
         this.questions.set(response.questions ?? []);
         this.selected.set({});
         this.finalResult.set(null);

@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IrregularVerbsPopupComponent } from '../shared/irregular-verbs-popup.component';
+import { exerciseMode, tenseName } from './tense-exercise-labels';
 
 const IRREGULAR_VERB_SLUGS = new Set([
   'past-simple',
@@ -23,6 +24,7 @@ interface ExerciseQuestion {
 
 interface ExerciseResponse {
   exerciseId: string;
+  topicSlug: string;
   questions: ExerciseQuestion[];
 }
 
@@ -47,8 +49,8 @@ interface SubmitResponse {
       <div class="mx-auto max-w-4xl">
         <a [routerLink]="['/2-bac/tenses', slug()]" class="inline-flex min-h-11 items-center font-semibold text-[#0A6B6B] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">← Back to lesson</a>
         <header class="mt-5 rounded-2xl bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-8">
-          <p class="text-xs font-bold uppercase tracking-[.18em] text-[#F5C56D]">Present Simple · Practice</p>
-          <h1 class="font-display mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{{ title() }}</h1>
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-[#F5C56D]">{{ tenseTitle() }} · Practice</p>
+          <h1 class="font-display mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{{ modeTitle() }}</h1>
           <p class="mt-2 text-sm leading-6 text-white/90">Complete each sentence, check your answers, then submit the exercise.</p>
         </header>
 
@@ -140,6 +142,7 @@ export class TenseExerciseFillInComponent {
   private readonly route = inject(ActivatedRoute);
   protected readonly slug = signal('');
   protected readonly exerciseId = signal('');
+  protected readonly topicSlug = signal('');
   protected readonly questions = signal<ExerciseQuestion[]>([]);
   protected readonly answers = signal<Record<string, string[]>>({});
   protected readonly feedback = signal<Record<string, AnswerFeedback>>({});
@@ -151,16 +154,8 @@ export class TenseExerciseFillInComponent {
   protected readonly submitted = signal(false);
   protected readonly finalResult = signal<SubmitResponse | null>(null);
   protected readonly unsupportedCount = computed(() => this.questions().filter((question) => question.question_type !== 'fill_in').length);
-  protected readonly title = computed(() => {
-    const titles: Record<string, string> = {
-      'ps-aff-fi': 'Present Simple: Affirmative (Fill-in)',
-      'ps-neg-fi': 'Present Simple: Negative (Fill-in)',
-      'ps-all-fi': 'Present Simple: All Forms (Fill-in)',
-    };
-    const id = this.exerciseId();
-    if (titles[id]) return titles[id];
-    return id.split('-').map((word) => word ? word[0].toUpperCase() + word.slice(1) : '').join(' ');
-  });
+  protected readonly tenseTitle = computed(() => tenseName(this.topicSlug() || this.slug()));
+  protected readonly modeTitle = computed(() => exerciseMode(this.exerciseId()));
   protected readonly showIrregularVerbs = computed(() => IRREGULAR_VERB_SLUGS.has(this.slug()));
   protected readonly blankTotal = computed(() => this.questions().reduce((total, question) => total + this.blankCount(question.prompt), 0));
   protected readonly filledCount = computed(() => this.questions().reduce((total, question) => total + (this.answers()[question.id] ?? []).filter((answer) => answer.trim().length > 0).length, 0));
@@ -168,7 +163,9 @@ export class TenseExerciseFillInComponent {
 
   constructor() {
     this.route.paramMap.subscribe((params) => {
-      this.slug.set(params.get('slug') ?? '');
+      const slug = params.get('slug') ?? '';
+      this.slug.set(slug);
+      this.topicSlug.set(slug);
       this.exerciseId.set(params.get('exerciseId') ?? '');
       this.loadQuestions();
     });
@@ -181,6 +178,7 @@ export class TenseExerciseFillInComponent {
     this.error.set('');
     this.http.get<ExerciseResponse>(`/api/grammar/practice/exercises/${encodeURIComponent(exerciseId)}`).subscribe({
       next: (response) => {
+        this.topicSlug.set(response.topicSlug ?? this.slug());
         const questions = response.questions ?? [];
         this.questions.set(questions);
         this.answers.set(Object.fromEntries(questions.map((question) => [question.id, Array(this.blankCount(question.prompt)).fill('')])));
