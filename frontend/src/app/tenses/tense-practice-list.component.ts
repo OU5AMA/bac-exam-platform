@@ -1,6 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TENSES } from './tense-data';
 
 interface PracticeExercise {
   exerciseId: string;
@@ -22,9 +23,9 @@ interface PracticeExerciseResponse {
       <div class="mx-auto max-w-4xl">
         <a [routerLink]="['/2-bac/tenses', slug()]" class="inline-flex min-h-11 items-center font-semibold text-[#0A6B6B] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">← Back to lesson</a>
         <header class="mt-5 rounded-2xl bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-8">
-          <p class="text-xs font-bold uppercase tracking-[.18em] text-[#F5C56D]">English Tenses · Practice</p>
-          <h1 class="font-display mt-2 text-3xl font-extrabold tracking-tight">Choose an exercise</h1>
-          <p class="mt-2 text-sm leading-6 text-white/90">Select a practice set to continue.</p>
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-[#F5C56D]">English Tenses · {{ tenseTitle() }} practice</p>
+          <h1 class="font-display mt-2 text-3xl font-extrabold tracking-tight">{{ tenseTitle() }} exercises</h1>
+          <p class="mt-2 text-sm leading-6 text-white/90">Choose a practice set to continue.</p>
         </header>
 
         @if (loading()) {
@@ -40,8 +41,8 @@ interface PracticeExerciseResponse {
           </section>
         } @else if (exercises().length === 0) {
           <section class="mt-5 rounded-2xl border border-[#DDE6E1] bg-white p-5" role="status">
-            <h2 class="font-display text-lg font-bold text-[#0B3B3B]">Exercises are on their way</h2>
-            <p class="mt-2 text-sm">There are no active practice sets for this tense yet.</p>
+            <h2 class="font-display text-lg font-bold text-[#0B3B3B]">No exercises found</h2>
+            <p class="mt-2 text-sm">There are no active practice sets for this tense yet. Please check back soon.</p>
           </section>
         } @else {
           <ul class="mt-5 grid list-none gap-3 p-0 sm:grid-cols-2">
@@ -64,6 +65,7 @@ export class TensePracticeListComponent {
   private readonly http = inject(HttpClient);
   private readonly route = inject(ActivatedRoute);
   protected readonly slug = signal('');
+  protected readonly tenseTitle = computed(() => TENSES.find((tense) => tense.slug === this.slug())?.title ?? 'Tense');
   protected readonly exercises = signal<PracticeExercise[]>([]);
   protected readonly loading = signal(true);
   protected readonly error = signal('');

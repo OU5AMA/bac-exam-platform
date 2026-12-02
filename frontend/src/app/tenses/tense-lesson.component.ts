@@ -25,7 +25,6 @@ import { TENSES } from './tense-data';
               <li><a href="#three-uses" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Three uses</a></li>
               <li><a href="#form-table" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Form</a></li>
               <li><a href="#common-mistakes" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Common mistakes</a></li>
-              <li><a href="#quick-check" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Quick Check</a></li>
               <li><a href="#signal-words" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Signal words</a></li>
             </ul>
           </nav>
@@ -76,12 +75,6 @@ import { TENSES } from './tense-data';
               <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">She don't like tea.</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">She doesn't like tea.</span><span class="sr-only">Correct form:</span></li>
               <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#E6ECE9] bg-[#FAFCFB] p-4 leading-6"><span class="font-semibold text-[#9B3D2D]">Do he play football?</span><span aria-hidden="true" class="font-bold text-[#70807C]">→</span><span class="font-bold text-[#176346]">Does he play football?</span><span class="sr-only">Correct form:</span></li>
             </ul>
-          </section>
-
-          <section id="quick-check" aria-labelledby="quick-check-title" class="scroll-mt-24 mt-5 rounded-2xl border border-dashed border-[#C9D1CF] bg-[#F1F3F1] p-5 sm:p-6">
-            <h2 id="quick-check-title" class="font-display text-xl font-extrabold text-[#445553]">Quick Check</h2>
-            <p class="mt-2 text-sm text-[#536361]">Choose a Present Simple practice set.</p>
-            <a routerLink="/2-bac/tenses/present-simple/practice" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#0A6B6B] px-4 font-bold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Browse practice sets <span aria-hidden="true" class="ml-2">→</span></a>
           </section>
 
           <section id="signal-words" aria-labelledby="signal-words-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
@@ -657,6 +650,7 @@ import { TENSES } from './tense-data';
               <li><a href="#past-perfect-form" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Form</a></li>
               <li><a href="#past-perfect-mistakes" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Common mistakes</a></li>
               <li><a href="#past-perfect-signal-words" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Signal words</a></li>
+              <li><a href="#practice-footer" class="inline-flex min-h-10 items-center rounded-lg px-3 text-[#0A6B6B] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Practice sets</a></li>
             </ul>
           </nav>
 
@@ -705,6 +699,7 @@ import { TENSES } from './tense-data';
               @for (word of pastPerfectSignalWords; track word) { <li class="rounded-full border border-[#D5E5DE] bg-[#F1F8F5] px-4 py-2 text-sm font-bold text-[#075B5B]">{{ word }}</li> }
             </ul>
           </section>
+
         } @else if (item.slug === 'past-continuous') {
           <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
@@ -826,8 +821,14 @@ import { TENSES } from './tense-data';
             </ul>
           </section>
         } @else {
-          <article class="mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-6 shadow-sm sm:p-8"><p class="text-xs font-bold uppercase tracking-[.18em] text-[#0A6B6B]">{{ item.time }} · {{ item.aspect }}</p><h1 class="font-display mt-2 text-3xl font-extrabold text-[#0B3B3B] sm:text-4xl">{{ item.title }}</h1><p class="mt-4 leading-7">This lesson is coming soon. You can try a quick practice question while we prepare the full explanation.</p><a [routerLink]="['/2-bac/tenses', item.slug, 'practice']" class="mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#0A6B6B] px-5 font-bold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Practice {{ item.title }} <span aria-hidden="true" class="ml-2">→</span></a>@if (['present-perfect', 'past-perfect'].includes(item.slug)) { <aside class="mt-5 rounded-xl border border-[#E8D6A9] bg-[#FFF7E8] p-4"><app-irregular-verbs-popup triggerLabel="Check irregular verbs" /></aside> }</article>
+          <article class="mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-6 shadow-sm sm:p-8"><p class="text-xs font-bold uppercase tracking-[.18em] text-[#0A6B6B]">{{ item.time }} · {{ item.aspect }}</p><h1 class="font-display mt-2 text-3xl font-extrabold text-[#0B3B3B] sm:text-4xl">{{ item.title }}</h1><p class="mt-4 leading-7">This lesson is coming soon. You can start with the practice sets below.</p>@if (['present-perfect', 'past-perfect'].includes(item.slug)) { <aside class="mt-5 rounded-xl border border-[#E8D6A9] bg-[#FFF7E8] p-4"><app-irregular-verbs-popup triggerLabel="Check irregular verbs" /></aside> }</article>
         }
+        <section id="practice-footer" aria-labelledby="practice-footer-title" class="mt-8 rounded-2xl border border-[#CFE2D9] bg-[#F1F8F5] p-5 shadow-sm sm:p-8">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">Practice</p>
+          <h2 id="practice-footer-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Practice {{ item.title }}</h2>
+          <p class="mt-3 max-w-2xl leading-7 text-[#405452]">Choose a practice set for affirmative, negative, or mixed forms. Sets include fill-in and multiple-choice exercises when available.</p>
+          <a [routerLink]="['/2-bac/tenses', item.slug, 'practice']" class="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#0A6B6B] px-5 font-extrabold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Browse practice sets <span aria-hidden="true" class="ml-2">→</span></a>
+        </section>
       } @else {
         <section class="mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-6" role="alert"><h1 class="font-display text-2xl font-extrabold text-[#0B3B3B]">Tense not found</h1><p class="mt-2">Choose one of the 12 tenses to continue.</p><a routerLink="/2-bac/tenses" class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#0A6B6B] underline">Browse tenses</a></section>
       }
