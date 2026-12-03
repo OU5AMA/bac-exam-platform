@@ -10,10 +10,13 @@ interface IrregularVerb {
 }
 
 interface IrregularVerbGroup {
-  groupTitle: string;
-  groupDescription: string;
+  group: number;
+  group_name: string;
+  color: string;
   verbs: IrregularVerb[];
 }
+
+interface IrregularVerbData { irregular_verbs: IrregularVerbGroup[] }
 
 @Component({
   selector: 'app-irregular-verbs-popup',
@@ -29,14 +32,16 @@ interface IrregularVerbGroup {
           <div>
             <p class="text-xs font-bold uppercase tracking-[.16em] text-[#F5C56D]">Quick reference</p>
             <h2 id="irregular-dialog-title" class="font-display mt-1 text-xl font-extrabold sm:text-2xl">Irregular Verbs</h2>
-            <p class="mt-1 text-sm leading-5 text-white/85">Check a verb, then close this window to continue your exercise.</p>
+            <p class="mt-1 text-sm leading-5 text-white/85">Browse {{ totalVerbCount() }} verbs by pattern or search any form.</p>
           </div>
-          <button #closeButton type="button" (click)="closeDialog()" aria-label="Close irregular verbs reference" class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-white/25 text-2xl text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5C56D]">×</button>
+          <button type="button" (click)="closeDialog()" aria-label="Close irregular verbs reference" class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-white/25 text-2xl text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5C56D]">×</button>
         </header>
 
         <div class="overflow-y-auto p-4 sm:p-6">
+          <section class="sticky top-0 z-20 -mx-4 -mt-4 mb-4 border-b border-[#DDE6E1] bg-[#F7F5F0] p-4 shadow-sm sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6" aria-label="Search irregular verbs">
           <label for="irregular-verb-search" class="block text-sm font-bold text-[#0B3B3B]">Find a verb</label>
-          <input id="irregular-verb-search" type="search" [value]="search()" (input)="updateSearch($event)" placeholder="Search base, past, participle, or Arabic" class="mt-2 min-h-12 w-full rounded-xl border border-[#C9D6D0] bg-white px-4 text-sm text-[#173E3D] outline-none placeholder:text-[#667575] focus-visible:ring-2 focus-visible:ring-[#0A6B6B]" />
+          <input #searchInput id="irregular-verb-search" type="search" [value]="search()" (input)="updateSearch($event)" placeholder="Search base, past, participle, or Arabic" class="mt-2 min-h-12 w-full rounded-xl border border-[#C9D6D0] bg-white px-4 text-sm text-[#173E3D] outline-none placeholder:text-[#667575] focus-visible:ring-2 focus-visible:ring-[#0A6B6B]" />
+          </section>
 
           @if (loading()) {
             <p class="mt-4 rounded-xl bg-white p-4 text-sm" role="status" aria-live="polite">Loading irregular verbs…</p>
@@ -49,15 +54,14 @@ interface IrregularVerbGroup {
             <p class="mt-4 rounded-xl bg-white p-4 text-sm" role="status">No matching verbs. Try another spelling.</p>
           } @else {
             <div class="mt-4 space-y-3">
-              @for (group of filteredGroups(); track group.groupTitle) {
-                <details class="overflow-hidden rounded-xl border border-[#DDE6E1] bg-white" [open]="search().trim().length > 0">
+              @for (group of filteredGroups(); track group.group) {
+                <details open class="overflow-hidden rounded-xl border border-[#DDE6E1] border-l-4 bg-white" [style.border-left-color]="group.color">
                   <summary class="cursor-pointer px-4 py-4 font-bold text-[#0B3B3B] hover:bg-[#F5F8F6] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0A6B6B]">
-                    {{ group.groupTitle }} <span class="ml-1 text-sm font-semibold text-[#667575]">({{ group.verbs.length }})</span>
-                    <span class="mt-1 block text-sm font-normal leading-5 text-[#53615F]">{{ group.groupDescription }}</span>
+                    <span aria-hidden="true" class="mr-2 inline-block size-3 rounded-full align-middle" [style.background-color]="group.color"></span>{{ group.group_name }} <span class="ml-1 text-sm font-semibold text-[#667575]">({{ group.verbs.length }})</span>
                   </summary>
                   <div class="overflow-x-auto border-t border-[#E5E7E5]">
                     <table class="w-full min-w-[580px] border-collapse text-left text-sm">
-                      <caption class="sr-only">{{ group.groupTitle }} irregular verbs</caption>
+                      <caption class="sr-only">{{ group.group_name }} irregular verbs</caption>
                       <thead class="bg-[#F1F8F6] text-[#0B3B3B]"><tr><th scope="col" class="p-3 font-extrabold sm:p-4">Base</th><th scope="col" class="p-3 font-extrabold sm:p-4">Past</th><th scope="col" class="p-3 font-extrabold sm:p-4">Past participle</th><th scope="col" dir="rtl" lang="ar" class="p-3 text-right font-extrabold sm:p-4">Arabic</th></tr></thead>
                       <tbody class="divide-y divide-[#E5E7E5]">
                         @for (verb of group.verbs; track verb.base) {
@@ -92,6 +96,7 @@ export class IrregularVerbsPopupComponent {
   protected readonly dialogId = `irregular-verbs-dialog-${++IrregularVerbsPopupComponent.nextId}`;
   private readonly http = inject(HttpClient);
   protected readonly groups = signal<IrregularVerbGroup[]>([]);
+  protected readonly totalVerbCount = computed(() => this.groups().reduce((total, group) => total + group.verbs.length, 0));
   protected readonly filteredGroups = computed(() => {
     const query = this.search().trim().toLocaleLowerCase();
     if (!query) return this.groups();
@@ -106,13 +111,13 @@ export class IrregularVerbsPopupComponent {
 
   @ViewChild('dialog') private dialogRef?: ElementRef<HTMLDialogElement>;
   @ViewChild('trigger') private triggerRef?: ElementRef<HTMLButtonElement>;
-  @ViewChild('closeButton') private closeButtonRef?: ElementRef<HTMLButtonElement>;
+  @ViewChild('searchInput') private searchInputRef?: ElementRef<HTMLInputElement>;
 
   protected openDialog(): void {
     const dialog = this.dialogRef?.nativeElement;
     if (!dialog || dialog.open) return;
     dialog.showModal();
-    queueMicrotask(() => this.closeButtonRef?.nativeElement.focus());
+    queueMicrotask(() => this.searchInputRef?.nativeElement.focus());
     if (!this.hasLoaded) this.loadGroups();
   }
 
@@ -133,9 +138,9 @@ export class IrregularVerbsPopupComponent {
   protected loadGroups(): void {
     this.loading.set(true);
     this.error.set('');
-    this.http.get<IrregularVerbGroup[]>('assets/data/irregular-verbs.json').subscribe({
-      next: (groups) => {
-        this.groups.set(Array.isArray(groups) ? groups : []);
+    this.http.get<IrregularVerbData>('assets/data/irregular-verbs.json').subscribe({
+      next: (data) => {
+        this.groups.set(Array.isArray(data?.irregular_verbs) ? data.irregular_verbs : []);
         this.hasLoaded = true;
         this.loading.set(false);
       },
