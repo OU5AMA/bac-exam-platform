@@ -338,7 +338,7 @@ public class GrammarExercisesController {
             "mc", "Multiple Choice"
         );
         return java.util.Arrays.stream(exerciseId.split("-"))
-            .filter(part -> !List.of("ps", "pp", "ppf").contains(part))
+            .filter(part -> !List.of("ps", "pp", "ppf", "fp").contains(part))
             .map(part -> labels.getOrDefault(part, part.substring(0, 1).toUpperCase(Locale.ROOT) + part.substring(1)))
             .reduce((left, right) -> left + " " + right)
             .orElse(exerciseId);
