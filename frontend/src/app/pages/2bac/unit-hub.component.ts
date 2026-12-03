@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SkillCardComponent } from '../../shared/skill-card.component';
 
 import { COURSE_UNITS } from './unit-data';
 import { exercisesPath, lessonPath, UnitSkill } from './unit-skill-routes';
@@ -30,7 +31,7 @@ interface UnitCard {
 @Component({
   selector: 'app-unit-hub',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, SkillCardComponent],
   template: `
     <main class="min-h-screen bg-[#F7F5F0] px-5 py-8 text-[#4B5B5B] sm:px-8 sm:py-12 lg:px-12">
       <div class="mx-auto max-w-6xl">
@@ -49,20 +50,7 @@ interface UnitCard {
             <h2 id="skills-title" class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[#0B3B3B]">Explore this unit</h2>
             <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               @for (card of cards(); track card.title) {
-                <article [class]="card.featured ? 'flex min-h-64 flex-col rounded-2xl bg-gradient-to-br from-[#F5A623] to-[#C96C13] p-0 text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl' : 'flex min-h-64 flex-col rounded-2xl border border-[#E5E7E5] bg-white p-0 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md'">
-                  <a [routerLink]="lessonCardPath(selectedUnit.id, card.skill)" [attr.aria-label]="card.title + ' lesson'" class="flex flex-1 flex-col rounded-2xl p-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">
-                  <div class="flex items-start justify-between gap-3">
-                    <span [class]="card.featured ? 'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/30 text-2xl' : 'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F2F0] text-2xl text-[#0A6B6B]'" aria-hidden="true">{{ card.icon }}</span>
-                    @if (card.featured) { <span class="rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#4B0082]">Featured</span> }
-                    @else if (card.available) { <span class="rounded-full bg-[#E8F2F0] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0A6B6B]">Available</span> }
-                    @else { <span class="rounded-full bg-[#F0F1EF] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#667575]">Coming soon</span> }
-                  </div>
-                  <h3 [class]="card.featured ? 'font-display mt-4 text-2xl font-bold text-white' : 'font-display mt-4 text-xl font-bold text-[#0B3B3B]'">{{ card.title }}</h3>
-                  @if (card.subtitle) { <p [class]="card.featured ? 'mt-1 text-base font-semibold text-white' : 'mt-1 text-sm font-semibold text-[#5B3FA3]'">{{ card.subtitle }}</p> }
-                  <p [class]="card.featured ? 'mt-2 flex-1 text-sm leading-6 text-white' : 'mt-2 flex-1 text-sm leading-6 text-[#4B5B5B]'">{{ card.description }}</p>
-                  </a>
-                  <a [routerLink]="practicePath(selectedUnit.id, card.skill)" class="mx-6 mb-6 inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-lg bg-[#0A6B6B] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">Practice <span aria-hidden="true">→</span></a>
-                </article>
+                <app-skill-card [title]="card.title" [icon]="card.icon" [description]="card.description" [subtitle]="card.subtitle" [available]="card.available" [featured]="card.featured ?? false" [lessonUrl]="lessonCardPath(selectedUnit.id, card.skill)" [practiceUrl]="practicePath(selectedUnit.id, card.skill)" />
               }
             </div>
           </section>
