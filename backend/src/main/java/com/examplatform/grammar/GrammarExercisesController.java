@@ -193,7 +193,8 @@ public class GrammarExercisesController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Exercise not found");
         }
         List<Map<String, Object>> questions = jdbc.query("""
-            SELECT id, prompt, question_type, choices::text AS choices, difficulty
+            SELECT id, prompt, question_type, choices::text AS choices, difficulty,
+                   LENGTH(correct_answer) AS answer_length
             FROM grammar_questions
             WHERE exercise_id = ? AND active = TRUE
             ORDER BY id
@@ -206,6 +207,7 @@ public class GrammarExercisesController {
                     String choices = rs.getString("choices");
                     question.put("choices", choices == null ? null : objectMapper.readValue(choices, Object.class));
                     question.put("difficulty", rs.getString("difficulty"));
+                    question.put("answerLength", rs.getInt("answer_length"));
                     return question;
                 } catch (Exception exception) {
                     throw new IllegalStateException("Could not read practice question", exception);

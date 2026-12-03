@@ -17,6 +17,7 @@ const IRREGULAR_VERB_SLUGS = new Set([
 interface ExerciseQuestion {
   id: string;
   prompt: string;
+  answerLength: number;
   question_type: string;
   choices: string[] | null;
   difficulty: string;
@@ -88,6 +89,7 @@ interface SubmitResponse {
                             spellcheck="false"
                             [attr.aria-label]="'Answer blank ' + (partIndex + 1) + ' for question ' + (index + 1)"
                             [value]="answer(question.id, partIndex)"
+                            [style.width]="inputWidth(question, question.id, partIndex)"
                             [disabled]="submitted() || feedback()[question.id]?.correct"
                             (input)="updateAnswer(question.id, partIndex, $event)"
                             (keyup.enter)="$event.preventDefault(); checkAnswer(question)"
@@ -135,7 +137,7 @@ interface SubmitResponse {
       </div>
     </main>
   `,
-  styles: [`.inline-field { field-sizing: content; min-width: 5rem; max-width: min(15rem, 45vw); }`],
+  styles: [`.inline-field { field-sizing: content; min-width: 10ch; max-width: min(90vw, 32rem); }`],
 })
 export class TenseExerciseFillInComponent {
   private readonly http = inject(HttpClient);
@@ -198,6 +200,10 @@ export class TenseExerciseFillInComponent {
   protected promptParts(prompt: string): string[] { return prompt.split('___'); }
   protected blankCount(prompt: string): number { return Math.max(0, this.promptParts(prompt).length - 1); }
   protected answer(questionId: string, blankIndex: number): string { return this.answers()[questionId]?.[blankIndex] ?? ''; }
+  protected inputWidth(question: ExerciseQuestion, questionId: string, blankIndex: number): string {
+    const visibleLength = Math.max(question.answerLength ?? 0, this.answer(questionId, blankIndex).length);
+    return `${Math.max(10, visibleLength + 2)}ch`;
+  }
   protected answerLine(questionId: string): string { return (this.answers()[questionId] ?? []).join(' '); }
 
   protected updateAnswer(questionId: string, blankIndex: number, event: Event): void {
