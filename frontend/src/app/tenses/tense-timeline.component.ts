@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past' | 'ongoing_to_present' | 'ongoing_until_past' | 'future_point' | 'future_ongoing' | 'future_completed' | 'future_ongoing_duration' | 'past_interrupted' | 'past_simultaneous';
+export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past' | 'ongoing_to_present' | 'ongoing_until_past' | 'future_point' | 'future_ongoing' | 'future_completed' | 'future_ongoing_duration' | 'past_interrupted' | 'past_simultaneous' | 'past_experience' | 'past_result' | 'past_unfinished';
 export type TenseTimelineTimeframe = 'present' | 'past';
 
 @Component({
@@ -124,6 +124,42 @@ export type TenseTimelineTimeframe = 'present' | 'past';
           <p class="logic-relationship">Action 1 continued for three hours before Action 2.</p>
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Past Perfect Continuous shows the duration of an action before another past action.</figcaption>
+      } @else if (mode() === 'past_experience') {
+        <div class="logic-timeline" role="group" aria-label="Present Perfect life experience connects an unspecified past action to now">
+          <div class="logic-axis-labels"><span>Past</span><span>Now</span><span>Future</span></div>
+          <div class="logic-track experience-logic-track" aria-hidden="true">
+            <span class="logic-rail"></span><span class="logic-now-marker"></span>
+            <span class="logic-event-label experience-action-label">Action</span>
+            <span class="logic-past-dot experience-action-dot"></span><span class="logic-connection-bar experience-connection-bar"></span><span class="logic-arrow experience-arrow">→</span>
+          </div>
+          <p class="logic-relationship">No specific time — life experience.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Present Perfect for life experience: 'I have visited Paris.'</figcaption>
+      } @else if (mode() === 'past_result') {
+        <div class="logic-timeline" role="group" aria-label="A past action has a result that matters now">
+          <div class="logic-axis-labels"><span>Past</span><span>Now</span><span>Future</span></div>
+          <div class="logic-track result-logic-track" aria-hidden="true">
+            <span class="logic-rail"></span><span class="logic-now-marker"></span>
+            <span class="logic-event-label result-action-label">Action</span>
+            <span class="logic-event-label result-label">Result</span>
+            <span class="logic-past-dot result-action-dot"></span><span class="logic-connection-bar result-connection-bar"></span><span class="logic-arrow result-arrow">→</span>
+          </div>
+          <p class="logic-relationship">The past action has a result that matters now.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Present Perfect for a recent action whose result matters now: 'I have lost my keys.'</figcaption>
+      } @else if (mode() === 'past_unfinished') {
+        <div class="logic-timeline" role="group" aria-label="An action started in the past and continues up to now, measured over an unfinished time period">
+          <div class="logic-axis-labels"><span>Past</span><span>Now</span><span>Future</span></div>
+          <div class="logic-track unfinished-logic-track" aria-hidden="true">
+            <span class="logic-rail"></span><span class="logic-now-marker"></span>
+            <span class="logic-past-dot unfinished-action-dot"></span><span class="logic-duration-bar unfinished-duration-bar"></span>
+            <span class="unfinished-pulse unfinished-pulse-one"></span><span class="unfinished-pulse unfinished-pulse-two"></span><span class="unfinished-pulse unfinished-pulse-three"></span>
+            <span class="logic-duration-label unfinished-duration-label">⏱ for 5 years</span>
+            <span class="logic-arrow unfinished-arrow">→</span>
+          </div>
+          <p class="logic-relationship">The time period is unfinished; the action continues to now.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Present Perfect for unfinished time (with for/since): 'I have lived here for 5 years.'</figcaption>
       } @else if (mode() === 'past_to_present') {
         <div class="logic-timeline" role="group" aria-label="Present Perfect: an action connects the past to the present">
           <div class="logic-axis-labels"><span>Past</span><span>Now</span><span>Future</span></div>

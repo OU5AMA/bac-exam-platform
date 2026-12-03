@@ -158,9 +158,26 @@ import { TENSES } from './tense-data';
           </nav>
 
           <section id="present-perfect-timeline" aria-labelledby="present-perfect-timeline-title" class="scroll-mt-24 mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
-            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">01 · Past connected to now</p>
-            <h2 id="present-perfect-timeline-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">A past action with a present connection</h2>
-            <app-tense-timeline mode="past_to_present" class="mt-5 block" />
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">01 · How the past connects to now</p>
+            <h2 id="present-perfect-timeline-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Three uses of the Present Perfect</h2>
+
+            <section class="mt-6 rounded-xl border border-[#DDE9E4] bg-[#F8FBF9] p-4 sm:p-6" aria-labelledby="present-perfect-experience-title">
+              <h3 id="present-perfect-experience-title" class="font-display text-lg font-extrabold text-[#0B3B3B] sm:text-xl">Use Case 1 — Life Experience</h3>
+              <app-tense-timeline mode="past_experience" class="mt-4 block" />
+              <p class="mb-0 mt-4 leading-7">Present Perfect describes life experience without saying exactly when it happened. Example: 'I have visited Paris.'</p>
+            </section>
+
+            <section class="mt-5 rounded-xl border border-[#DDE9E4] bg-[#F8FBF9] p-4 sm:p-6" aria-labelledby="present-perfect-result-title">
+              <h3 id="present-perfect-result-title" class="font-display text-lg font-extrabold text-[#0B3B3B] sm:text-xl">Use Case 2 — Recent Result</h3>
+              <app-tense-timeline mode="past_result" class="mt-4 block" />
+              <p class="mb-0 mt-4 leading-7">Present Perfect describes a recent action when its result matters now. Example: 'I have lost my keys.'</p>
+            </section>
+
+            <section class="mt-5 rounded-xl border border-[#DDE9E4] bg-[#F8FBF9] p-4 sm:p-6" aria-labelledby="present-perfect-unfinished-title">
+              <h3 id="present-perfect-unfinished-title" class="font-display text-lg font-extrabold text-[#0B3B3B] sm:text-xl">Use Case 3 — Unfinished Time (for/since)</h3>
+              <app-tense-timeline mode="past_unfinished" class="mt-4 block" />
+              <p class="mb-0 mt-4 leading-7">Present Perfect describes an action that continues through an unfinished time period. Use for with a duration and since with a starting point. Example: 'I have lived here for 5 years.'</p>
+            </section>
           </section>
 
           <section id="present-perfect-form" aria-labelledby="present-perfect-form-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">

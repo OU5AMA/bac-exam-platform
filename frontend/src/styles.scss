@@ -337,6 +337,24 @@ app-tense-timeline .future-duration-deadline-label { top: .1rem; right: 0; width
 app-tense-timeline .past-present-logic-track .logic-connection-bar { position: absolute; z-index: 1; top: 3.98rem; left: 8%; width: 42%; height: .25rem; border-radius: 9999px; background: #0A6B6B; }
 app-tense-timeline .logic-past-dot { left: 8%; }
 app-tense-timeline .past-present-arrow { top: 3.45rem; left: 45%; }
+app-tense-timeline .experience-action-label,
+app-tense-timeline .result-action-label { top: .1rem; left: 4%; width: 18%; }
+app-tense-timeline .experience-action-dot,
+app-tense-timeline .result-action-dot { left: 12%; }
+app-tense-timeline .experience-connection-bar,
+app-tense-timeline .result-connection-bar { position: absolute; z-index: 1; top: 3.98rem; left: 12%; width: 38%; height: .25rem; border-radius: 9999px; background: #0A6B6B; }
+app-tense-timeline .experience-arrow,
+app-tense-timeline .result-arrow { top: 3.45rem; left: 45%; }
+app-tense-timeline .result-label { top: 1.75rem; left: 29%; width: 22%; }
+app-tense-timeline .unfinished-action-dot { left: 8%; }
+app-tense-timeline .unfinished-duration-bar { position: absolute; z-index: 1; top: 3.98rem; left: 8%; width: 42%; height: .3rem; border-radius: 9999px; background: #0A6B6B; }
+app-tense-timeline .unfinished-pulse { position: absolute; z-index: 2; top: 3.91rem; width: .42rem; height: .42rem; border: 1px solid #fff; border-radius: 50%; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; animation: unfinished-pulse-glow 1.7s ease-in-out infinite; }
+app-tense-timeline .unfinished-pulse-one { left: 18%; }
+app-tense-timeline .unfinished-pulse-two { left: 30%; animation-delay: .3s; }
+app-tense-timeline .unfinished-pulse-three { left: 42%; animation-delay: .6s; }
+app-tense-timeline .unfinished-duration-label { top: 1.75rem; left: 20%; }
+app-tense-timeline .unfinished-arrow { top: 3.45rem; left: 45%; }
+@keyframes unfinished-pulse-glow { 0%, 100% { opacity: .65; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
 app-tense-timeline .past-interrupted-action-label { top: .1rem; left: 3%; width: 45%; }
 app-tense-timeline .past-interrupted-interrupter-label { top: 1.75rem; left: 18%; width: 38%; }
 app-tense-timeline .past-interrupted-bar { position: absolute; z-index: 1; top: 3.98rem; left: 8%; width: 37%; height: .32rem; border-radius: 9999px; background: #0A6B6B; }
@@ -372,5 +390,6 @@ app-tense-timeline .simultaneous-action-bar-two { top: 4.2rem; background: #1982
   app-tense-timeline .logic-timeline *::after { animation: none !important; scroll-behavior: auto !important; }
   app-tense-timeline .past-interrupted-bar,
   app-tense-timeline .past-interrupted-marker,
-  app-tense-timeline .simultaneous-action-bar { animation: none !important; transform: none !important; opacity: 1 !important; }
+  app-tense-timeline .simultaneous-action-bar,
+  app-tense-timeline .unfinished-pulse { animation: none !important; transform: none !important; opacity: 1 !important; }
 }
