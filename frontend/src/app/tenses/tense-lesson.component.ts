@@ -717,9 +717,20 @@ import { TENSES } from './tense-data';
           </nav>
 
           <section id="past-continuous-timeline" aria-labelledby="past-continuous-timeline-title" class="scroll-mt-24 mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">
-            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">01 · An action in progress</p>
-            <h2 id="past-continuous-timeline-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">A longer action interrupted</h2>
-            <app-tense-timeline mode="ongoing" timeframe="past" class="mt-5 block" />
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">01 · How past actions relate</p>
+            <h2 id="past-continuous-timeline-title" class="font-display mt-2 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Two uses of the Past Continuous</h2>
+
+            <section class="mt-6 rounded-xl border border-[#DDE9E4] bg-[#F8FBF9] p-4 sm:p-6" aria-labelledby="past-continuous-interruption-title">
+              <h3 id="past-continuous-interruption-title" class="font-display text-lg font-extrabold text-[#0B3B3B] sm:text-xl">Use Case 1 — Interruption</h3>
+              <app-tense-timeline mode="past_interrupted" class="mt-4 block" />
+              <p class="mb-0 mt-4 leading-7">We use Past Continuous for the long action that is interrupted. The interrupting action is in Past Simple. Example: 'I was walking when it started to rain.'</p>
+            </section>
+
+            <section class="mt-5 rounded-xl border border-[#DDE9E4] bg-[#F8FBF9] p-4 sm:p-6" aria-labelledby="past-continuous-simultaneous-title">
+              <h3 id="past-continuous-simultaneous-title" class="font-display text-lg font-extrabold text-[#0B3B3B] sm:text-xl">Use Case 2 — Simultaneous Actions</h3>
+              <app-tense-timeline mode="past_simultaneous" class="mt-4 block" />
+              <p class="mb-0 mt-4 leading-7">We use Past Continuous for two actions happening at the same time in the past. Example: 'I was cooking while she was cleaning.'</p>
+            </section>
           </section>
 
           <section id="past-continuous-form" aria-labelledby="past-continuous-form-title" class="scroll-mt-24 mt-5 rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-8">

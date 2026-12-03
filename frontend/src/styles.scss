@@ -337,6 +337,19 @@ app-tense-timeline .future-duration-deadline-label { top: .1rem; right: 0; width
 app-tense-timeline .past-present-logic-track .logic-connection-bar { position: absolute; z-index: 1; top: 3.98rem; left: 8%; width: 42%; height: .25rem; border-radius: 9999px; background: #0A6B6B; }
 app-tense-timeline .logic-past-dot { left: 8%; }
 app-tense-timeline .past-present-arrow { top: 3.45rem; left: 45%; }
+app-tense-timeline .past-interrupted-action-label { top: .1rem; left: 3%; width: 45%; }
+app-tense-timeline .past-interrupted-interrupter-label { top: 1.75rem; left: 18%; width: 38%; }
+app-tense-timeline .past-interrupted-bar { position: absolute; z-index: 1; top: 3.98rem; left: 8%; width: 37%; height: .32rem; border-radius: 9999px; background: #0A6B6B; }
+app-tense-timeline .past-interrupted-marker { position: absolute; z-index: 3; top: 3.43rem; left: 28%; height: 1.35rem; border-left: 3px solid #C96C13; }
+app-tense-timeline .past-interrupted-marker::after { position: absolute; top: .42rem; left: -.38rem; width: .62rem; height: .62rem; border: 2px solid #fff; border-radius: 50%; background: #F5A623; box-shadow: 0 0 0 2px #C96C13; content: ''; }
+app-tense-timeline .simultaneous-logic-track { height: 7.4rem; }
+app-tense-timeline .simultaneous-logic-track .logic-rail { top: 5.15rem; }
+app-tense-timeline .simultaneous-logic-track .logic-now-marker { top: 4.65rem; }
+app-tense-timeline .simultaneous-action-one-label { top: .1rem; left: 7%; width: 36%; }
+app-tense-timeline .simultaneous-action-two-label { top: 1.55rem; left: 7%; width: 36%; }
+app-tense-timeline .simultaneous-action-bar { position: absolute; z-index: 1; left: 8%; width: 36%; height: .32rem; border-radius: 9999px; background: #0A6B6B; }
+app-tense-timeline .simultaneous-action-bar-one { top: 3.25rem; }
+app-tense-timeline .simultaneous-action-bar-two { top: 4.2rem; background: #19827C; }
 @media (min-width: 640px) {
   app-tense-timeline .logic-track { height: 7rem; }
   app-tense-timeline .logic-event-label,
@@ -348,9 +361,16 @@ app-tense-timeline .past-present-arrow { top: 3.45rem; left: 45%; }
   app-tense-timeline .future-complete-deadline-label { top: .2rem; right: 0; width: 18%; }
   app-tense-timeline .future-duration-action-label { left: 65%; width: 16%; }
   app-tense-timeline .future-duration-deadline-label { width: 18%; }
+  app-tense-timeline .past-interrupted-action-label { left: 6%; width: 40%; }
+  app-tense-timeline .past-interrupted-interrupter-label { top: .1rem; left: 21%; width: 30%; }
+  app-tense-timeline .simultaneous-action-one-label,
+  app-tense-timeline .simultaneous-action-two-label { left: 8%; width: 32%; }
 }
 @media (prefers-reduced-motion: reduce) {
   app-tense-timeline .logic-timeline *,
   app-tense-timeline .logic-timeline *::before,
   app-tense-timeline .logic-timeline *::after { animation: none !important; scroll-behavior: auto !important; }
+  app-tense-timeline .past-interrupted-bar,
+  app-tense-timeline .past-interrupted-marker,
+  app-tense-timeline .simultaneous-action-bar { animation: none !important; transform: none !important; opacity: 1 !important; }
 }

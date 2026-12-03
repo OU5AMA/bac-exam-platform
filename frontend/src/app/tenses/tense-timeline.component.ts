@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past' | 'ongoing_to_present' | 'ongoing_until_past' | 'future_point' | 'future_ongoing' | 'future_completed' | 'future_ongoing_duration';
+export type TenseTimelineMode = 'repeated' | 'completed' | 'ongoing' | 'past_to_present' | 'ordered_past' | 'ongoing_to_present' | 'ongoing_until_past' | 'future_point' | 'future_ongoing' | 'future_completed' | 'future_ongoing_duration' | 'past_interrupted' | 'past_simultaneous';
 export type TenseTimelineTimeframe = 'present' | 'past';
 
 @Component({
@@ -133,6 +133,31 @@ export type TenseTimelineTimeframe = 'present' | 'past';
           <p class="logic-relationship">The action began in the past and connects to now.</p>
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Present Perfect connects the past to the present.</figcaption>
+      } @else if (mode() === 'past_interrupted') {
+        <div class="logic-timeline" role="group" aria-label="Past Continuous action interrupted by a shorter Past Simple action">
+          <div class="logic-axis-labels"><span>Past</span><span>Now</span><span>Future</span></div>
+          <div class="logic-track past-interrupted-logic-track" aria-hidden="true">
+            <span class="logic-rail"></span><span class="logic-now-marker"></span>
+            <span class="logic-event-label past-interrupted-action-label">Action 1 (Past Continuous)</span>
+            <span class="logic-event-label past-interrupted-interrupter-label">Action 2 (Past Simple)</span>
+            <span class="past-interrupted-bar"></span><span class="past-interrupted-marker"></span>
+          </div>
+          <p class="logic-relationship">Action 2 interrupts Action 1.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">A long past action is interrupted by a shorter one.</figcaption>
+      } @else if (mode() === 'past_simultaneous') {
+        <div class="logic-timeline" role="group" aria-label="Two Past Continuous actions happening at the same time in the past">
+          <div class="logic-axis-labels"><span>Past</span><span>Now</span><span>Future</span></div>
+          <div class="logic-track simultaneous-logic-track" aria-hidden="true">
+            <span class="logic-rail"></span><span class="logic-now-marker"></span>
+            <span class="logic-event-label simultaneous-action-one-label">Action 1</span>
+            <span class="logic-event-label simultaneous-action-two-label">Action 2</span>
+            <span class="simultaneous-action-bar simultaneous-action-bar-one"></span>
+            <span class="simultaneous-action-bar simultaneous-action-bar-two"></span>
+          </div>
+          <p class="logic-relationship">Both actions are happening at the same time.</p>
+        </div>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Two ongoing actions happen simultaneously in the past.</figcaption>
       } @else if (timeframe() === 'past') {
         <div class="past-ongoing-timeline mt-2" role="img" aria-label="An action was in progress at 7 pm when another action happened at 8 pm">
           <div class="grid grid-cols-3 items-end text-center text-xs font-bold text-[#173E3D] sm:text-sm">
