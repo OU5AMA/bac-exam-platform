@@ -294,3 +294,63 @@ app-tense-timeline .future-duration-marker { position: absolute; z-index: 2; top
   app-tense-timeline .future-duration-bar,
   app-tense-timeline .future-duration-pulse { animation: none; opacity: 1; transform: none; }
 }
+
+/* Shared Past–Now–Future educational timeline modes. */
+app-tense-timeline .logic-timeline { color: #173E3D; }
+app-tense-timeline .logic-axis-labels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; font-size: .8rem; font-weight: 800; }
+app-tense-timeline .logic-axis-labels span:nth-child(2) { text-align: center; }
+app-tense-timeline .logic-axis-labels span:last-child { text-align: right; }
+app-tense-timeline .logic-track { position: relative; height: 6.8rem; margin-top: .25rem; }
+app-tense-timeline .logic-rail { position: absolute; top: 4rem; left: 3%; right: 3%; height: .25rem; border-radius: 9999px; background: linear-gradient(90deg, #B9D6C9 0%, #0A6B6B 50%, #B9D6C9 100%); }
+app-tense-timeline .logic-now-marker { position: absolute; z-index: 2; top: 3.55rem; left: 50%; height: 1.15rem; border-left: 3px solid #0B3B3B; }
+app-tense-timeline .logic-dot,
+app-tense-timeline .logic-past-dot,
+app-tense-timeline .logic-deadline { position: absolute; z-index: 3; top: 3.68rem; width: .9rem; height: .9rem; border: 2px solid #fff; border-radius: 50%; }
+app-tense-timeline .logic-dot,
+app-tense-timeline .logic-past-dot { background: #F5A623; box-shadow: 0 0 0 2px #C96C13; }
+app-tense-timeline .logic-deadline { background: #0A6B6B; box-shadow: 0 0 0 2px #084F4F; }
+app-tense-timeline .logic-event-label,
+app-tense-timeline .logic-duration-label { position: absolute; z-index: 1; display: inline-flex; min-height: 1.65rem; align-items: center; justify-content: center; border: 1px solid #C7DCD2; border-radius: .55rem; background: #fff; padding: .2rem .4rem; color: #173E3D; text-align: center; font-size: .7rem; font-weight: 800; line-height: 1rem; }
+app-tense-timeline .logic-duration-label { border-color: #0A6B6B; background: #E8F2F0; color: #084F4F; }
+app-tense-timeline .logic-arrow { position: absolute; z-index: 4; color: #0A6B6B; font-size: 1.3rem; font-weight: 900; line-height: 1; }
+app-tense-timeline .logic-relationship { margin: 0; border-radius: .65rem; background: #E8F2F0; padding: .65rem .8rem; text-align: center; color: #173E3D; font-size: .85rem; font-weight: 700; line-height: 1.35rem; }
+app-tense-timeline .ordered-action-one-label { top: .1rem; left: 4%; width: 24%; }
+app-tense-timeline .ordered-action-two-label { top: 1.7rem; left: 28%; width: 24%; }
+app-tense-timeline .ordered-action-one-dot { left: 14%; }
+app-tense-timeline .ordered-actions-arrow { top: 3.45rem; left: 25%; }
+app-tense-timeline .ordered-action-two-dot { left: 39%; background: #0A6B6B; box-shadow: 0 0 0 2px #084F4F; }
+app-tense-timeline .past-duration-action-label { top: .1rem; left: 6%; width: 24%; }
+app-tense-timeline .past-duration-bar { position: absolute; z-index: 1; top: 3.98rem; left: 13%; width: 28%; height: .25rem; border-radius: 9999px; background: #0A6B6B; }
+app-tense-timeline .logic-duration-label { top: 1.75rem; left: 17%; }
+app-tense-timeline .future-duration-label { left: 66%; }
+app-tense-timeline .past-duration-action-two-label { top: .1rem; left: 30%; width: 22%; }
+app-tense-timeline .past-duration-stop { left: 39%; background: #0A6B6B; box-shadow: 0 0 0 2px #084F4F; }
+app-tense-timeline .future-complete-action { top: .2rem; left: 58%; width: 25%; }
+app-tense-timeline .future-complete-dot { left: 68%; }
+app-tense-timeline .future-complete-arrow { top: 3.45rem; left: 77%; }
+app-tense-timeline .future-complete-deadline-label { top: 1.75rem; right: 0; width: 23%; }
+app-tense-timeline .future-complete-deadline { right: 8%; }
+app-tense-timeline .future-duration-action-label { top: .1rem; left: 61%; width: 20%; }
+app-tense-timeline .future-duration-bar { position: absolute; z-index: 1; top: 3.98rem; left: 57%; right: 8%; height: .3rem; border-radius: 9999px; background: #0A6B6B; }
+app-tense-timeline .future-duration-deadline { right: 8%; }
+app-tense-timeline .future-duration-deadline-label { top: .1rem; right: 0; width: 22%; }
+app-tense-timeline .past-present-logic-track .logic-connection-bar { position: absolute; z-index: 1; top: 3.98rem; left: 8%; width: 42%; height: .25rem; border-radius: 9999px; background: #0A6B6B; }
+app-tense-timeline .logic-past-dot { left: 8%; }
+app-tense-timeline .past-present-arrow { top: 3.45rem; left: 45%; }
+@media (min-width: 640px) {
+  app-tense-timeline .logic-track { height: 7rem; }
+  app-tense-timeline .logic-event-label,
+  app-tense-timeline .logic-duration-label { font-size: .75rem; }
+  app-tense-timeline .ordered-action-one-label { left: 6%; width: 21%; }
+  app-tense-timeline .ordered-action-two-label { top: .1rem; left: 31%; width: 21%; }
+  app-tense-timeline .past-duration-action-two-label { left: 34%; width: 18%; }
+  app-tense-timeline .future-complete-action { left: 63%; width: 19%; }
+  app-tense-timeline .future-complete-deadline-label { top: .2rem; right: 0; width: 18%; }
+  app-tense-timeline .future-duration-action-label { left: 65%; width: 16%; }
+  app-tense-timeline .future-duration-deadline-label { width: 18%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  app-tense-timeline .logic-timeline *,
+  app-tense-timeline .logic-timeline *::before,
+  app-tense-timeline .logic-timeline *::after { animation: none !important; scroll-behavior: auto !important; }
+}

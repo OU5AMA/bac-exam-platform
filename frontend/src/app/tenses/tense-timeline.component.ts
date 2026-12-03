@@ -64,35 +64,30 @@ export type TenseTimelineTimeframe = 'present' | 'past';
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">At 8 pm tomorrow, I will be watching the match.</figcaption>
       } @else if (mode() === 'future_completed') {
-        <div class="future-completed-timeline mt-2" role="img" aria-label="Action 1 finishes before Action 2, a later future deadline">
-          <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Now</span><span>Future</span></div>
-          <div class="future-completed-labels" aria-hidden="true">
-            <span>Action 1 · finish school</span><span>Action 2 · by next June</span>
+        <div class="logic-timeline" role="group" aria-label="Future Perfect: an action completes before a future deadline">
+          <div class="logic-axis-labels"><span>Past</span><span>Now</span><span>Future</span></div>
+          <div class="logic-track future-complete-track" aria-hidden="true">
+            <span class="logic-rail"></span><span class="logic-now-marker"></span>
+            <span class="logic-event-label future-complete-action">Action completes</span>
+            <span class="logic-event-label future-complete-deadline-label">Deadline</span>
+            <span class="logic-dot future-complete-dot"></span><span class="logic-arrow future-complete-arrow">→</span><span class="logic-deadline future-complete-deadline"></span>
           </div>
-          <div class="future-completed-track" aria-hidden="true">
-            <span class="future-completed-line"></span>
-            <span class="future-completed-now-line"></span>
-            <span class="future-completed-dot"></span>
-            <span class="future-completed-arrow">→</span>
-            <span class="future-completed-deadline"></span>
-          </div>
-          <p class="mb-0 mt-3 text-center text-sm font-semibold leading-5 text-[#173E3D]">Action 1 will be finished before the future deadline.</p>
+          <p class="logic-relationship">The action finishes before the deadline.</p>
         </div>
-        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">By next June, I will have finished school.</figcaption>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Future Perfect shows an action completed before a future deadline.</figcaption>
       } @else if (mode() === 'future_ongoing_duration') {
-        <div class="future-ongoing-duration-timeline mt-2" role="img" aria-label="An action continues from now toward a future point where its duration is measured">
-          <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Now</span><span>Future point</span></div>
-          <div class="future-duration-track" aria-hidden="true">
-            <span class="future-duration-now-line"></span>
-            <span class="future-duration-bar"></span>
-            <span class="future-duration-pulse future-duration-pulse-one"></span>
-            <span class="future-duration-pulse future-duration-pulse-two"></span>
-            <span class="future-duration-pulse future-duration-pulse-three"></span>
-            <span class="future-duration-marker"></span>
+        <div class="logic-timeline" role="group" aria-label="Future Perfect Continuous: an action lasts until a future deadline">
+          <div class="logic-axis-labels"><span>Past</span><span>Now</span><span>Future</span></div>
+          <div class="logic-track future-duration-logic-track" aria-hidden="true">
+            <span class="logic-rail"></span><span class="logic-now-marker"></span>
+            <span class="logic-event-label future-duration-action-label">Action 1</span>
+            <span class="logic-duration-label future-duration-label">⏱ 3 years</span>
+            <span class="logic-duration-bar"></span><span class="logic-deadline future-duration-deadline"></span>
+            <span class="logic-event-label future-duration-deadline-label">Deadline</span>
           </div>
-          <p class="mb-0 mt-4 text-center text-sm font-semibold leading-5 text-[#173E3D]">The action continues, and its duration is measured at the future point.</p>
+          <p class="logic-relationship">The action continues for three years up to the deadline.</p>
         </div>
-        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">By next month, I will have been studying English for 3 years.</figcaption>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Future Perfect Continuous shows duration up to a future deadline.</figcaption>
       } @else if (mode() === 'ongoing_to_present') {
         <div class="ongoing-to-present-timeline relative mt-2" role="img" aria-label="An action started in the past, continues now, and is still in progress">
           <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Past</span><span>Now</span></div>
@@ -105,44 +100,39 @@ export type TenseTimelineTimeframe = 'present' | 'past';
         </div>
         <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">She has been studying English for three hours.</figcaption>
       } @else if (mode() === 'ordered_past') {
-        <div class="ordered-past-timeline mt-2" role="img" aria-label="Action 1, the train left, happened before Action 2, I arrived">
-          <div class="grid grid-cols-2 gap-4 text-center text-xs font-bold text-[#173E3D] sm:text-sm">
-            <p class="m-0">Action 1 · earlier<span class="mt-1 block font-semibold text-[#536361]">The train left</span></p>
-            <p class="m-0">Action 2 · later<span class="mt-1 block font-semibold text-[#536361]">I arrived</span></p>
+        <div class="logic-timeline" role="group" aria-label="Past Perfect: Action 1 happens before Action 2 in the past">
+          <div class="logic-axis-labels"><span>Past</span><span>Now</span><span>Future</span></div>
+          <div class="logic-track ordered-logic-track" aria-hidden="true">
+            <span class="logic-rail"></span><span class="logic-now-marker"></span>
+            <span class="logic-event-label ordered-action-one-label">Action 1 · earlier</span>
+            <span class="logic-event-label ordered-action-two-label">Action 2 · later</span>
+            <span class="logic-dot ordered-action-one-dot"></span><span class="logic-arrow ordered-actions-arrow">→</span><span class="logic-dot ordered-action-two-dot"></span>
           </div>
-          <div class="ordered-past-track" aria-hidden="true"><span class="ordered-past-line"></span><span class="ordered-past-dot ordered-past-dot-first"></span><span class="ordered-past-arrow">→</span><span class="ordered-past-dot ordered-past-dot-second"></span></div>
-          <p class="mb-0 mt-3 text-center text-sm font-semibold leading-5 text-[#173E3D]">When I arrived at the station, the train had already left.</p>
+          <p class="logic-relationship">Action 1 happens before Action 2.</p>
         </div>
-        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Action 1 happened before Action 2.</figcaption>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Past Perfect classifies the order of two past actions.</figcaption>
       } @else if (mode() === 'ongoing_until_past') {
-        <div class="ongoing-until-past-timeline mt-2" role="img" aria-label="An ongoing action started earlier in the past and continued until another past event stopped it">
-          <div class="grid grid-cols-2 gap-4 text-center text-xs font-bold text-[#173E3D] sm:text-sm">
-            <p class="m-0">Earlier past<span class="mt-1 block font-semibold text-[#536361]">Studying began</span></p>
-            <p class="m-0">Later past<span class="mt-1 block font-semibold text-[#536361]">Power went out</span></p>
+        <div class="logic-timeline" role="group" aria-label="Past Perfect Continuous: an action lasted for a duration before another past action">
+          <div class="logic-axis-labels"><span>Past</span><span>Now</span><span>Future</span></div>
+          <div class="logic-track past-duration-logic-track" aria-hidden="true">
+            <span class="logic-rail"></span><span class="logic-now-marker"></span>
+            <span class="logic-event-label past-duration-action-label">Action 1</span>
+            <span class="logic-duration-label">⏱ 3 hours</span>
+            <span class="logic-duration-bar past-duration-bar"></span>
+            <span class="logic-event-label past-duration-action-two-label">Action 2</span><span class="logic-dot past-duration-stop"></span>
           </div>
-          <div class="ongoing-until-past-track" aria-hidden="true">
-            <span class="ongoing-until-past-line"></span>
-            <span class="ongoing-until-past-start"></span>
-            <span class="ongoing-until-past-pulse ongoing-until-past-pulse-one"></span>
-            <span class="ongoing-until-past-pulse ongoing-until-past-pulse-two"></span>
-            <span class="ongoing-until-past-pulse ongoing-until-past-pulse-three"></span>
-            <span class="ongoing-until-past-stop"></span>
-          </div>
-          <p class="mb-0 mt-3 text-center text-sm font-semibold leading-5 text-[#173E3D]">The ongoing action lasted up to the later past event.</p>
+          <p class="logic-relationship">Action 1 continued for three hours before Action 2.</p>
         </div>
-        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">She had been studying for three hours when the power went out.</figcaption>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Past Perfect Continuous shows the duration of an action before another past action.</figcaption>
       } @else if (mode() === 'past_to_present') {
-        <div class="past-to-present-timeline relative mt-2" role="img" aria-label="An action started in the past and connects to the present">
-          <div class="relative flex justify-between text-sm font-bold text-[#173E3D]"><span>Past</span><span>Now</span></div>
-          <div class="connection-track" aria-hidden="true">
-            <span class="connection-origin"></span>
-            <span class="connection-bar"></span>
-            <span class="connection-arrow">→</span>
-            <span class="connection-now-line"></span>
+        <div class="logic-timeline" role="group" aria-label="Present Perfect: an action connects the past to the present">
+          <div class="logic-axis-labels"><span>Past</span><span>Now</span><span>Future</span></div>
+          <div class="logic-track past-present-logic-track" aria-hidden="true">
+            <span class="logic-rail"></span><span class="logic-past-dot"></span><span class="logic-connection-bar"></span><span class="logic-arrow past-present-arrow">→</span><span class="logic-now-marker"></span>
           </div>
-          <p class="mb-0 mt-4 text-sm font-semibold leading-5 text-[#173E3D]">The action began earlier and connects to now.</p>
+          <p class="logic-relationship">The action began in the past and connects to now.</p>
         </div>
-        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Past action. Present connection.</figcaption>
+        <figcaption class="mt-5 text-center font-display text-base font-extrabold text-[#0B3B3B] sm:text-lg">Present Perfect connects the past to the present.</figcaption>
       } @else if (timeframe() === 'past') {
         <div class="past-ongoing-timeline mt-2" role="img" aria-label="An action was in progress at 7 pm when another action happened at 8 pm">
           <div class="grid grid-cols-3 items-end text-center text-xs font-bold text-[#173E3D] sm:text-sm">
