@@ -1,0 +1,33 @@
+{
+  "id": "unit-2_hard_1",
+  "title": "Unit 2 · Humour · Hard 1",
+  "difficulty": "hard",
+  "grid": { "rows": 15, "cols": 15 },
+  "words": [
+    { "answer": "ENTERTAIN", "clue": "To amuse or interest an audience.", "row": 7, "col": 6, "direction": "across" },
+    { "answer": "COMEDIAN", "clue": "A person who tells jokes or performs comedy.", "row": 4, "col": 6, "direction": "down" },
+    { "answer": "LAUGHTER", "clue": "The sound or act of laughing.", "row": 10, "col": 5, "direction": "across" },
+    { "answer": "AUDIENCE", "clue": "The people watching or listening to a show.", "row": 8, "col": 4, "direction": "across" },
+    { "answer": "HILARITY", "clue": "A state of being extremely amused.", "row": 9, "col": 5, "direction": "across" },
+    { "answer": "AMUSING", "clue": "Funny or entertaining.", "row": 6, "col": 5, "direction": "across" },
+    { "answer": "PERFORM", "clue": "To present a show, song, or other work to people.", "row": 5, "col": 2, "direction": "across" },
+    { "answer": "STANDUP", "clue": "Comedy performed by one person speaking to an audience.", "row": 6, "col": 4, "direction": "down" },
+    { "answer": "CHUCKLE", "clue": "A quiet or brief laugh.", "row": 4, "col": 6, "direction": "across" },
+    { "answer": "SNICKER", "clue": "A small, often partly hidden laugh.", "row": 11, "col": 5, "direction": "across" },
+    { "answer": "FOOLISH", "clue": "Silly or lacking good sense.", "row": 3, "col": 13, "direction": "down" },
+    { "answer": "SARCASM", "clue": "A sharp remark that means the opposite of its words, often to mock.", "row": 7, "col": 3, "direction": "down" },
+    { "answer": "MOCKERY", "clue": "Unkind words or actions that make someone seem foolish.", "row": 13, "col": 3, "direction": "across" },
+    { "answer": "COMEDY", "clue": "A show or story made to make people laugh.", "row": 1, "col": 12, "direction": "down" },
+    { "answer": "HUMOUR", "clue": "The quality of being funny.", "row": 2, "col": 9, "direction": "across" },
+    { "answer": "SATIRE", "clue": "Humour that criticizes people or society.", "row": 0, "col": 3, "direction": "down" },
+    { "answer": "SKETCH", "clue": "A short comic scene or performance.", "row": 1, "col": 8, "direction": "across" },
+    { "answer": "SCRIPT", "clue": "The written words for a play, film, or show.", "row": 3, "col": 0, "direction": "across" },
+    { "answer": "PARODY", "clue": "A comic imitation of a person, style, or work.", "row": 5, "col": 2, "direction": "down" },
+    { "answer": "ABSURD", "clue": "So unreasonable or strange that it seems ridiculous.", "row": 0, "col": 1, "direction": "across" },
+    { "answer": "LAUGH", "clue": "The sound you make when something is funny.", "row": 10, "col": 5, "direction": "across" },
+    { "answer": "FUNNY", "clue": "Making you laugh or smile.", "row": 5, "col": 14, "direction": "down" },
+    { "answer": "SMILE", "clue": "A happy expression made with your mouth.", "row": 3, "col": 0, "direction": "down" },
+    { "answer": "JOKE", "clue": "Something said or done to make people laugh.", "row": 3, "col": 7, "direction": "across" },
+    { "answer": "WIT", "clue": "The ability to say clever and funny things.", "row": 1, "col": 5, "direction": "down" }
+  ]
+}

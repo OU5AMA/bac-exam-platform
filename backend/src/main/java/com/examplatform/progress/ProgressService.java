@@ -33,6 +33,7 @@ public class ProgressService {
         if (request.score() > request.maxScore()) {
             throw new IllegalArgumentException("Score cannot be greater than maxScore.");
         }
+        ProgressSkill.from(request.skill());
         streakService.recordActivity(user);
         UserProgress saved = userProgressRepository.save(new UserProgress(user, request));
         return new ProgressSaveResponse(saved.getId(), saved.getUnitNumber(), saved.getSkill(), saved.getScore(), saved.getMaxScore(), saved.getRecordedAt());
@@ -128,5 +129,12 @@ public class ProgressService {
         private boolean includes(LocalDate date) {
             return !date.isBefore(start) && date.isBefore(end);
         }
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProgressRecordResponse> getProgressHistory(User user) {
+        return userProgressRepository.findByUser_IdOrderByRecordedAtAsc(user.getId()).stream()
+                .map(ProgressRecordResponse::from)
+                .toList();
     }
 }

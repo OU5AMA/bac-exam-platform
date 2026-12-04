@@ -1,0 +1,10 @@
+{
+  "unit": "unit-2",
+  "unitTitle": "Humour",
+  "crosswords": [
+    { "id": "unit-2_easy_1", "title": "Easy Crossword 1", "difficulty": "easy", "file": "easy-1.json", "wordCount": 10 },
+    { "id": "unit-2_normal_1", "title": "Normal Crossword 1", "difficulty": "normal", "file": "normal-1.json", "wordCount": 15 },
+    { "id": "unit-2_normal_2", "title": "Normal Crossword 2", "difficulty": "normal", "file": "normal-2.json", "wordCount": 15 },
+    { "id": "unit-2_hard_1", "title": "Hard Crossword 1", "difficulty": "hard", "file": "hard-1.json", "wordCount": 25 }
+  ]
+}

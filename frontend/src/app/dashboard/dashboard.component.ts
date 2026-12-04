@@ -17,15 +17,16 @@ type ProgressAnalytics = {
 };
 type TimelineDataset = { label: string; data: Array<number | null>; color: string };
 type TimelineRangeData = { labels: string[]; datasets: TimelineDataset[] };
+type ProgressRecord = { unitNumber: number; skill: string; score: number; maxScore: number; recordedAt: string };
 type BadgeDisplay = { code: string; title: string; description: string; icon: string; background: string; foreground: string };
 type PointsSummary = { individualPoints: number; className: string | null; classPoints: number | null };
 
 const TIMELINE_SERIES = [
-  { label: 'Reading Comprehension', color: '#16A34A' },
-  { label: 'Vocabulary', color: '#7C3AED' },
-  { label: 'Grammar', color: '#F97316' },
-  { label: 'Function', color: '#2563EB' },
-  { label: 'Writing', color: '#DC2626' },
+  { label: 'Reading Comprehension', skill: 'Reading' as MasterySkill, color: '#16A34A' },
+  { label: 'Vocabulary', skill: 'Vocabulary' as MasterySkill, color: '#7C3AED' },
+  { label: 'Grammar', skill: 'Grammar' as MasterySkill, color: '#F97316' },
+  { label: 'Function', skill: 'Function' as MasterySkill, color: '#2563EB' },
+  { label: 'Writing', skill: 'Writing' as MasterySkill, color: '#DC2626' },
 ];
 
 const BADGE_CATALOG: Record<string, BadgeDisplay> = {
@@ -156,6 +157,42 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
             <div class="relative mt-5 h-80 w-full sm:h-96" [class.hidden]="analyticsLoading() || analyticsError() || !hasChartData()">
               <canvas #progressChart role="img" [attr.aria-label]="currentChart() === 'timeline' ? 'Line chart titled Exam Progress, showing saved scores for Reading Comprehension, Vocabulary, Grammar, Function, and Writing for ' + selectedTimeRangeLabel() + '.' : 'Radar chart titled Skill Mastery, showing Vocabulary, Grammar, Reading, Function, and Writing mastery percentages for ' + selectedUnitLabel() + '.'" aria-describedby="progress-chart-description"></canvas>
             </div>
+            @if (currentChart() === 'timeline') {
+              @if (progressLoading()) {
+                <p class="mt-3 text-sm text-[#536361]" role="status">Loading your saved scores…</p>
+              } @else if (progressError()) {
+                <div class="mt-3 flex flex-wrap items-center gap-3 text-sm text-[#7A1810]" role="alert">
+                  <span>Score history is temporarily unavailable.</span>
+                  <button type="button" (click)="reloadProgress()" class="min-h-11 rounded-lg border border-[#0A6B6B] px-4 font-bold text-[#075B5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Try again</button>
+                </div>
+              } @else if (!activeTimeline().labels.length) {
+                <p class="mt-3 rounded-xl border border-dashed border-[#C9D8D1] bg-white/70 p-4 text-sm leading-6 text-[#4B5B5B]" role="status">Your score history will appear here after you complete a scored exercise.</p>
+              }
+            }
+            @if (currentChart() === 'mastery' && selectedUnit() === 'current') {
+              <section aria-labelledby="started-units-heading" class="mt-6 border-t border-[#E5E7E5] pt-5">
+                <h3 id="started-units-heading" class="font-display text-base font-bold text-[#0B3B3B]">Your started units</h3>
+                @if (progressLoading()) {
+                  <p class="mt-3 text-sm text-[#536361]" role="status">Loading your unit progress…</p>
+                } @else if (progressError()) {
+                  <p class="mt-3 text-sm text-[#7A1810]" role="status">Unit progress is temporarily unavailable.</p>
+                } @else if (startedUnitProgress().length) {
+                  <ul class="mt-3 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
+                    @for (unit of startedUnitProgress(); track unit.unitNumber) {
+                      <li class="rounded-xl border border-[#E1E7E3] bg-[#FAFBF9] p-4">
+                        <div class="flex items-center justify-between gap-3">
+                          <span class="text-sm font-semibold text-[#173E3D]">Unit {{ unit.unitNumber }}</span>
+                          <span class="text-sm font-bold tabular-nums text-[#075B5B]">{{ unit.progress }}%</span>
+                        </div>
+                        <progress class="mt-3 h-2 w-full accent-[#0A6B6B]" [value]="unit.progress" max="100" [attr.aria-label]="'Unit ' + unit.unitNumber + ' progress'">{{ unit.progress }}%</progress>
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  <p class="mt-3 rounded-xl border border-dashed border-[#C9D8D1] bg-white/70 p-4 text-sm leading-6 text-[#4B5B5B]" role="status">Your unit progress will appear here after you complete a scored exercise.</p>
+                }
+              </section>
+            }
             <p id="progress-chart-description" class="sr-only">{{ currentChart() === 'timeline' ? 'Use View chart data to read exact scores for each section and time period.' : 'Use View chart data to read the exact mastery percentage for each skill.' }}</p>
             <details class="mt-4 rounded-xl border border-[#E5E7E5]">
               <summary class="min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold text-[#0A6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">View chart data</summary>
@@ -190,6 +227,9 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   protected readonly pointsSummary = signal<PointsSummary | null>(null);
   protected readonly pointsLoading = signal(true);
   protected readonly pointsError = signal(false);
+  protected readonly progressRecords = signal<ProgressRecord[]>([]);
+  protected readonly progressLoading = signal(true);
+  protected readonly progressError = signal(false);
   protected readonly earnedBadges = computed(() => {
     const earned = new Set((this.auth.currentUser()?.badges ?? '').split(',').map((badge) => badge.trim()).filter(Boolean));
     return Object.values(BADGE_CATALOG).filter((badge) => earned.has(badge.code));
@@ -200,7 +240,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   protected readonly analyticsLoading = signal(true);
   protected readonly analyticsError = signal(false);
   protected readonly selectedTimeRange = signal<TimeRange>('all');
-  protected readonly selectedUnit = signal('all');
+  protected readonly selectedUnit = signal('current');
   private analyticsRequest?: Subscription;
 
   protected readonly timeRangeOptions: { value: TimeRange; label: string }[] = [
@@ -209,6 +249,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     { value: 'all', label: 'All Time' },
   ];
   protected readonly unitOptions = [
+    { value: 'current', label: 'Current Progress' },
     { value: 'all', label: 'All Units' },
     ...Array.from({ length: 10 }, (_, index) => ({ value: String(index + 1), label: `Unit ${index + 1}` })),
   ];
@@ -235,6 +276,15 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   protected readonly hasChartData = computed(() => this.currentChart() === 'mastery'
     ? this.masterySkills().some((skill) => skill.attempts > 0)
     : this.activeTimeline().labels.length > 0 && this.activeTimeline().datasets.some((dataset) => dataset.data.some((score) => score !== null)));
+  private readonly startedUnitNumbers = computed(() => [...new Set(this.progressRecords()
+    .map((record) => record.unitNumber)
+    .filter((unit) => Number.isInteger(unit) && unit >= 1 && unit <= 10))].sort((a, b) => a - b));
+  protected readonly startedUnitProgress = computed(() => this.startedUnitNumbers().map((unitNumber) => {
+    const skills = (['Vocabulary', 'Grammar', 'Reading', 'Function', 'Writing'] as MasterySkill[])
+      .map((skill) => this.progressForUnitSkill(unitNumber, skill))
+      .filter((value): value is number => value !== null);
+    return { unitNumber, progress: this.averageScore(skills) };
+  }));
 
   private chart?: Chart;
 
@@ -252,6 +302,22 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
         error: () => this.pointsError.set(true),
       });
     this.loadAnalytics();
+    this.reloadProgress();
+  }
+
+  protected reloadProgress(): void {
+    this.progressLoading.set(true);
+    this.progressError.set(false);
+    this.http.get<ProgressRecord[]>('/api/progress/history')
+      .pipe(finalize(() => this.progressLoading.set(false)))
+      .subscribe({
+        next: (records) => {
+          this.progressRecords.set(records);
+          if (this.selectedUnit() === 'current') this.loadAnalytics();
+          if (this.chart) this.renderChart();
+        },
+        error: () => this.progressError.set(true),
+      });
   }
 
   ngAfterViewInit(): void {
@@ -288,9 +354,11 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     this.analyticsRequest?.unsubscribe();
     this.analyticsLoading.set(true);
     this.analyticsError.set(false);
-    const unit = this.currentChart() !== 'mastery' || this.selectedUnit() === 'all'
+    const currentUnit = this.startedUnitNumbers().at(-1);
+    const requestedUnit = this.selectedUnit() === 'current' ? currentUnit?.toString() : this.selectedUnit();
+    const unit = this.currentChart() !== 'mastery' || !requestedUnit || requestedUnit === 'all'
       ? ''
-      : `&unitNumber=${encodeURIComponent(this.selectedUnit())}`;
+      : `&unitNumber=${encodeURIComponent(requestedUnit)}`;
     const url = `/api/progress/analytics?range=${encodeURIComponent(this.selectedTimeRange())}${unit}`;
     this.analyticsRequest = this.http.get<ProgressAnalytics>(url)
       .pipe(finalize(() => this.analyticsLoading.set(false)))
@@ -306,6 +374,27 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
           this.chart = undefined;
         },
       });
+  }
+
+  private progressForUnitSkill(unitNumber: number, skill: MasterySkill): number | null {
+    const records = this.progressRecords().filter((record) => record.unitNumber === unitNumber && this.normalizeSkill(record.skill) === skill);
+    const maxScore = records.reduce((total, record) => total + record.maxScore, 0);
+    if (!maxScore) return null;
+    const score = records.reduce((total, record) => total + record.score, 0);
+    return Math.round((score / maxScore) * 100);
+  }
+
+  private normalizeSkill(skill: string): MasterySkill | null {
+    const normalized = skill.trim().toUpperCase();
+    if (normalized === 'TENSES') return 'Grammar';
+    const mapping: Record<string, MasterySkill> = {
+      VOCABULARY: 'Vocabulary', GRAMMAR: 'Grammar', READING: 'Reading', FUNCTION: 'Function', WRITING: 'Writing',
+    };
+    return mapping[normalized] ?? null;
+  }
+
+  private averageScore(scores: number[]): number {
+    return scores.length ? Math.round(scores.reduce((total, score) => total + score, 0) / scores.length) : 0;
   }
 
   private renderChart(): void {
@@ -352,7 +441,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
             labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 16, color: '#344747' },
           },
           tooltip: {
-            callbacks: { label: (context) => `${context.dataset.label}: ${context.parsed.y} / 100` },
+            callbacks: { label: (context) => context.parsed.y === null ? '' : `${context.dataset.label}: ${context.parsed.y} / 100` },
           },
         },
         scales: {

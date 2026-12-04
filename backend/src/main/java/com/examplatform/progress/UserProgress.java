@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.Instant;
+import java.util.Locale;
 
 @Entity
 @Table(name = "user_progress")
@@ -40,7 +41,7 @@ public class UserProgress {
     public UserProgress(User user, ProgressSaveRequest request) {
         this.user = user;
         this.unitNumber = request.unitNumber();
-        this.skill = request.skill().trim().toUpperCase();
+        this.skill = request.skill().trim().toUpperCase(Locale.ROOT);
         this.score = request.score();
         this.maxScore = request.maxScore();
     }

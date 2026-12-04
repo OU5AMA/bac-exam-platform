@@ -1,0 +1,18 @@
+{
+  "id": "unit-2_easy_1",
+  "title": "Unit 2 · Humour · Easy 1",
+  "difficulty": "easy",
+  "grid": { "rows": 10, "cols": 10 },
+  "words": [
+    { "answer": "COMEDY", "clue": "A show or story made to make people laugh.", "row": 5, "col": 4, "direction": "across" },
+    { "answer": "LAUGH", "clue": "The sound you make when something is funny.", "row": 6, "col": 5, "direction": "across" },
+    { "answer": "SMILE", "clue": "A happy expression made with your mouth.", "row": 1, "col": 7, "direction": "down" },
+    { "answer": "FUNNY", "clue": "Making you laugh or smile.", "row": 1, "col": 9, "direction": "down" },
+    { "answer": "CLOWN", "clue": "A comic performer often wearing bright clothes and makeup.", "row": 5, "col": 4, "direction": "down" },
+    { "answer": "SILLY", "clue": "Funny in a playful or foolish way.", "row": 4, "col": 4, "direction": "across" },
+    { "answer": "JOKE", "clue": "Something said or done to make people laugh.", "row": 7, "col": 3, "direction": "across" },
+    { "answer": "WIT", "clue": "The ability to say clever and funny things.", "row": 3, "col": 6, "direction": "across" },
+    { "answer": "JOY", "clue": "A feeling of great happiness.", "row": 7, "col": 3, "direction": "down" },
+    { "answer": "PUN", "clue": "A joke that plays on the different meanings of a word.", "row": 5, "col": 2, "direction": "down" }
+  ]
+}

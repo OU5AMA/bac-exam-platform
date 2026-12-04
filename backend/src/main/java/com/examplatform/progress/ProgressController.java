@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/progress")
 public class ProgressController {
@@ -51,6 +53,11 @@ public class ProgressController {
     @GetMapping("/points")
     public PointsResponse points() {
         return pointsService.getPoints(currentUserService.getCurrentUser());
+    }
+
+    @GetMapping("/history")
+    public List<ProgressRecordResponse> history() {
+        return progressService.getProgressHistory(currentUserService.getCurrentUser());
     }
 
     @PostMapping("/activity")
