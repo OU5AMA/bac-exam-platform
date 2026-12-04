@@ -203,6 +203,11 @@ export const routes: Routes = [
     title: 'English Tenses · 2 Bac · 9issemi',
   },
   {
+    path: '2-bac/tenses/present-perfect/practice',
+    loadComponent: () => import('./pages/2bac/present-perfect-exercises.component').then((m) => m.PresentPerfectExercisesComponent),
+    title: 'Present Perfect Exercises · 9issemi',
+  },
+  {
     path: '2-bac/tenses/:slug/practice',
     loadComponent: () => import('./tenses/tense-practice-list.component').then((m) => m.TensePracticeListComponent),
     title: 'Tense Practice Sets · 9issemi',

@@ -580,12 +580,20 @@ public class GrammarExercisesController {
     }
 
     private boolean matches(String actual, List<String> accepted) {
-        String normalized = normalize(actual);
-        return accepted.stream().anyMatch(answer -> normalize(answer).equals(normalized));
+        String[] actualParts = (actual == null ? "" : actual).split(" / ", -1);
+        return accepted.stream().anyMatch(answer -> {
+            String[] expectedParts = answer.split(" / ", -1);
+            if (actualParts.length != expectedParts.length) return false;
+            for (int index = 0; index < actualParts.length; index++) {
+                if (!normalize(actualParts[index]).equals(normalize(expectedParts[index]))) return false;
+            }
+            return true;
+        });
     }
 
     private String normalize(String value) {
         return Normalizer.normalize(value == null ? "" : value, Normalizer.Form.NFKC)
-            .replace('’', '\'').replace('‘', '\'').trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
+            .replace('’', '\'').replace('‘', '\'').trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT)
+            .replaceAll("[.!]+$", "").trim();
     }
 }

@@ -131,6 +131,9 @@
 							<goal>compile</goal>
 						</goals>
 						<configuration>
+							<compilerArgs>
+								<arg>-proc:full</arg>
+							</compilerArgs>
 							<annotationProcessorPaths>
 								<path>
 									<groupId>org.projectlombok</groupId>
@@ -146,6 +149,9 @@
 							<goal>testCompile</goal>
 						</goals>
 						<configuration>
+							<compilerArgs>
+								<arg>-proc:full</arg>
+							</compilerArgs>
 							<annotationProcessorPaths>
 								<path>
 									<groupId>org.projectlombok</groupId>

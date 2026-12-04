@@ -226,7 +226,7 @@ export class TenseExerciseFillInComponent {
     }
     return shuffled;
   }
-  protected answerLine(questionId: string): string { return (this.answers()[questionId] ?? []).join(' '); }
+  protected answerLine(questionId: string): string { return (this.answers()[questionId] ?? []).join(' / '); }
 
   protected updateAnswer(questionId: string, blankIndex: number, event: Event): void {
     const value = (event.target as HTMLInputElement).value;
