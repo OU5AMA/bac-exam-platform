@@ -60,16 +60,16 @@ interface IrregularVerbData { irregular_verbs: IrregularVerbGroup[] }
                     <span aria-hidden="true" class="mr-2 inline-block size-3 rounded-full align-middle" [style.background-color]="group.color"></span>{{ group.group_name }} <span class="ml-1 text-sm font-semibold text-[#667575]">({{ group.verbs.length }})</span>
                   </summary>
                   <div class="overflow-x-auto border-t border-[#E5E7E5]">
-                    <table class="w-full min-w-[580px] border-collapse text-left text-sm">
+                    <table class="w-[600px] min-w-[600px] table-fixed border-collapse text-left text-sm">
                       <caption class="sr-only">{{ group.group_name }} irregular verbs</caption>
-                      <thead class="bg-[#F1F8F6] text-[#0B3B3B]"><tr><th scope="col" class="p-3 font-extrabold sm:p-4">Base</th><th scope="col" class="p-3 font-extrabold sm:p-4">Past</th><th scope="col" class="p-3 font-extrabold sm:p-4">Past participle</th><th scope="col" dir="rtl" lang="ar" class="p-3 text-right font-extrabold sm:p-4">Arabic</th></tr></thead>
+                      <thead class="bg-[#F1F8F6] text-[#0B3B3B]"><tr><th scope="col" class="px-2 py-2 font-extrabold sm:px-3 sm:py-3">Base form / Infinitive</th><th scope="col" class="px-2 py-2 font-extrabold sm:px-3 sm:py-3">Past Simple</th><th scope="col" class="px-2 py-2 font-extrabold sm:px-3 sm:py-3">Past Participle</th><th scope="col" class="px-2 py-2 text-right font-extrabold sm:px-3 sm:py-3">Arabic Translation</th></tr></thead>
                       <tbody class="divide-y divide-[#E5E7E5]">
                         @for (verb of group.verbs; track verb.base) {
                           <tr class="align-top odd:bg-white even:bg-[#FAFCFB]">
-                            <th scope="row" class="p-3 font-bold text-[#173E3D] sm:p-4">{{ verb.base }}</th>
-                            <td class="p-3 sm:p-4">{{ verb.past }}</td>
-                            <td class="p-3 sm:p-4">{{ verb.participle }}</td>
-                            <td dir="rtl" lang="ar" class="p-3 text-right font-semibold text-[#173E3D] sm:p-4"><span>{{ verb.arabic }}</span>@if (verb.note) { <small dir="ltr" class="mt-1 block text-left text-xs font-normal italic leading-5 text-[#536361]">{{ verb.note }}</small> }</td>
+                            <th scope="row" class="px-2 py-2 font-bold text-[#173E3D] sm:px-3 sm:py-3">{{ verb.base }}</th>
+                            <td class="px-2 py-2 sm:px-3 sm:py-3">{{ verb.past }}</td>
+                            <td class="px-2 py-2 sm:px-3 sm:py-3">{{ verb.participle }}</td>
+                            <td dir="rtl" lang="ar" class="px-2 py-2 text-right font-semibold text-[#173E3D] sm:px-3 sm:py-3"><span>{{ verb.arabic }}</span>@if (verb.note) { <small dir="ltr" class="mt-1 block text-left text-xs font-normal italic leading-5 text-[#536361]">{{ verb.note }}</small> }</td>
                           </tr>
                         }
                       </tbody>

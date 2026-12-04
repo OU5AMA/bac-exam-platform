@@ -274,6 +274,11 @@ public class GrammarExercisesController {
             feedback.add(item);
         }
 
+        User user = currentUserOrNull();
+        if (user != null) {
+            progressService.saveProgress(user, new ProgressSaveRequest(1, "TENSES", score, questions.size()));
+        }
+
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("exerciseId", exerciseId);
         result.put("score", score);

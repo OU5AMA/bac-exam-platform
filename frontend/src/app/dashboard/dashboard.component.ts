@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import Chart from 'chart.js/auto';
-import { finalize } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 
 import { AuthService } from '../auth/auth.service';
 import { randomLoadingMessage } from '../shared/loading-messages';
@@ -10,7 +10,12 @@ import { ClassPanelComponent } from '../classes/class-panel.component';
 
 type TimeRange = 'week' | 'month' | 'all';
 type MasterySkill = 'Vocabulary' | 'Grammar' | 'Reading' | 'Function' | 'Writing';
-type TimelineDataset = { label: string; data: number[]; color: string };
+type ProgressAnalytics = {
+  mastery: Array<{ skill: MasterySkill; percentage: number; attempts: number }>;
+  timelineLabels: string[];
+  timelineSeries: Array<{ label: string; scores: Array<number | null> }>;
+};
+type TimelineDataset = { label: string; data: Array<number | null>; color: string };
 type TimelineRangeData = { labels: string[]; datasets: TimelineDataset[] };
 type BadgeDisplay = { code: string; title: string; description: string; icon: string; background: string; foreground: string };
 type PointsSummary = { individualPoints: number; className: string | null; classPoints: number | null };
@@ -22,13 +27,6 @@ const TIMELINE_SERIES = [
   { label: 'Function', color: '#2563EB' },
   { label: 'Writing', color: '#DC2626' },
 ];
-
-function createTimelineData(labels: string[], values: number[][]): TimelineRangeData {
-  return {
-    labels,
-    datasets: TIMELINE_SERIES.map((series, index) => ({ ...series, data: values[index] })),
-  };
-}
 
 const BADGE_CATALOG: Record<string, BadgeDisplay> = {
   GRAMMAR_GURU: { code: 'GRAMMAR_GURU', title: 'Grammar Guru', description: 'Scored 100% on a grammar exercise.', icon: '✓', background: '#E8F0FE', foreground: '#174EA6' },
@@ -125,7 +123,7 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 id="progress-heading" class="font-display text-lg font-extrabold tracking-[-0.025em] text-[#0B3B3B]">Your progress</h2>
-                <p class="mt-1 text-sm text-[#4B5B5B]">{{ currentChart() === 'timeline' ? 'Mock scores by exam section over time.' : 'Mock mastery percentages based on exercise scores.' }}</p>
+                <p class="mt-1 text-sm text-[#4B5B5B]">{{ currentChart() === 'timeline' ? 'Your saved exercise results over time.' : 'Mastery calculated from your saved exercise results.' }}</p>
               </div>
               <span class="rounded-full bg-[#E8F2F0] px-3 py-1.5 text-xs font-bold text-[#075B5B]">{{ currentChart() === 'timeline' ? 'Scores out of 100' : 'Mastery percentage' }}</span>
             </div>
@@ -148,8 +146,15 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
                 </select>
               </div>
             }
-            <div class="relative mt-5 h-80 w-full sm:h-96">
-              <canvas #progressChart role="img" [attr.aria-label]="currentChart() === 'timeline' ? 'Line chart titled Exam Progress, showing Reading Comprehension, Vocabulary, Grammar, Function, and Writing scores for ' + selectedTimeRangeLabel() + '.' : 'Radar chart titled Skill Mastery, showing Vocabulary, Grammar, Reading, Function, and Writing mastery percentages for ' + selectedUnitLabel() + '.'" aria-describedby="progress-chart-description"></canvas>
+            @if (analyticsLoading()) {
+              <p class="mt-4 rounded-xl border border-[#DDE6E1] bg-[#F8FAF9] p-4 text-sm" role="status" aria-live="polite">Loading your saved progress…</p>
+            } @else if (analyticsError()) {
+              <div class="mt-4 rounded-xl border border-[#D9958C] bg-[#FFF9F8] p-4 text-sm" role="alert"><p class="m-0">Your progress could not be loaded.</p><button type="button" (click)="loadAnalytics()" class="mt-3 inline-flex min-h-10 items-center rounded-lg bg-[#0A6B6B] px-4 font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Try again</button></div>
+            } @else if (!hasChartData()) {
+              <p class="mt-4 rounded-xl border border-dashed border-[#C9D8D1] bg-[#F8FAF9] p-5 text-sm leading-6" role="status">Complete and save a practice exercise to see your progress here.</p>
+            }
+            <div class="relative mt-5 h-80 w-full sm:h-96" [class.hidden]="analyticsLoading() || analyticsError() || !hasChartData()">
+              <canvas #progressChart role="img" [attr.aria-label]="currentChart() === 'timeline' ? 'Line chart titled Exam Progress, showing saved scores for Reading Comprehension, Vocabulary, Grammar, Function, and Writing for ' + selectedTimeRangeLabel() + '.' : 'Radar chart titled Skill Mastery, showing Vocabulary, Grammar, Reading, Function, and Writing mastery percentages for ' + selectedUnitLabel() + '.'" aria-describedby="progress-chart-description"></canvas>
             </div>
             <p id="progress-chart-description" class="sr-only">{{ currentChart() === 'timeline' ? 'Use View chart data to read exact scores for each section and time period.' : 'Use View chart data to read the exact mastery percentage for each skill.' }}</p>
             <details class="mt-4 rounded-xl border border-[#E5E7E5]">
@@ -159,13 +164,13 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
                   <table id="progress-chart-data" [attr.aria-label]="'Exam Progress scores for ' + selectedTimeRangeLabel()" class="min-w-[42rem] w-full border-collapse text-left text-sm">
                     <caption class="sr-only">Exam Progress scores for {{ selectedTimeRangeLabel() }}</caption>
                     <thead><tr class="border-b border-[#DDE5E1] text-[#173E3D]"><th scope="col" class="px-2 py-2 font-bold">{{ selectedTimeRangeLabel() === 'Last Week' ? 'Day' : 'Period' }}</th>@for (dataset of activeTimeline().datasets; track dataset.label) { <th scope="col" class="px-2 py-2 font-bold">{{ dataset.label }}</th> }</tr></thead>
-                    <tbody>@for (period of activeTimeline().labels; track $index; let periodIndex = $index) { <tr class="border-b border-[#EDF0EE] last:border-0"><th scope="row" class="px-2 py-2 font-semibold text-[#173E3D]">{{ period }}</th>@for (dataset of activeTimeline().datasets; track dataset.label) { <td class="px-2 py-2 text-[#4B5B5B]">{{ dataset.data[periodIndex] }}</td> }</tr> }</tbody>
+                    <tbody>@for (period of activeTimeline().labels; track $index; let periodIndex = $index) { <tr class="border-b border-[#EDF0EE] last:border-0"><th scope="row" class="px-2 py-2 font-semibold text-[#173E3D]">{{ period }}</th>@for (dataset of activeTimeline().datasets; track dataset.label) { <td class="px-2 py-2 text-[#4B5B5B]">{{ dataset.data[periodIndex] ?? '—' }}</td> }</tr> }</tbody>
                   </table>
                 } @else {
                   <table id="progress-chart-data" [attr.aria-label]="'Skill Mastery percentages for ' + selectedUnitLabel()" class="min-w-72 w-full border-collapse text-left text-sm">
                     <caption class="sr-only">Skill Mastery percentages for {{ selectedUnitLabel() }}</caption>
                     <thead><tr class="border-b border-[#DDE5E1] text-[#173E3D]"><th scope="col" class="px-2 py-2 font-bold">Skill</th><th scope="col" class="px-2 py-2 font-bold">Mastery</th></tr></thead>
-                    <tbody>@for (skill of masterySkills(); track skill.label) { <tr class="border-b border-[#EDF0EE] last:border-0"><th scope="row" class="px-2 py-2 font-semibold text-[#173E3D]">{{ skill.label }}</th><td class="px-2 py-2 text-[#4B5B5B]">{{ skill.value }}%</td></tr> }</tbody>
+                    <tbody>@for (skill of masterySkills(); track skill.label) { <tr class="border-b border-[#EDF0EE] last:border-0"><th scope="row" class="px-2 py-2 font-semibold text-[#173E3D]">{{ skill.label }}</th><td class="px-2 py-2 text-[#4B5B5B]">{{ skill.attempts ? skill.value + '%' : 'Not started' }}</td></tr> }</tbody>
                   </table>
                 }
               </div>
@@ -190,9 +195,13 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     return Object.values(BADGE_CATALOG).filter((badge) => earned.has(badge.code));
   });
   @ViewChild('progressChart') private readonly progressCanvas?: ElementRef<HTMLCanvasElement>;
-  protected readonly currentChart = signal<'timeline' | 'mastery'>('timeline');
+  protected readonly currentChart = signal<'timeline' | 'mastery'>('mastery');
+  protected readonly analytics = signal<ProgressAnalytics | null>(null);
+  protected readonly analyticsLoading = signal(true);
+  protected readonly analyticsError = signal(false);
   protected readonly selectedTimeRange = signal<TimeRange>('all');
   protected readonly selectedUnit = signal('all');
+  private analyticsRequest?: Subscription;
 
   protected readonly timeRangeOptions: { value: TimeRange; label: string }[] = [
     { value: 'week', label: 'Last Week' },
@@ -204,51 +213,28 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     ...Array.from({ length: 10 }, (_, index) => ({ value: String(index + 1), label: `Unit ${index + 1}` })),
   ];
 
-  private readonly timelineRanges: Record<TimeRange, TimelineRangeData> = {
-    week: createTimelineData(
-      ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-      [
-        [70, 72, 75, 74, 78, 82, 85],
-        [60, 63, 65, 68, 70, 72, 75],
-        [55, 58, 60, 62, 65, 68, 70],
-        [80, 82, 84, 85, 88, 90, 92],
-        [45, 48, 50, 54, 58, 62, 65],
-      ],
-    ),
-    month: createTimelineData(
-      ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-      [
-        [62, 67, 73, 80],
-        [52, 59, 66, 73],
-        [43, 51, 60, 68],
-        [71, 76, 82, 89],
-        [32, 41, 51, 62],
-      ],
-    ),
-    all: createTimelineData(
-      ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
-      [
-        [60, 65, 70, 75, 80, 85],
-        [50, 60, 65, 70, 75, 80],
-        [40, 50, 55, 65, 70, 75],
-        [70, 75, 80, 85, 90, 95],
-        [30, 40, 45, 55, 60, 70],
-      ],
-    ),
-  };
-  protected readonly activeTimeline = computed(() => this.timelineRanges[this.selectedTimeRange()]);
-
-  // Temporary exercise history until dashboard progress is available from the API.
-  private readonly mockExerciseHistory: Record<string, Partial<Record<MasterySkill, number[]>>> = {
-    '1': { Vocabulary: [80], Grammar: [70], Reading: [85], Function: [90], Writing: [60] },
-    '2': { Vocabulary: [76, 84], Grammar: [68, 72], Reading: [78], Function: [84, 88], Writing: [55, 65] },
-    '3': { Vocabulary: [90], Grammar: [80], Reading: [82], Function: [92], Writing: [70] },
-  };
-
-  protected readonly masterySkills = computed(() => (['Vocabulary', 'Grammar', 'Reading', 'Function', 'Writing'] as MasterySkill[]).map((label) => ({
-    label,
-    value: this.calculateSkillMastery(label, this.selectedUnit()),
-  })));
+  protected readonly activeTimeline = computed<TimelineRangeData>(() => {
+    const analytics = this.analytics();
+    return {
+      labels: analytics?.timelineLabels ?? [],
+      datasets: (analytics?.timelineSeries ?? []).map((series) => ({
+        label: series.label,
+        data: series.scores,
+        color: TIMELINE_SERIES.find((item) => item.label === series.label)?.color ?? '#0A6B6B',
+      })),
+    };
+  });
+  protected readonly masterySkills = computed(() => {
+    const metrics = new Map((this.analytics()?.mastery ?? []).map((item) => [item.skill, item]));
+    return (['Vocabulary', 'Grammar', 'Reading', 'Function', 'Writing'] as MasterySkill[]).map((label) => ({
+      label,
+      value: metrics.get(label)?.percentage ?? 0,
+      attempts: metrics.get(label)?.attempts ?? 0,
+    }));
+  });
+  protected readonly hasChartData = computed(() => this.currentChart() === 'mastery'
+    ? this.masterySkills().some((skill) => skill.attempts > 0)
+    : this.activeTimeline().labels.length > 0 && this.activeTimeline().datasets.some((dataset) => dataset.data.some((score) => score !== null)));
 
   private chart?: Chart;
 
@@ -265,6 +251,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
         next: (summary) => this.pointsSummary.set(summary),
         error: () => this.pointsError.set(true),
       });
+    this.loadAnalytics();
   }
 
   ngAfterViewInit(): void {
@@ -274,19 +261,19 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   protected selectChart(chart: 'timeline' | 'mastery'): void {
     if (this.currentChart() === chart) return;
     this.currentChart.set(chart);
-    this.renderChart();
+    this.loadAnalytics();
   }
 
   protected selectTimeRange(value: string): void {
     if (!this.timeRangeOptions.some((option) => option.value === value)) return;
     this.selectedTimeRange.set(value as TimeRange);
-    this.renderChart();
+    this.loadAnalytics();
   }
 
   protected selectUnit(value: string): void {
     if (!this.unitOptions.some((option) => option.value === value)) return;
     this.selectedUnit.set(value);
-    this.renderChart();
+    this.loadAnalytics();
   }
 
   protected selectedTimeRangeLabel(): string {
@@ -297,16 +284,28 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     return this.unitOptions.find((option) => option.value === this.selectedUnit())?.label ?? 'All Units';
   }
 
-  private calculateSkillMastery(skill: MasterySkill, unit: string): number {
-    const unitHistory = unit === 'all'
-      ? Object.values(this.mockExerciseHistory)
-      : [this.mockExerciseHistory[unit] ?? {}];
-    const scores = unitHistory.flatMap((history) => history[skill] ?? []);
-    return this.averageScore(scores);
-  }
-
-  private averageScore(scores: number[]): number {
-    return scores.length ? Math.round(scores.reduce((total, score) => total + score, 0) / scores.length) : 0;
+  protected loadAnalytics(): void {
+    this.analyticsRequest?.unsubscribe();
+    this.analyticsLoading.set(true);
+    this.analyticsError.set(false);
+    const unit = this.currentChart() !== 'mastery' || this.selectedUnit() === 'all'
+      ? ''
+      : `&unitNumber=${encodeURIComponent(this.selectedUnit())}`;
+    const url = `/api/progress/analytics?range=${encodeURIComponent(this.selectedTimeRange())}${unit}`;
+    this.analyticsRequest = this.http.get<ProgressAnalytics>(url)
+      .pipe(finalize(() => this.analyticsLoading.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.analytics.set(result);
+          requestAnimationFrame(() => this.renderChart());
+        },
+        error: () => {
+          this.analytics.set(null);
+          this.analyticsError.set(true);
+          this.chart?.destroy();
+          this.chart = undefined;
+        },
+      });
   }
 
   private renderChart(): void {
@@ -314,6 +313,8 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     if (!canvas) return;
 
     this.chart?.destroy();
+    this.chart = undefined;
+    if (!this.hasChartData()) return;
     if (this.currentChart() === 'timeline') {
       const timeline = this.activeTimeline();
       this.chart = new Chart(canvas, {
@@ -381,7 +382,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
         labels: masterySkills.map((skill) => skill.label),
         datasets: [{
           label: 'Mastery',
-          data: masterySkills.map((skill) => skill.value),
+          data: masterySkills.map((skill) => skill.attempts > 0 ? skill.value : null),
           borderColor: '#0A6B6B',
           backgroundColor: 'rgba(10, 107, 107, 0.3)',
           borderWidth: 3,
@@ -428,6 +429,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.analyticsRequest?.unsubscribe();
     this.chart?.destroy();
   }
 }

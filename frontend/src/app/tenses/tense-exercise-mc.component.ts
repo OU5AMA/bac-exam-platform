@@ -65,12 +65,12 @@ interface McSubmitResponse {
         } @else if (unsupportedCount() > 0) {
           <section class="mt-5 rounded-2xl border border-[#E6D5A9] bg-white p-5" role="status"><h2 class="font-display text-lg font-bold text-[#0B3B3B]">This set is not a multiple-choice exercise</h2><p class="mt-2 text-sm">This page currently supports multiple-choice questions.</p></section>
         } @else {
-          <ol class="mt-5 m-0 grid list-none gap-4 p-0">
+          <ol class="mt-5 m-0 list-none divide-y divide-[#DDE6E1] p-0">
             @for (question of questions(); track question.id; let index = $index) {
-              <li class="rounded-2xl border border-[#E1E8E3] bg-white p-5 shadow-sm sm:p-6">
-                <div class="flex items-start gap-3">
-                  <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[#E8F2F0] text-sm font-extrabold text-[#0A6B6B]" aria-hidden="true">{{ index + 1 }}</span>
-                  <p class="m-0 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-base font-semibold leading-8 text-[#173E3D]">
+              <li class="py-2.5 first:pt-0 last:pb-0">
+                <div class="flex items-start gap-2.5">
+                  <span class="grid size-7 shrink-0 place-items-center rounded-full bg-[#E8F2F0] text-xs font-extrabold text-[#0A6B6B]" aria-hidden="true">{{ index + 1 }}</span>
+                  <p class="m-0 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-base font-semibold leading-7 text-[#173E3D]">
                     @for (part of promptParts(question.prompt); track $index; let partIndex = $index) {
                       <span>{{ part }}</span>
                       @if (partIndex < blankCount(question.prompt)) {
@@ -79,15 +79,23 @@ interface McSubmitResponse {
                     }
                   </p>
                 </div>
-                <fieldset class="mt-4 grid gap-2 pl-11">
+                <fieldset class="mt-2 grid gap-1 pl-[38px] sm:grid-cols-3">
                   <legend class="sr-only">Choose an answer for question {{ index + 1 }}</legend>
                   @for (choice of question.choices ?? []; track choice) {
-                    <button type="button" [disabled]="finalResult() !== null" [attr.aria-pressed]="selected()[question.id] === choice" (click)="select(question.id, choice)" class="flex min-h-12 items-center gap-3 rounded-xl border px-4 py-3 text-left font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-default" [class.border-[#0A6B6B]]="selected()[question.id] === choice" [class.bg-[#E8F2F0]]="selected()[question.id] === choice" [class.text-[#0B3B3B]]="selected()[question.id] === choice" [class.border-[#D7DFDB]]="selected()[question.id] !== choice" [class.bg-white]="selected()[question.id] !== choice" [class.hover:bg-[#F7F8F6]]="finalResult() === null">
-                      <span class="grid size-5 shrink-0 place-items-center rounded-full border-2" [class.border-[#0A6B6B]]="selected()[question.id] === choice" [class.border-[#AAB8B2]]="selected()[question.id] !== choice" aria-hidden="true">@if (selected()[question.id] === choice) { <span class="size-2.5 rounded-full bg-[#0A6B6B]"></span> }</span>
+                    <button type="button" [disabled]="finalResult() !== null" [attr.aria-pressed]="selected()[question.id] === choice" (click)="select(question.id, choice)" class="flex min-h-10 items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-default" [class.border-[#20825A]]="isCorrectChoice(question.id, choice)" [class.bg-[#E9F5ED]]="isCorrectChoice(question.id, choice)" [class.text-[#176346]]="isCorrectChoice(question.id, choice)" [class.border-[#C9554D]]="isWrongChoice(question.id, choice)" [class.bg-[#FBEDEC]]="isWrongChoice(question.id, choice)" [class.text-[#9C342F]]="isWrongChoice(question.id, choice)" [class.border-[#0A6B6B]]="!questionFeedback(question.id) && selected()[question.id] === choice" [class.bg-[#E8F2F0]]="!questionFeedback(question.id) && selected()[question.id] === choice" [class.text-[#0B3B3B]]="!questionFeedback(question.id) && selected()[question.id] === choice" [class.border-[#D7DFDB]]="!isCorrectChoice(question.id, choice) && !isWrongChoice(question.id, choice) && selected()[question.id] !== choice" [class.bg-white]="!isCorrectChoice(question.id, choice) && !isWrongChoice(question.id, choice) && selected()[question.id] !== choice" [class.hover:bg-[#F7F8F6]]="finalResult() === null">
+                      <span class="grid size-5 shrink-0 place-items-center rounded-full border-2" [class.border-[#20825A]]="isCorrectChoice(question.id, choice)" [class.border-[#C9554D]]="isWrongChoice(question.id, choice)" [class.border-[#0A6B6B]]="!questionFeedback(question.id) && selected()[question.id] === choice" [class.border-[#AAB8B2]]="!isCorrectChoice(question.id, choice) && !isWrongChoice(question.id, choice) && selected()[question.id] !== choice" aria-hidden="true">@if (selected()[question.id] === choice) { <span class="size-2.5 rounded-full" [class.bg-[#176346]]="isCorrectChoice(question.id, choice)" [class.bg-[#9C342F]]="isWrongChoice(question.id, choice)" [class.bg-[#0A6B6B]]="!questionFeedback(question.id)"></span> }</span>
                       <span>{{ choice }}</span>
+                      @if (isCorrectChoice(question.id, choice)) { <span class="ml-auto text-xs font-extrabold text-[#176346]">Correct</span> }
+                      @else if (isWrongChoice(question.id, choice)) { <span class="ml-auto text-xs font-extrabold text-[#9C342F]">Your answer</span> }
                     </button>
                   }
                 </fieldset>
+                @if (questionFeedback(question.id); as result) {
+                  <p class="mb-0 mt-2 pl-[38px] text-sm font-semibold" [class.text-[#176346]]="result.correct" [class.text-[#9C342F]]="!result.correct" role="status" aria-live="polite">
+                    @if (result.correct) { ✓ Correct. }
+                    @else { ✗ Incorrect. Correct answer: <strong>{{ result.canonicalAnswer }}</strong>. <span class="font-normal text-[#53615F]">{{ result.explanation }}</span> }
+                  </p>
+                }
               </li>
             }
           </ol>
@@ -165,6 +173,20 @@ export class TenseExerciseMcComponent {
   protected select(questionId: string, choice: string): void {
     if (this.finalResult()) return;
     this.selected.update((selected) => ({ ...selected, [questionId]: choice }));
+  }
+
+  protected questionFeedback(questionId: string): McSubmitResponse['feedback'][number] | undefined {
+    return this.finalResult()?.feedback.find((item) => item.questionId === questionId);
+  }
+
+  protected isCorrectChoice(questionId: string, choice: string): boolean {
+    const result = this.questionFeedback(questionId);
+    return !!result && (result.correct ? this.selected()[questionId] === choice : result.canonicalAnswer === choice);
+  }
+
+  protected isWrongChoice(questionId: string, choice: string): boolean {
+    const result = this.questionFeedback(questionId);
+    return !!result && !result.correct && this.selected()[questionId] === choice;
   }
 
   protected submitExercise(): void {

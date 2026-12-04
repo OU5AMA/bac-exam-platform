@@ -10,8 +10,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/progress")
@@ -31,6 +33,19 @@ public class ProgressController {
     @GetMapping("/dashboard")
     public StreakDashboardResponse dashboard() {
         return StreakDashboardResponse.from(currentUserService.getCurrentUser());
+    }
+
+    @GetMapping("/analytics")
+    public ProgressAnalyticsResponse analytics(
+            @RequestParam(required = false) Integer unitNumber,
+            @RequestParam(defaultValue = "all") String range) {
+        if (unitNumber != null && (unitNumber < 1 || unitNumber > 10)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unit number must be between 1 and 10");
+        }
+        if (!range.equals("week") && !range.equals("month") && !range.equals("all")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Range must be week, month, or all");
+        }
+        return progressService.getAnalytics(currentUserService.getCurrentUser(), unitNumber, range);
     }
 
     @GetMapping("/points")

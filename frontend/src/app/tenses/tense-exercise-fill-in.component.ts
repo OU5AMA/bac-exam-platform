@@ -13,6 +13,10 @@ const IRREGULAR_VERB_SLUGS = new Set([
   'future-perfect',
   'future-perfect-continuous',
 ]);
+const FUTURE_TENSE_COMPARISON_EXERCISES = new Set([
+  'future-simple-versus-future-perfect-fi',
+  'future-simple-versus-future-perfect',
+]);
 
 interface ExerciseQuestion {
   id: string;
@@ -38,7 +42,7 @@ interface AnswerFeedback {
 interface SubmitResponse {
   score: number;
   maxScore: number;
-  feedback: Array<{ questionId: string; correct: boolean; canonicalAnswer: string; explanation: string }>;
+  feedback: Array<AnswerFeedback & { questionId: string }>;
 }
 
 @Component({
@@ -73,12 +77,12 @@ interface SubmitResponse {
           <section class="mt-5 rounded-2xl border border-[#DDE6E1] bg-white p-5" role="status"><h2 class="font-display text-lg font-bold text-[#0B3B3B]">No questions available</h2><p class="mt-2 text-sm">This practice set has no active questions yet.</p></section>
         } @else {
           <form class="mt-5" (submit)="$event.preventDefault(); submitExercise()">
-            <ol class="m-0 grid list-none gap-4 p-0">
+            <ol class="m-0 list-none divide-y divide-[#DDE6E1] p-0">
               @for (question of questions(); track question.id; let index = $index) {
-                <li class="rounded-2xl border border-[#E1E8E3] bg-white p-5 shadow-sm sm:p-6">
-                  <div class="flex flex-wrap items-start gap-x-3 gap-y-2">
-                    <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[#E8F2F0] text-sm font-extrabold text-[#0A6B6B]" aria-hidden="true">{{ index + 1 }}</span>
-                    <p class="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-2 text-base font-semibold leading-8 text-[#173E3D]">
+                <li class="py-2.5 first:pt-0 last:pb-0">
+                  <div class="flex items-start gap-2.5">
+                    <span class="grid size-7 shrink-0 place-items-center rounded-full bg-[#E8F2F0] text-xs font-extrabold text-[#0A6B6B]" aria-hidden="true">{{ index + 1 }}</span>
+                    <p class="m-0 flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1 text-base font-semibold leading-7 text-[#173E3D]">
                       @for (part of promptParts(question.prompt); track $index; let partIndex = $index) {
                         <span>{{ part }}</span>
                         @if (partIndex < blankCount(question.prompt)) {
@@ -90,10 +94,11 @@ interface SubmitResponse {
                             [attr.aria-label]="'Answer blank ' + (partIndex + 1) + ' for question ' + (index + 1)"
                             [value]="answer(question.id, partIndex)"
                             [style.width]="inputWidth(question, question.id, partIndex)"
+                            [class.uniform-answer-width]="isFutureComparisonExercise()"
                             [disabled]="submitted() || feedback()[question.id]?.correct"
                             (input)="updateAnswer(question.id, partIndex, $event)"
                             (keyup.enter)="$event.preventDefault(); checkAnswer(question)"
-                            class="inline-field min-h-10 w-28 rounded-lg border-2 bg-[#FCFDFC] px-2 text-center text-base font-bold text-[#173E3D] outline-none transition focus-visible:ring-2 focus-visible:ring-[#0A6B6B] sm:w-36"
+                            class="inline-field min-h-10 w-28 max-w-full rounded-lg border-2 bg-[#FCFDFC] px-2 text-center text-base font-bold text-[#173E3D] outline-none transition focus-visible:ring-2 focus-visible:ring-[#0A6B6B] sm:w-36"
                             [class.border-[#20825A]]="feedback()[question.id]?.correct"
                             [class.border-[#C9554D]]="feedback()[question.id] && !feedback()[question.id].correct"
                             [class.border-[#C9D6D0]]="!feedback()[question.id]"
@@ -101,21 +106,19 @@ interface SubmitResponse {
                           />
                         }
                       }
+                      @if (feedback()[question.id]; as result) {
+                        @if (result.correct) {
+                          <span class="font-bold text-[#176346]" role="status" aria-live="polite">✓ Correct</span>
+                        } @else {
+                          <span class="text-sm font-bold text-[#9C342F]" role="status" aria-live="polite">✗ Not quite. Correct answer: <strong>{{ result.canonicalAnswer }}</strong><span class="font-normal text-[#53615F]"> — {{ result.explanation }}</span></span>
+                        }
+                      }
                     </p>
-                  </div>
-
-                  <div class="mt-4 flex flex-wrap items-center gap-3 pl-11">
-                    <button type="button" (click)="checkAnswer(question)" [disabled]="submitted() || feedback()[question.id]?.correct || !answerLine(question.id).trim() || checking()[question.id]" class="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#0A6B6B] px-4 text-sm font-extrabold text-white hover:bg-[#084F4F] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">
+                    <button type="button" (click)="checkAnswer(question)" [disabled]="submitted() || feedback()[question.id]?.correct || !answerLine(question.id).trim() || checking()[question.id]" class="inline-flex min-h-10 shrink-0 items-center justify-center self-start rounded-lg bg-[#0A6B6B] px-4 text-sm font-extrabold text-white hover:bg-[#084F4F] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">
                       @if (checking()[question.id]) { Checking… } @else { Check }
                     </button>
-                    @if (feedback()[question.id]; as result) {
-                      @if (result.correct) {
-                        <p class="m-0 font-bold text-[#176346]" role="status" aria-live="polite">✓ Correct</p>
-                      } @else {
-                        <div class="text-sm text-[#9C342F]" role="status" aria-live="polite"><p class="m-0 font-bold">✗ Not quite. Correct answer: <strong>{{ result.canonicalAnswer }}</strong></p><p class="mb-0 mt-1 text-[#53615F]">{{ result.explanation }}</p></div>
-                      }
-                    }
                   </div>
+
                 </li>
               }
             </ol>
@@ -137,7 +140,7 @@ interface SubmitResponse {
       </div>
     </main>
   `,
-  styles: [`.inline-field { field-sizing: content; min-width: 10ch; max-width: min(90vw, 32rem); }`],
+  styles: [`.inline-field { field-sizing: content; min-width: 10ch; max-width: min(90vw, 32rem); } .inline-field.uniform-answer-width { field-sizing: fixed; }`],
 })
 export class TenseExerciseFillInComponent {
   private readonly http = inject(HttpClient);
@@ -182,8 +185,11 @@ export class TenseExerciseFillInComponent {
       next: (response) => {
         this.topicSlug.set(response.topicSlug ?? this.slug());
         const questions = response.questions ?? [];
-        this.questions.set(questions);
-        this.answers.set(Object.fromEntries(questions.map((question) => [question.id, Array(this.blankCount(question.prompt)).fill('')])));
+        const orderedQuestions = FUTURE_TENSE_COMPARISON_EXERCISES.has(exerciseId)
+          ? this.shuffleQuestions(questions)
+          : questions;
+        this.questions.set(orderedQuestions);
+        this.answers.set(Object.fromEntries(orderedQuestions.map((question) => [question.id, Array(this.blankCount(question.prompt)).fill('')])));
         this.feedback.set({});
         this.finalResult.set(null);
         this.submitted.set(false);
@@ -202,7 +208,23 @@ export class TenseExerciseFillInComponent {
   protected answer(questionId: string, blankIndex: number): string { return this.answers()[questionId]?.[blankIndex] ?? ''; }
   protected inputWidth(question: ExerciseQuestion, questionId: string, blankIndex: number): string {
     const visibleLength = Math.max(question.answerLength ?? 0, this.answer(questionId, blankIndex).length);
+    if (this.isFutureComparisonExercise()) {
+      return `${Math.max(24, this.answer(questionId, blankIndex).length + 2)}ch`;
+    }
     return `${Math.max(10, visibleLength + 2)}ch`;
+  }
+
+  protected isFutureComparisonExercise(): boolean {
+    return FUTURE_TENSE_COMPARISON_EXERCISES.has(this.exerciseId());
+  }
+
+  private shuffleQuestions(questions: ExerciseQuestion[]): ExerciseQuestion[] {
+    const shuffled = [...questions];
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+    }
+    return shuffled;
   }
   protected answerLine(questionId: string): string { return (this.answers()[questionId] ?? []).join(' '); }
 
@@ -235,6 +257,7 @@ export class TenseExerciseFillInComponent {
     const answers = Object.fromEntries(this.questions().map((question) => [question.id, this.answerLine(question.id).trim()]));
     this.http.post<SubmitResponse>(`/api/grammar/practice/exercises/${encodeURIComponent(this.exerciseId())}/submit`, { answers }).subscribe({
       next: (result) => {
+        this.feedback.set(Object.fromEntries(result.feedback.map((item) => [item.questionId, item])));
         this.finalResult.set(result);
         this.submitted.set(true);
         this.submitting.set(false);
