@@ -53,7 +53,7 @@ interface SubmitResponse {
     <main class="min-h-screen bg-[#F7F5F0] px-5 py-8 text-[#4B5B5B] sm:px-8 sm:py-12">
       <div class="mx-auto max-w-4xl">
         <a [routerLink]="['/2-bac/tenses', slug()]" class="inline-flex min-h-11 items-center font-semibold text-[#0A6B6B] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">← Back to lesson</a>
-        <header class="mt-5 rounded-2xl bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-8">
+        <header class="tenses-top-header mt-5 rounded-2xl p-6 text-white shadow-sm sm:p-8">
           <p class="text-xs font-bold uppercase tracking-[.18em] text-[#F5C56D]">{{ tenseTitle() }} · Practice</p>
           <h1 class="font-display mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{{ modeTitle() }}</h1>
           <p class="mt-2 text-sm leading-6 text-white/90">Complete each sentence, check your answers, then submit the exercise.</p>

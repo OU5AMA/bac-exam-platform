@@ -11,25 +11,25 @@ import { EasterEggService } from './easter-egg.service';
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
   template: `
-    <header #navbarHeader [class.-translate-y-full]="navHidden()" [attr.inert]="navHidden() ? '' : null" class="sticky top-0 z-40 border-b border-[#E5E7E5] bg-[#F7F5F0]/95 text-[#4B5B5B] backdrop-blur transition-transform duration-300 ease-out motion-reduce:transition-none">
+    <header #navbarHeader [class.-translate-y-full]="navHidden()" [attr.inert]="navHidden() ? '' : null" class="sticky top-0 z-40 border-b border-[#E5E7E5] bg-[var(--navbar-bg)] text-[var(--navbar-text)] transition-[background-color,color,transform] duration-300 ease-out motion-reduce:transition-none">
       <div class="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
         <a routerLink="/" (click)="easterEgg.registerLogoClick()" aria-label="9issemi home" class="inline-flex shrink-0 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">
-          <img src="tiny_logo.png" alt="" class="h-9 w-auto object-contain" />
-          <span class="font-display text-lg font-extrabold tracking-[-0.04em] text-[#0B3B3B] sm:text-xl">9issemi</span>
+          <img src="tiny_logo.png" alt="" class="h-12 w-auto object-contain sm:h-14" />
+          <span class="font-display text-lg font-extrabold tracking-[-0.04em] text-[var(--navbar-brand)] sm:text-xl">9issemi</span>
         </a>
 
-        <nav aria-label="Main navigation" class="flex items-center gap-2 sm:gap-5">
-          <a routerLink="/2-bac" routerLinkActive="text-[#0A6B6B]" [routerLinkActiveOptions]="{ exact: false }" class="inline-flex min-h-11 items-center rounded-sm px-2 text-sm font-semibold hover:text-[#0A6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] sm:px-3">Courses</a>
-          <a routerLink="/placement-test" routerLinkActive="ring-2 ring-[#F5A623]" aria-label="Placement Test" class="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#0A6B6B] px-2.5 text-xs font-extrabold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623] sm:px-3 sm:text-sm"><span class="sm:hidden">Test</span><span class="hidden sm:inline">Placement Test</span></a>
-          <a routerLink="/2-bac/tenses" routerLinkActive="text-[#0A6B6B]" class="hidden min-h-11 items-center rounded-sm px-3 text-sm font-semibold hover:text-[#0A6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] sm:inline-flex">Tenses</a>
+        <nav aria-label="Main navigation" class="hidden items-center gap-2 lg:flex lg:gap-3">
+          <a routerLink="/2-bac" routerLinkActive="bg-[var(--navbar-action-bg)] text-white hover:text-white" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: false }" class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-[var(--navbar-link)] hover:text-[var(--navbar-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Courses</a>
+          <a routerLink="/placement-test" routerLinkActive="bg-[var(--navbar-action-bg)] text-white hover:text-white" ariaCurrentWhenActive="page" class="inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-semibold text-[var(--navbar-link)] hover:text-[var(--navbar-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Placement Test</a>
+          <a routerLink="/2-bac/tenses" routerLinkActive="bg-[var(--navbar-action-bg)] text-white hover:text-white" ariaCurrentWhenActive="page" class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-[var(--navbar-link)] hover:text-[var(--navbar-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Tenses</a>
         </nav>
 
-        <div #accountBoundary class="relative flex shrink-0 items-center gap-2">
+        <div #accountBoundary class="relative hidden shrink-0 items-center gap-2 lg:flex">
           @if (auth.currentUser(); as user) {
-            <button #accountButton type="button" (click)="menuOpen.update((open) => !open)" [attr.aria-label]="'Open account menu for ' + accountName()" aria-controls="account-menu" [attr.aria-expanded]="menuOpen()" [attr.title]="accountName()" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E5E7E5] bg-white py-1.5 pl-1.5 pr-3 text-sm font-semibold text-[#12302F] transition-colors hover:border-[#0A6B6B]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">
+            <button #accountButton type="button" (click)="toggleAccountMenu()" [attr.aria-label]="'Open account menu for ' + accountName()" aria-controls="account-menu" [attr.aria-expanded]="menuOpen()" [attr.title]="accountName()" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E5E7E5] bg-white py-1.5 pl-1.5 pr-3 text-sm font-semibold text-[#12302F] transition-colors hover:border-[#0A6B6B]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">
               <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0A6B6B] px-1 text-xs font-extrabold text-white" aria-hidden="true">{{ accountAbbreviation() }}</span>
               @if (accountName().length <= 14) { <span class="hidden max-w-40 truncate sm:inline">{{ accountName() }}</span> }
-              <svg class="h-4 w-4 shrink-0 text-[#4B5B5B] transition-transform" [class.rotate-180]="menuOpen()" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
+              <svg class="h-4 w-4 shrink-0 text-[var(--navbar-text)] transition-transform" [class.rotate-180]="menuOpen()" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
             </button>
             @if (menuOpen()) {
               <div id="account-menu" class="absolute right-0 top-full z-50 mt-2 w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#E5E7E5] bg-white shadow-xl shadow-[#0B3B3B]/15">
@@ -54,11 +54,56 @@ import { EasterEggService } from './easter-egg.service';
               </div>
             }
           } @else {
-            <a routerLink="/sign-in" class="inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-semibold text-[#0A6B6B] hover:bg-[#E8F2F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Sign in</a>
-            <a routerLink="/sign-up" class="hidden min-h-10 items-center rounded-lg bg-[#0A6B6B] px-4 text-sm font-bold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623] sm:inline-flex">Sign up</a>
+            <div class="hidden items-center gap-2 lg:flex">
+              <a routerLink="/sign-in" class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-[var(--navbar-link)] hover:text-[var(--navbar-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Sign in</a>
+              <a routerLink="/sign-up" class="inline-flex min-h-11 items-center rounded-lg border border-[var(--navbar-link)] px-3 text-sm font-semibold text-[var(--navbar-link)] hover:text-[var(--navbar-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Sign up</a>
+            </div>
           }
         </div>
+
+        <button #mobileNavButton type="button" (click)="toggleMobileNav()" [attr.aria-expanded]="mobileNavOpen()" aria-controls="mobile-navigation" [attr.aria-label]="mobileNavOpen() ? 'Close navigation menu' : 'Open navigation menu'" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--navbar-text)] hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623] lg:hidden">
+          @if (mobileNavOpen()) {
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18" /></svg>
+          } @else {
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          }
+        </button>
       </div>
+
+      <nav id="mobile-navigation" aria-label="Mobile navigation" [class.hidden]="!mobileNavOpen()" [attr.inert]="mobileNavOpen() ? null : ''" [attr.aria-hidden]="mobileNavOpen() ? null : 'true'" class="border-t border-[var(--navbar-text)]/15 px-4 py-3 lg:hidden">
+        <div class="mx-auto flex max-w-7xl flex-col gap-1">
+          @if (auth.currentUser()) {
+            <div #mobileAccountBoundary class="mb-2 border-b border-[var(--navbar-text)]/15 pb-3">
+              <button #mobileAccountButton type="button" (click)="toggleMobileAccountMenu()" aria-controls="mobile-account-menu" [attr.aria-expanded]="menuOpen()" [attr.aria-label]="'Account menu for ' + accountName()" class="flex min-h-12 w-full items-center gap-3 rounded-lg px-3 text-left text-sm font-bold text-[var(--navbar-text)] hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0A6B6B] px-1 text-xs font-extrabold text-white" aria-hidden="true">{{ accountAbbreviation() }}</span>
+                <span class="min-w-0 flex-1 truncate">{{ accountName() }}</span>
+                <svg class="h-4 w-4 shrink-0 transition-transform" [class.rotate-180]="menuOpen()" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
+              </button>
+              @if (menuOpen()) {
+                <div id="mobile-account-menu" class="mt-1 rounded-xl bg-black/5 p-2">
+                  <a routerLink="/profile" (click)="closeMenu(); closeMobileNav()" class="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Profile</a>
+                  <a routerLink="/dashboard" (click)="closeMenu(); closeMobileNav()" class="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Dashboard</a>
+                  <label for="mobile-navbar-language" class="mt-2 block px-3 text-xs font-bold">Language</label>
+                  <select id="mobile-navbar-language" [value]="preferredLanguage()" (change)="saveLanguage($any($event.target).value)" class="mt-1 min-h-11 w-full rounded-lg border border-[var(--navbar-text)]/20 bg-white px-3 text-sm font-semibold text-[#173E3D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">
+                    <option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option>
+                  </select>
+                  @if (languageMessage()) { <p class="px-3 pt-2 text-xs font-semibold" role="status">{{ languageMessage() }}</p> }
+                  <button type="button" (click)="signOut()" class="mt-1 flex min-h-11 w-full items-center rounded-lg px-3 text-left text-sm font-semibold text-[var(--navbar-text)] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Sign out</button>
+                </div>
+              }
+            </div>
+          }
+          <a routerLink="/2-bac" (click)="closeMobileNav()" routerLinkActive="bg-[var(--navbar-action-bg)] text-white hover:text-white" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: false }" class="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-[var(--navbar-link)] hover:bg-black/5 hover:text-[var(--navbar-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Courses</a>
+          <a routerLink="/placement-test" (click)="closeMobileNav()" routerLinkActive="bg-[var(--navbar-action-bg)] text-white hover:text-white" ariaCurrentWhenActive="page" class="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-[var(--navbar-link)] hover:bg-black/5 hover:text-[var(--navbar-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Placement Test</a>
+          <a routerLink="/2-bac/tenses" (click)="closeMobileNav()" routerLinkActive="bg-[var(--navbar-action-bg)] text-white hover:text-white" ariaCurrentWhenActive="page" class="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-[var(--navbar-link)] hover:bg-black/5 hover:text-[var(--navbar-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Tenses</a>
+          @if (!auth.currentUser()) {
+            <div class="mt-2 flex gap-2 border-t border-[var(--navbar-text)]/15 pt-3">
+              <a routerLink="/sign-in" (click)="closeMobileNav()" class="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg px-3 text-sm font-semibold text-[var(--navbar-link)] hover:text-[var(--navbar-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Sign in</a>
+              <a routerLink="/sign-up" (click)="closeMobileNav()" class="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-[var(--navbar-link)] px-3 text-sm font-semibold text-[var(--navbar-link)] hover:text-[var(--navbar-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">Sign up</a>
+            </div>
+          }
+        </div>
+      </nav>
     </header>
 
     @if (easterEgg.secretFound()) {
@@ -77,6 +122,7 @@ export class SiteNavbarComponent {
   protected readonly navHidden = signal(false);
   private lastScrollY = 0;
   protected readonly menuOpen = signal(false);
+  protected readonly mobileNavOpen = signal(false);
   protected readonly preferredLanguage = signal<'en' | 'fr' | 'ar'>(this.readPreferredLanguage());
   protected readonly languageMessage = signal('');
   protected readonly accountName = computed(() => {
@@ -91,6 +137,9 @@ export class SiteNavbarComponent {
 
   @ViewChild('accountBoundary') private accountBoundary?: ElementRef<HTMLDivElement>;
   @ViewChild('accountButton') private accountButton?: ElementRef<HTMLButtonElement>;
+  @ViewChild('mobileNavButton') private mobileNavButton?: ElementRef<HTMLButtonElement>;
+  @ViewChild('mobileAccountBoundary') private mobileAccountBoundary?: ElementRef<HTMLDivElement>;
+  @ViewChild('mobileAccountButton') private mobileAccountButton?: ElementRef<HTMLButtonElement>;
 
   constructor() {
     this.auth.me().pipe(catchError(() => of(null))).subscribe();
@@ -119,14 +168,36 @@ export class SiteNavbarComponent {
     this.lastScrollY = currentY;
   }
 
+  @HostListener('window:resize')
+  protected onWindowResize(): void {
+    if ((this.document.defaultView?.innerWidth ?? 0) >= 1024) this.closeMobileNav();
+  }
+
   protected signOut(): void {
     this.closeMenu();
+    this.closeMobileNav();
     this.auth.logout().subscribe({
       next: () => void this.router.navigate(['/sign-in']),
     });
   }
 
   protected closeMenu(): void { this.menuOpen.set(false); }
+
+  protected toggleMobileNav(): void {
+    this.menuOpen.set(false);
+    this.mobileNavOpen.update((open) => !open);
+  }
+
+  protected toggleAccountMenu(): void {
+    this.closeMobileNav();
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected toggleMobileAccountMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected closeMobileNav(): void { this.mobileNavOpen.set(false); }
 
   protected saveLanguage(value: string): void {
     if (value !== 'en' && value !== 'fr' && value !== 'ar') return;
@@ -144,13 +215,28 @@ export class SiteNavbarComponent {
 
   @HostListener('document:click', ['$event'])
   protected closeOnOutsideClick(event: MouseEvent): void {
-    if (this.menuOpen() && !this.accountBoundary?.nativeElement.contains(event.target as Node)) this.closeMenu();
+    const target = event.target as Node;
+    const insideDesktopAccount = this.accountBoundary?.nativeElement.contains(target) ?? false;
+    const insideMobileAccount = this.mobileAccountBoundary?.nativeElement.contains(target) ?? false;
+    if (this.menuOpen() && !insideDesktopAccount && !insideMobileAccount) this.closeMenu();
+    if (this.mobileNavOpen() && !this.navbarHeader?.nativeElement.contains(target)) this.closeMobileNav();
   }
 
   @HostListener('document:keydown.escape')
   protected closeOnEscape(): void {
-    if (!this.menuOpen()) return;
-    this.closeMenu();
-    this.accountButton?.nativeElement.focus();
+    if (this.menuOpen() && this.mobileNavOpen()) {
+      this.closeMenu();
+      this.mobileAccountButton?.nativeElement.focus();
+      return;
+    }
+    if (this.mobileNavOpen()) {
+      this.closeMobileNav();
+      this.mobileNavButton?.nativeElement.focus();
+      return;
+    }
+    if (this.menuOpen()) {
+      this.closeMenu();
+      this.accountButton?.nativeElement.focus();
+    }
   }
 }

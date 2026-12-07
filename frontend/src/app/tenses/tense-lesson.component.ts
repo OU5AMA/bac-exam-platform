@@ -13,7 +13,7 @@ import { TENSES } from './tense-data';
       <a routerLink="/2-bac/tenses" class="inline-flex min-h-11 items-center font-semibold text-[#0A6B6B] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">← All tenses</a>
       @if (tense(); as item) {
         @if (item.slug === 'present-simple') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Present Simple</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">You already use this tense every single day. You just don't know its name.</p>
@@ -85,7 +85,7 @@ import { TENSES } from './tense-data';
             </ul>
           </section>
         } @else if (item.slug === 'present-continuous') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Present Continuous</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense for actions happening right now, or around now.</p>
@@ -142,7 +142,7 @@ import { TENSES } from './tense-data';
             </ul>
           </section>
         } @else if (item.slug === 'present-perfect') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Present Perfect</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense for actions that happened in the past but are still connected to the present — either the result matters now, or the time period is still going.</p>
@@ -221,7 +221,7 @@ import { TENSES } from './tense-data';
             </ul>
           </section>
         } @else if (item.slug === 'present-perfect-continuous') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Present Perfect Continuous</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense for an action that started in the past and is still happening now — often with a focus on how long it has been going on.</p>
@@ -287,7 +287,7 @@ import { TENSES } from './tense-data';
             <p class="m-0 text-sm font-semibold leading-6 text-[#173E3D]">💡 Compare with Present Perfect: <strong>'I have read the book'</strong> (finished) vs <strong>'I have been reading the book'</strong> (still going).</p>
           </aside>
         } @else if (item.slug === 'future-simple') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Future Simple</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense to talk about actions that will happen in the future — decisions, predictions, promises, and offers.</p>
@@ -345,7 +345,7 @@ import { TENSES } from './tense-data';
             </ul>
           </section>
         } @else if (item.slug === 'be-going-to') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses · Future form</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Be Going To</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use 'be going to' to talk about future plans and intentions, and for predictions based on evidence we can see right now.</p>
@@ -407,7 +407,7 @@ import { TENSES } from './tense-data';
             <p class="m-0 text-sm font-semibold leading-6 text-[#173E3D]">💡 Compare with Future Simple: <strong>'I will help you'</strong> (spontaneous offer) vs <strong>'I'm going to help you'</strong> (planned).</p>
           </aside>
         } @else if (item.slug === 'future-perfect-continuous') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Future Perfect Continuous</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense for actions that will have been going on for a certain amount of time by a specific future moment. It's the rarest English tense, and it emphasizes duration.</p>
@@ -473,7 +473,7 @@ import { TENSES } from './tense-data';
             <p class="m-0">This tense is rare in everyday English; usually the Future Perfect or Future Continuous is preferred. But it does appear in exams and formal contexts.</p>
           </aside>
         } @else if (item.slug === 'future-perfect') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Future Perfect</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense for actions that will be completed before a specific future time or event.</p>
@@ -531,7 +531,7 @@ import { TENSES } from './tense-data';
             </ul>
           </section>
         } @else if (item.slug === 'future-continuous') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Future Continuous</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense for actions that will be in progress at a specific time in the future.</p>
@@ -589,7 +589,7 @@ import { TENSES } from './tense-data';
             </ul>
           </section>
         } @else if (item.slug === 'past-perfect-continuous') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Past Perfect Continuous</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense for an ongoing action in the past that had been happening for some time before another past action.</p>
@@ -655,7 +655,7 @@ import { TENSES } from './tense-data';
             <p class="m-0 text-sm font-semibold leading-6 text-[#173E3D]">💡 Compare: <strong>'I had been reading'</strong> (ongoing until a past moment) vs <strong>'I had read'</strong> (finished before a past moment).</p>
           </aside>
         } @else if (item.slug === 'past-perfect') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Past Perfect</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense for an action that happened before another action in the past. It's the 'past of the past.'</p>
@@ -718,7 +718,7 @@ import { TENSES } from './tense-data';
           </section>
 
         } @else if (item.slug === 'past-continuous') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Past Continuous</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense for actions that were in progress at a specific time in the past.</p>
@@ -787,7 +787,7 @@ import { TENSES } from './tense-data';
             </ul>
           </section>
         } @else if (item.slug === 'past-simple') {
-          <header class="mt-6 rounded-2xl border border-[#E5E7E5] bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-9">
+          <header class="tenses-top-header mt-6 rounded-2xl border border-[#E5E7E5] p-6 text-white shadow-sm sm:p-9">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#F5C56D]">English Tenses</p>
             <h1 class="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Past Simple</h1>
             <p class="mt-4 max-w-3xl text-lg font-semibold leading-7 text-white/90">We use this tense to talk about things that happened and finished in the past.</p>

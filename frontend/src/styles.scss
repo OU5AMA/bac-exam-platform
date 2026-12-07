@@ -2,6 +2,44 @@
 
 /* You can add global styles to this file, and also import other style files */
 
+:root {
+  --navbar-bg: rgb(247 245 240 / 95%);
+  --navbar-text: #4B5B5B;
+  --navbar-brand: #0B3B3B;
+  --navbar-link: #0A6B6B;
+  --navbar-hover: #0A6B6B;
+  --navbar-action-bg: #0A6B6B;
+  --navbar-action-hover: #084F4F;
+  --header-default-bg: #0B3B3B;
+  --header-bg: #0B3B3B;
+  --header-text: #ffffff;
+}
+
+[data-theme='tenses'] {
+  --navbar-bg: #0f766e;
+  --navbar-text: #ffffff;
+  --navbar-brand: #ffffff;
+  --navbar-link: #ffffff;
+  --navbar-hover: #F5C56D;
+  --navbar-action-bg: #0B3B3B;
+  --navbar-action-hover: #082F2F;
+  --header-bg: #115e59;
+}
+
+.tenses-top-header {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@starting-style {
+  .tenses-top-header { background-color: var(--header-default-bg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tenses-top-header { transition: none; }
+}
+
 /* ---------- Fonts ---------- */
 body {
   font-family: 'Inter', system-ui, sans-serif;
