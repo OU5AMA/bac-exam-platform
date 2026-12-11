@@ -29,6 +29,7 @@ public class VocabularyController {
             case 4 -> "Sustainable Development";
             case 5 -> "Women and Power";
             case 6 -> "Cultural Values";
+            case 7 -> "Citizenship";
             default -> "Unit " + unitNumber;
         };
         String context = switch (unitNumber) {
@@ -36,9 +37,10 @@ public class VocabularyController {
             case 4 -> UNIT_4_CONTEXT;
             case 5 -> UNIT_5_CONTEXT;
             case 6 -> UNIT_6_CONTEXT;
+            case 7 -> UNIT_7_CONTEXT;
             default -> CONTEXT;
         };
-        List<VocabularyLessonResponse.CommonMistake> mistakes = unitNumber >= 3 && unitNumber <= 6 ? List.of() : MISTAKES;
+        List<VocabularyLessonResponse.CommonMistake> mistakes = unitNumber >= 3 && unitNumber <= 7 ? List.of() : MISTAKES;
         return new VocabularyLessonResponse(unitNumber, unitTitle, context, words, wordGroups, collocations, mistakes, pairs);
     }
 
@@ -47,6 +49,7 @@ public class VocabularyController {
     private static final String UNIT_4_CONTEXT = "Sustainable development depends on balancing economic growth, social equity, and environmental protection. Morocco is investing in renewable energy, including solar energy and wind power, while communities work to conserve natural resources, protect biodiversity, and reduce pollution. Recycling, reforestation, organic farming, and responsible waste management can reduce our ecological and carbon footprints. Good governance, fair trade, and social justice also support human development and help communities respond to drought, water scarcity, and climate change.";
     private static final String UNIT_5_CONTEXT = "Women's empowerment and gender equality are essential to a fair society. Women have challenged gender discrimination, stereotypes, and barriers such as the glass ceiling while seeking equal opportunities in education, leadership, and decision-making. In Morocco, legal reforms to the Moudawana have strengthened women's rights, and activists continue to advocate for dignity, financial independence, and protection from domestic violence. Strong role models, solidarity, and political participation can help build a society where everyone has the autonomy to shape their future.";
     private static final String UNIT_6_CONTEXT = "Cultural values shape how people express hospitality, generosity, and mutual respect. Morocco's cultural identity reflects rich heritage, customs, and traditions, while cultural diversity and intercultural dialogue encourage coexistence. Open-mindedness and empathy help people challenge stereotypes and prejudice, resolve conflict, and build social cohesion. Through cultural exchange and volunteerism, communities can preserve folklore and beliefs while welcoming change and learning from one another.";
+    private static final String UNIT_7_CONTEXT = "Citizenship involves both rights and duties. Citizens can take part in democracy by voting, volunteering, and engaging with civil society, while respecting the rule of law and protecting public property. Civic education helps people understand the constitution, promote human rights, and hold public institutions accountable. Through community service, peaceful protest, and solidarity, people can contribute to their communities and strengthen justice, transparency, and social responsibility.";
     private static final List<VocabularyLessonResponse.CommonMistake> MISTAKES = List.of(
         new VocabularyLessonResponse.CommonMistake("She is very energy.", "She has a lot of energy.", "Energy is a noun. Say someone is energetic, or use have energy."),
         new VocabularyLessonResponse.CommonMistake("He has tolerance to differences.", "He shows tolerance toward differences.", "Tolerance is a noun; show tolerance toward is a useful pattern."),
