@@ -54,7 +54,7 @@ type ProgressSaveState = 'idle' | 'saving' | 'saved' | 'error';
         </header>
 
         @if (loading()) {
-          <div class="mt-6 animate-pulse space-y-4" aria-label="Loading vocabulary" aria-busy="true"><div class="h-10 w-1/3 rounded bg-[#DDE6E1]"></div><div class="grid gap-4 md:grid-cols-2"><div class="h-72 rounded-2xl bg-white"></div><div class="h-72 rounded-2xl bg-white"></div></div></div>
+          <div class="mt-6 animate-pulse space-y-4" aria-label="Loading vocabulary" aria-busy="true"><div class="h-10 w-1/3 rounded bg-[#DDE6E1]"></div><div class="grid grid-cols-2 gap-2 sm:gap-4"><div class="h-72 rounded-2xl bg-white"></div><div class="h-72 rounded-2xl bg-white"></div></div></div>
         } @else if (error()) {
           <section class="mt-6 rounded-2xl border border-[#D9958C] bg-white p-6" role="alert">
             <h2 class="font-display text-xl font-bold text-[#0B3B3B]">Vocabulary isn’t available</h2>
@@ -88,23 +88,23 @@ type ProgressSaveState = 'idle' | 'saving' | 'saved' | 'error';
             </section>
           }
 
-          <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
-            <section aria-labelledby="english-tiles-heading" class="rounded-2xl border border-[#E1E8E3] bg-white p-4 shadow-sm sm:p-5">
-              <h2 id="english-tiles-heading" class="font-display mb-3 text-lg font-extrabold text-[#0B3B3B]">English</h2>
+          <div class="mt-5 grid grid-cols-2 gap-2 sm:gap-6">
+            <section aria-labelledby="english-tiles-heading" class="min-w-0 rounded-2xl border border-[#E1E8E3] bg-white p-2.5 shadow-sm sm:p-5">
+              <h2 id="english-tiles-heading" class="font-display mb-3 text-base font-extrabold text-[#0B3B3B] sm:text-lg">English</h2>
               <div class="grid gap-2.5">
                 @for (pair of pairs(); track pair.id) {
-                  <button type="button" (click)="chooseEnglish(pair.id)" [disabled]="matchedIds().has(pair.id) || wrongEnglishIds().has(pair.id) || checking()" [attr.aria-label]="pair.english + (matchedIds().has(pair.id) ? ', matched' : wrongEnglishIds().has(pair.id) ? ', incorrect and locked' : '')" [attr.aria-pressed]="selectedEnglishId() === pair.id" [class]="tileClasses(pair.id, 'english')" class="min-h-14 w-full rounded-xl border px-4 py-3 text-left font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-default">
+                  <button type="button" (click)="chooseEnglish(pair.id)" [disabled]="matchedIds().has(pair.id) || wrongEnglishIds().has(pair.id) || checking()" [attr.aria-label]="pair.english + (matchedIds().has(pair.id) ? ', matched' : wrongEnglishIds().has(pair.id) ? ', incorrect and locked' : '')" [attr.aria-pressed]="selectedEnglishId() === pair.id" [class]="tileClasses(pair.id, 'english')" class="min-h-14 w-full min-w-0 break-words rounded-xl border px-2 py-2.5 text-left text-sm font-bold leading-5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-default sm:px-4 sm:py-3 sm:text-base sm:leading-normal">
                     {{ pair.english }}
                   </button>
                 }
               </div>
             </section>
 
-            <section aria-labelledby="arabic-tiles-heading" class="rounded-2xl border border-[#E1E8E3] bg-white p-4 shadow-sm sm:p-5">
-              <h2 id="arabic-tiles-heading" class="font-display mb-3 text-lg font-extrabold text-[#0B3B3B]">العربية</h2>
+            <section aria-labelledby="arabic-tiles-heading" class="min-w-0 rounded-2xl border border-[#E1E8E3] bg-white p-2.5 shadow-sm sm:p-5">
+              <h2 id="arabic-tiles-heading" class="font-display mb-3 text-base font-extrabold text-[#0B3B3B] sm:text-lg">العربية</h2>
               <div class="grid gap-2.5">
                 @for (pair of arabicTiles(); track pair.id) {
-                  <button type="button" (click)="chooseArabic(pair.id)" [disabled]="matchedIds().has(pair.id) || wrongArabicIds().has(pair.id) || checking()" [attr.aria-label]="pair.arabic + (matchedIds().has(pair.id) ? ', matched' : wrongArabicIds().has(pair.id) ? ', incorrect and locked' : '')" [attr.aria-pressed]="selectedArabicId() === pair.id" [class]="tileClasses(pair.id, 'arabic')" class="min-h-14 w-full rounded-xl border px-4 py-3 text-right font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-default" lang="ar" dir="rtl">
+                  <button type="button" (click)="chooseArabic(pair.id)" [disabled]="matchedIds().has(pair.id) || wrongArabicIds().has(pair.id) || checking()" [attr.aria-label]="pair.arabic + (matchedIds().has(pair.id) ? ', matched' : wrongArabicIds().has(pair.id) ? ', incorrect and locked' : '')" [attr.aria-pressed]="selectedArabicId() === pair.id" [class]="tileClasses(pair.id, 'arabic')" class="min-h-14 w-full min-w-0 break-words rounded-xl border px-2 py-2.5 text-right text-sm font-bold leading-5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-default sm:px-4 sm:py-3 sm:text-base sm:leading-normal" lang="ar" dir="rtl">
                     {{ pair.arabic }}
                   </button>
                 }
