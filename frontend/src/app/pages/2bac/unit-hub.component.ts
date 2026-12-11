@@ -50,7 +50,7 @@ interface UnitCard {
             <h2 id="skills-title" class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[#0B3B3B]">Explore this unit</h2>
             <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               @for (card of cards(); track card.title) {
-                <app-skill-card [title]="card.title" [icon]="card.icon" [description]="card.description" [subtitle]="card.subtitle" [available]="card.available" [featured]="card.featured ?? false" [lessonUrl]="lessonCardPath(selectedUnit.id, card.skill)" [practiceUrl]="practicePath(selectedUnit.id, card.skill)" />
+                <app-skill-card [title]="card.title" [icon]="card.icon" [description]="card.description" [subtitle]="card.subtitle" [available]="card.available" [featured]="card.featured ?? false" [lessonUrl]="lessonCardPath(selectedUnit.id, card.skill)" [practiceUrl]="practicePath(selectedUnit.id, card.skill)" [practiceQueryParams]="practiceQueryParams(card.skill)" />
               }
             </div>
           </section>
@@ -89,6 +89,10 @@ export class UnitHubComponent {
     if (skill === 'grammar' && unitId === 1) return ['/2-bac/unit/1/grammar/exercises'];
     if (skill === 'reading') return ['/2-bac', 'unit', String(unitId), 'reading'];
     return exercisesPath(unitId, skill);
+  }
+
+  protected practiceQueryParams(skill: UnitSkill): Record<string, string> {
+    return skill === 'vocabulary' ? { returnTo: 'vocabulary' } : {};
   }
 
   protected cards(): UnitCard[] {
