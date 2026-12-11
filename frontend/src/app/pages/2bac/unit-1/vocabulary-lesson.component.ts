@@ -57,7 +57,7 @@ interface ContextPart { text: string; word: VocabularyWord | null; }
 
           <section id="word-cards" aria-labelledby="words-heading" class="scroll-mt-4 mt-7">
             <div class="flex flex-wrap items-end justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-[.16em] text-[#0A6B6B]">The word deck</p><h2 id="words-heading" class="font-display mt-1 text-2xl font-extrabold text-[#0B3B3B] sm:text-3xl">Meet the words</h2><p class="mt-2 text-sm">Tap a card to turn it over. Star words you already know.</p></div>
-              <label class="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-2 text-xs font-semibold text-[#53615F]"><input type="checkbox" [checked]="showGlosses()" (change)="showGlosses.set(!showGlosses())" class="h-4 w-4 accent-[#0A6B6B]"> Show Darija / French glosses</label>
+              <span class="inline-flex min-h-10 items-center rounded-lg px-2 text-xs font-semibold text-[#53615F]">Arabic translations on every card</span>
             </div>
             @for (cluster of clusters(); track cluster.name) {
               <section class="mt-6" [attr.aria-labelledby]="'cluster-' + cluster.slug"><div class="mb-3 flex items-center justify-between"><h3 [id]="'cluster-' + cluster.slug" class="font-display text-lg font-extrabold text-[#0B3B3B]">{{ cluster.name }}</h3><span class="text-xs font-semibold text-[#64716F]">{{ cluster.words.length }} words</span></div>
@@ -73,7 +73,7 @@ interface ContextPart { text: string; word: VocabularyWord | null; }
                           <div class="flex items-start justify-between gap-2"><h4 class="font-display text-lg font-extrabold text-[#0B3B3B]">{{ word.word.toLowerCase() }}</h4><button type="button" [attr.aria-label]="known().has(word.word) ? 'Unmark as known' : 'Mark as known'" [attr.aria-pressed]="known().has(word.word)" (click)="toggleKnown(word.word)" class="min-h-9 min-w-9 rounded-full text-lg text-[#A86400] focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">{{ known().has(word.word) ? '★' : '☆' }}</button></div>
                           <p class="mt-1 text-sm leading-5">{{ word.definition }}</p><p class="mt-2 text-xs leading-5 text-[#344C4B]"><strong>Example:</strong> {{ word.exampleSentence }}</p><p class="mt-1 text-xs leading-5"><strong>Goes with:</strong> {{ word.collocation }}</p>
                           @if (word.nounForm || word.adjectiveForm) { <p class="mt-1 text-xs font-semibold text-[#0A6B6B]">Word family: {{ word.nounForm?.toLowerCase() || '—' }} ↔ {{ word.adjectiveForm?.toLowerCase() || '—' }}</p> }
-                          @if (showGlosses() && word.darijaGloss) { <p class="mt-1 rounded bg-white px-2 py-1 text-xs"><strong>Gloss:</strong> {{ word.darijaGloss }}</p> }
+                          @if (word.darijaGloss) { <p class="mt-1 rounded bg-white px-2 py-1 text-xs"><strong>Arabic:</strong> <span lang="ar" dir="rtl" class="inline-block text-sm">{{ word.darijaGloss }}</span></p> }
                           <button type="button" (click)="toggleFlip(word.word)" class="mt-auto min-h-9 self-start pt-2 text-xs font-bold text-[#0A6B6B] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-[#0A6B6B]">Turn back</button>
                         </div>
                       </div>
@@ -107,7 +107,6 @@ export class VocabularyLessonComponent {
   protected readonly lesson = signal<VocabularyLesson | null>(null);
   protected readonly loading = signal(true);
   protected readonly error = signal('');
-  protected readonly showGlosses = signal(false);
   protected readonly flipped = signal(new Set<string>());
   protected readonly known = signal(new Set<string>());
   protected readonly revealedPairs = signal(new Set<string>());
