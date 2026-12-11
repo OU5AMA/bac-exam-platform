@@ -31,6 +31,7 @@ public class VocabularyController {
             case 6 -> "Cultural Values";
             case 7 -> "Citizenship";
             case 8 -> "International Organisations";
+            case 9 -> "Science and Technology";
             default -> "Unit " + unitNumber;
         };
         String context = switch (unitNumber) {
@@ -40,9 +41,10 @@ public class VocabularyController {
             case 6 -> UNIT_6_CONTEXT;
             case 7 -> UNIT_7_CONTEXT;
             case 8 -> UNIT_8_CONTEXT;
+            case 9 -> UNIT_9_CONTEXT;
             default -> CONTEXT;
         };
-        List<VocabularyLessonResponse.CommonMistake> mistakes = unitNumber >= 3 && unitNumber <= 8 ? List.of() : MISTAKES;
+        List<VocabularyLessonResponse.CommonMistake> mistakes = unitNumber >= 3 && unitNumber <= 9 ? List.of() : MISTAKES;
         return new VocabularyLessonResponse(unitNumber, unitTitle, context, words, wordGroups, collocations, mistakes, pairs);
     }
 
@@ -53,6 +55,7 @@ public class VocabularyController {
     private static final String UNIT_6_CONTEXT = "Cultural values shape how people express hospitality, generosity, and mutual respect. Morocco's cultural identity reflects rich heritage, customs, and traditions, while cultural diversity and intercultural dialogue encourage coexistence. Open-mindedness and empathy help people challenge stereotypes and prejudice, resolve conflict, and build social cohesion. Through cultural exchange and volunteerism, communities can preserve folklore and beliefs while welcoming change and learning from one another.";
     private static final String UNIT_7_CONTEXT = "Citizenship involves both rights and duties. Citizens can take part in democracy by voting, volunteering, and engaging with civil society, while respecting the rule of law and protecting public property. Civic education helps people understand the constitution, promote human rights, and hold public institutions accountable. Through community service, peaceful protest, and solidarity, people can contribute to their communities and strengthen justice, transparency, and social responsibility.";
     private static final String UNIT_8_CONTEXT = "International organisations bring countries together to address shared challenges. The United Nations and its agencies, including UNICEF, UNESCO, WHO, and UNHCR, support education, health, and refugees, while the Red Cross and other humanitarian organisations provide aid during crises. Member states use diplomacy, mediation, and peacekeeping to resolve conflicts, and international agreements depend on cooperation, human rights, and the rule of law.";
+    private static final String UNIT_9_CONTEXT = "Science and technology drive innovation and discovery. Researchers test a hypothesis in a laboratory, while new tools such as artificial intelligence, robotics, and biotechnology change how people work and communicate. Digital technologies bring benefits, but cybersecurity, data privacy, and the digital divide remain important concerns. Scientific breakthroughs in medicine, space exploration, and renewable technology can improve lives when innovation is guided by evidence and bioethics.";
     private static final List<VocabularyLessonResponse.CommonMistake> MISTAKES = List.of(
         new VocabularyLessonResponse.CommonMistake("She is very energy.", "She has a lot of energy.", "Energy is a noun. Say someone is energetic, or use have energy."),
         new VocabularyLessonResponse.CommonMistake("He has tolerance to differences.", "He shows tolerance toward differences.", "Tolerance is a noun; show tolerance toward is a useful pattern."),
