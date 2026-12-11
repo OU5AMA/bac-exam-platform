@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 interface VocabularyWord {
@@ -44,11 +44,11 @@ type ProgressSaveState = 'idle' | 'saving' | 'saved' | 'error';
         <header class="mt-5 rounded-2xl bg-[#0B3B3B] p-6 text-white shadow-sm sm:p-8">
           <p class="text-xs font-bold uppercase tracking-[.18em] text-[#F5C56D]">Unit {{ unitNumber() }} · Vocabulary</p>
           <h1 class="font-display mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Match the words</h1>
-          <p class="mt-3 max-w-2xl text-sm leading-6 text-white/90 sm:text-base">Choose an English word, then tap its Arabic translation. Match all six to finish the round.</p>
-          @if (!loading() && (pairs().length === 6 || roundExhausted())) {
+          <p class="mt-3 max-w-2xl text-sm leading-6 text-white/90 sm:text-base">Choose an English word, then tap its Arabic translation. Use all six tiles to see your result.</p>
+          @if (!loading() && pairs().length === 6) {
             <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <p class="m-0 rounded-full bg-white/15 px-4 py-2 text-sm font-bold" aria-live="polite">{{ matchedCount() }} / 6 matched</p>
-              @if (!roundExhausted()) { <button type="button" (click)="newRound()" [disabled]="progressState() === 'saving'" class="inline-flex min-h-11 items-center rounded-lg bg-[#F5A623] px-4 py-2 text-sm font-extrabold text-[#273A36] hover:bg-[#F7B94B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70">New round <span class="ml-2" aria-hidden="true">↻</span></button> }
+              <p class="m-0 rounded-full bg-white/15 px-4 py-2 text-sm font-bold" aria-live="polite">{{ usedEnglishCount() }} / 6 used · {{ matchedCount() }} matched</p>
+              @if (!isComplete()) { <button type="button" (click)="newRound()" [disabled]="progressState() === 'saving'" class="inline-flex min-h-11 items-center rounded-lg bg-[#F5A623] px-4 py-2 text-sm font-extrabold text-[#273A36] hover:bg-[#F7B94B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70">New round <span class="ml-2" aria-hidden="true">↻</span></button> }
             </div>
           }
         </header>
@@ -61,7 +61,7 @@ type ProgressSaveState = 'idle' | 'saving' | 'saved' | 'error';
             <p class="mt-2">{{ error() }}</p>
             <button type="button" (click)="loadVocabulary()" class="mt-3 inline-flex min-h-11 items-center rounded-lg bg-[#0A6B6B] px-4 font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Try again</button>
           </section>
-        } @else if (pairs().length < 6 && !roundExhausted()) {
+        } @else if (pairs().length < 6) {
           <section class="mt-6 rounded-2xl border border-[#E5E7E5] bg-white p-6" role="status">
             <h2 class="font-display text-xl font-bold text-[#0B3B3B]">More vocabulary is needed</h2>
             <p class="mt-2 leading-6">This unit needs at least six words with Arabic translations before a matching round can start.</p>
@@ -70,7 +70,7 @@ type ProgressSaveState = 'idle' | 'saving' | 'saved' | 'error';
         } @else {
           <p class="sr-only" aria-live="polite">{{ feedback() }}</p>
           @if (progressState() === 'saved') {
-            <p class="mt-5 rounded-xl border border-[#A8D3BE] bg-[#EAF7EF] p-4 text-sm font-bold text-[#176346]" role="status">Round complete. Your score was saved.</p>
+            <p class="mt-5 rounded-xl border border-[#A8D3BE] bg-[#EAF7EF] p-4 text-sm font-bold text-[#176346]" role="status">Your score was saved. Returning shortly…</p>
           } @else if (progressState() === 'saving') {
             <p class="mt-5 rounded-xl border border-[#DDE6E1] bg-white p-4 text-sm font-semibold" role="status">Round complete. Saving your score…</p>
           } @else if (progressState() === 'error') {
@@ -81,10 +81,11 @@ type ProgressSaveState = 'idle' | 'saving' | 'saved' | 'error';
           } @else {
             <p class="mt-5 rounded-xl border border-[#DDE6E1] bg-white p-4 text-sm font-semibold" role="status">{{ feedback() }}</p>
           }
-          @if (roundExhausted()) {
-            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F0C781] bg-[#FFF7E8] p-4" role="status">
-              <p class="m-0 text-sm font-semibold text-[#71420C]">Incorrect tiles are locked. Match the remaining tiles to finish this round.</p>
-            </div>
+          @if (isComplete()) {
+            <section class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#A8D3BE] bg-[#EAF7EF] p-4" aria-labelledby="match-result-title" role="status">
+              <div><h2 id="match-result-title" class="m-0 text-lg font-extrabold text-[#176346]">Round complete</h2><p class="mb-0 mt-1 text-sm font-semibold text-[#173E3D]">You matched {{ matchedCount() }} out of 6 pairs.</p></div>
+              <button type="button" (click)="returnToPreviousPage()" [disabled]="progressState() === 'saving' || progressState() === 'error'" class="inline-flex min-h-10 items-center rounded-lg bg-[#0A6B6B] px-4 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-wait disabled:opacity-60">Return now</button>
+            </section>
           }
 
           <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
@@ -92,12 +93,9 @@ type ProgressSaveState = 'idle' | 'saving' | 'saved' | 'error';
               <h2 id="english-tiles-heading" class="font-display mb-3 text-lg font-extrabold text-[#0B3B3B]">English</h2>
               <div class="grid gap-2.5">
                 @for (pair of pairs(); track pair.id) {
-                  <button type="button" (click)="chooseEnglish(pair.id)" [disabled]="matchedIds().has(pair.id) || checking()" [attr.aria-label]="pair.english + (matchedIds().has(pair.id) ? ', matched' : '')" [attr.aria-pressed]="selectedEnglishId() === pair.id" [class]="tileClasses(pair.id, 'english')" class="min-h-14 w-full rounded-xl border px-4 py-3 text-left font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-default">
+                  <button type="button" (click)="chooseEnglish(pair.id)" [disabled]="matchedIds().has(pair.id) || wrongEnglishIds().has(pair.id) || checking()" [attr.aria-label]="pair.english + (matchedIds().has(pair.id) ? ', matched' : wrongEnglishIds().has(pair.id) ? ', incorrect and locked' : '')" [attr.aria-pressed]="selectedEnglishId() === pair.id" [class]="tileClasses(pair.id, 'english')" class="min-h-14 w-full rounded-xl border px-4 py-3 text-left font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-default">
                     {{ pair.english }}
                   </button>
-                }
-                @for (pair of wrongEnglishTiles(); track pair.id) {
-                  <button type="button" disabled [attr.aria-label]="pair.english + ', incorrect match, locked'" [class]="tileClasses(pair.id, 'english')" class="min-h-14 w-full rounded-xl border px-4 py-3 text-left font-bold disabled:cursor-not-allowed"><span aria-hidden="true">{{ pair.english }}</span><span class="sr-only">Incorrect match, locked.</span></button>
                 }
               </div>
             </section>
@@ -106,12 +104,9 @@ type ProgressSaveState = 'idle' | 'saving' | 'saved' | 'error';
               <h2 id="arabic-tiles-heading" class="font-display mb-3 text-lg font-extrabold text-[#0B3B3B]">العربية</h2>
               <div class="grid gap-2.5">
                 @for (pair of arabicTiles(); track pair.id) {
-                  <button type="button" (click)="chooseArabic(pair.id)" [disabled]="matchedIds().has(pair.id) || checking()" [attr.aria-label]="pair.arabic + (matchedIds().has(pair.id) ? ', matched' : '')" [attr.aria-pressed]="selectedArabicId() === pair.id" [class]="tileClasses(pair.id, 'arabic')" class="min-h-14 w-full rounded-xl border px-4 py-3 text-right font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-default" lang="ar" dir="rtl">
+                  <button type="button" (click)="chooseArabic(pair.id)" [disabled]="matchedIds().has(pair.id) || wrongArabicIds().has(pair.id) || checking()" [attr.aria-label]="pair.arabic + (matchedIds().has(pair.id) ? ', matched' : wrongArabicIds().has(pair.id) ? ', incorrect and locked' : '')" [attr.aria-pressed]="selectedArabicId() === pair.id" [class]="tileClasses(pair.id, 'arabic')" class="min-h-14 w-full rounded-xl border px-4 py-3 text-right font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-default" lang="ar" dir="rtl">
                     {{ pair.arabic }}
                   </button>
-                }
-                @for (pair of wrongArabicTiles(); track pair.id) {
-                  <button type="button" disabled [attr.aria-label]="pair.arabic + ', incorrect match, locked'" [class]="tileClasses(pair.id, 'arabic')" class="min-h-14 w-full rounded-xl border px-4 py-3 text-right font-bold disabled:cursor-not-allowed" lang="ar" dir="rtl"><span aria-hidden="true">{{ pair.arabic }}</span><span class="sr-only">Incorrect match, locked.</span></button>
                 }
               </div>
             </section>
@@ -122,10 +117,11 @@ type ProgressSaveState = 'idle' | 'saving' | 'saved' | 'error';
     </main>
   `,
 })
-export class VocabularyMatchingComponent {
+export class VocabularyMatchingComponent implements OnDestroy {
   private readonly http = inject(HttpClient);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private returnTimer: ReturnType<typeof setTimeout> | null = null;
 
   protected readonly unitNumber = computed(() => Number(this.route.snapshot.paramMap.get('unitId')) || 1);
   protected readonly loading = signal(true);
@@ -133,23 +129,23 @@ export class VocabularyMatchingComponent {
   protected readonly sourceWords = signal<VocabularyWord[]>([]);
   protected readonly pairs = signal<MatchPair[]>([]);
   protected readonly arabicTiles = signal<MatchPair[]>([]);
-  protected readonly wrongEnglishTiles = signal<MatchPair[]>([]);
-  protected readonly wrongArabicTiles = signal<MatchPair[]>([]);
-  protected readonly usedRoundIds = signal(new Set<number>());
-  protected readonly roundExhausted = signal(false);
   protected readonly matchedIds = signal(new Set<number>());
   protected readonly selectedEnglishId = signal<number | null>(null);
   protected readonly selectedArabicId = signal<number | null>(null);
-  protected readonly wrongIds = signal(new Set<number>());
+  protected readonly wrongEnglishIds = signal(new Set<number>());
+  protected readonly wrongArabicIds = signal(new Set<number>());
   protected readonly checking = signal(false);
   protected readonly feedback = signal('Choose an English word, then choose its Arabic match.');
   protected readonly progressState = signal<ProgressSaveState>('idle');
   protected readonly matchedCount = computed(() => this.matchedIds().size);
-  protected readonly isComplete = computed(() => this.roundExhausted()
-    ? this.matchedCount() === this.pairs().length
-    : this.pairs().length === 6 && this.matchedCount() === 6);
+  protected readonly usedEnglishCount = computed(() => this.matchedCount() + this.wrongEnglishIds().size);
+  protected readonly isComplete = computed(() => this.pairs().length === 6 && this.usedEnglishCount() === 6);
 
   constructor() { this.loadVocabulary(); }
+
+  ngOnDestroy(): void {
+    if (this.returnTimer) clearTimeout(this.returnTimer);
+  }
 
   protected loadVocabulary(): void {
     this.loading.set(true);
@@ -172,9 +168,6 @@ export class VocabularyMatchingComponent {
     if (candidates.length < 6) {
       this.pairs.set([]);
       this.arabicTiles.set([]);
-      this.wrongEnglishTiles.set([]);
-      this.wrongArabicTiles.set([]);
-      this.roundExhausted.set(false);
       this.feedback.set('This unit needs at least six unique vocabulary words with Arabic translations.');
       return;
     }
@@ -189,28 +182,25 @@ export class VocabularyMatchingComponent {
     this.writePreviousRoundSignature(this.roundSignature(selected));
     this.pairs.set(selected);
     this.arabicTiles.set(this.shuffle(selected));
-    this.wrongEnglishTiles.set([]);
-    this.wrongArabicTiles.set([]);
-    this.usedRoundIds.set(new Set(selected.map((pair) => pair.id)));
-    this.roundExhausted.set(false);
     this.matchedIds.set(new Set());
     this.selectedEnglishId.set(null);
     this.selectedArabicId.set(null);
-    this.wrongIds.set(new Set());
+    this.wrongEnglishIds.set(new Set());
+    this.wrongArabicIds.set(new Set());
     this.checking.set(false);
     this.progressState.set('idle');
     this.feedback.set('Choose an English word, then choose its Arabic match.');
   }
 
   protected chooseEnglish(id: number): void {
-    if (this.checking() || this.matchedIds().has(id)) return;
+    if (this.checking() || this.matchedIds().has(id) || this.wrongEnglishIds().has(id)) return;
     this.selectedEnglishId.set(id);
     this.selectedArabicId.set(null);
     this.feedback.set('Now choose the matching Arabic translation.');
   }
 
   protected chooseArabic(id: number): void {
-    if (this.checking() || this.matchedIds().has(id)) return;
+    if (this.checking() || this.matchedIds().has(id) || this.wrongArabicIds().has(id)) return;
     const englishId = this.selectedEnglishId();
     if (englishId === null) {
       this.feedback.set('Select an English word first.');
@@ -222,44 +212,21 @@ export class VocabularyMatchingComponent {
       this.matchedIds.set(next);
       this.selectedEnglishId.set(null);
       this.selectedArabicId.set(null);
-      this.feedback.set(this.isComplete() ? 'All available pairs matched!' : 'Correct match. Choose another English word.');
+      this.feedback.set(this.isComplete() ? 'All tiles used. Your result is ready.' : 'Correct match. Choose another English word.');
       if (this.isComplete()) this.saveProgress();
       return;
     }
 
     this.checking.set(true);
-    const englishPair = this.pairs().find((pair) => pair.id === englishId);
-    const arabicPair = this.arabicTiles().find((pair) => pair.id === id);
-    if (!englishPair || !arabicPair) {
-      this.checking.set(false);
-      return;
-    }
-
-    this.wrongIds.update((wrong) => new Set([...wrong, englishId, id]));
-    this.wrongEnglishTiles.update((tiles) => [...tiles, englishPair]);
-    this.wrongArabicTiles.update((tiles) => [...tiles, arabicPair]);
-    const remainingPairs = this.pairs().filter((pair) => pair.id !== englishId && pair.id !== id);
-    const used = this.usedRoundIds();
-    const unused = this.shuffle(this.availablePairs().filter((pair) => !used.has(pair.id)));
-    const replacements = unused.slice(0, 2);
+    this.wrongEnglishIds.update((wrong) => new Set(wrong).add(englishId));
+    this.wrongArabicIds.update((wrong) => new Set(wrong).add(id));
     this.selectedEnglishId.set(null);
     this.selectedArabicId.set(null);
     this.checking.set(false);
-
-    if (replacements.length < 2) {
-      this.pairs.set(remainingPairs);
-      this.arabicTiles.set(this.shuffle(remainingPairs));
-      this.roundExhausted.set(true);
-      this.feedback.set('The incorrect tiles are locked. Start a new round to continue matching.');
-      return;
-    }
-
-    for (const pair of replacements) used.add(pair.id);
-    this.usedRoundIds.set(new Set(used));
-    const nextPairs = this.shuffle([...remainingPairs, ...replacements]);
-    this.pairs.set(nextPairs);
-    this.arabicTiles.set(this.shuffle(nextPairs));
-    this.feedback.set('That pair was incorrect. Those tiles are locked; two unused pairs have been added.');
+    this.feedback.set(this.isComplete()
+      ? 'All tiles used. Your result is ready.'
+      : 'Mismatch. Both selected tiles are locked. Continue with the remaining tiles.');
+    if (this.isComplete()) this.saveProgress();
   }
 
   protected saveProgress(): void {
@@ -273,10 +240,16 @@ export class VocabularyMatchingComponent {
     }).subscribe({
       next: () => {
         this.progressState.set('saved');
-        void this.router.navigateByUrl(this.returnUrl(), { replaceUrl: true });
+        this.returnTimer = setTimeout(() => this.returnToPreviousPage(), 2200);
       },
       error: () => this.progressState.set('error'),
     });
+  }
+
+  protected returnToPreviousPage(): void {
+    if (this.returnTimer) clearTimeout(this.returnTimer);
+    this.returnTimer = null;
+    void this.router.navigateByUrl(this.returnUrl(), { replaceUrl: true });
   }
 
   private returnUrl(): string {
@@ -286,7 +259,7 @@ export class VocabularyMatchingComponent {
 
   protected tileClasses(id: number, side: 'english' | 'arabic'): string {
     const matched = this.matchedIds().has(id);
-    const wrong = this.wrongIds().has(id);
+    const wrong = side === 'english' ? this.wrongEnglishIds().has(id) : this.wrongArabicIds().has(id);
     const selected = side === 'english' ? this.selectedEnglishId() === id : this.selectedArabicId() === id;
     if (matched) return 'border-[#8BC7A5] bg-[#EAF7EF] text-[#176346]';
     if (wrong) return 'match-shake border-[#D9958C] bg-[#FCEBE9] text-[#9B3D2D]';
