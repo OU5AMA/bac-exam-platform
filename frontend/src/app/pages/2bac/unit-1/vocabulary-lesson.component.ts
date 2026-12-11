@@ -122,7 +122,8 @@ export class VocabularyLessonComponent {
     const lesson = this.lesson();
     if (!lesson) return [];
     const byWord = new Map(lesson.words.map((word) => [word.word.toLowerCase(), word]));
-    const pattern = new RegExp(`\\b(${lesson.words.map((word) => word.word).sort((a, b) => b.length - a.length).join('|')})\\b`, 'gi');
+    const escapedWords = lesson.words.map((word) => word.word.replace(/[()|]/g, '\\$&'));
+    const pattern = new RegExp(`\\b(${escapedWords.sort((a, b) => b.length - a.length).join('|')})\\b`, 'gi');
     const parts: ContextPart[] = [];
     let last = 0;
     for (const match of lesson.contextParagraph.matchAll(pattern)) {

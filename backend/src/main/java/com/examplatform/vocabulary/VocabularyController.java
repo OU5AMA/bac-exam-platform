@@ -26,15 +26,21 @@ public class VocabularyController {
         String unitTitle = switch (unitNumber) {
             case 1 -> "Gift of Youth";
             case 3 -> "Formal, Non-Formal and Informal Education";
+            case 4 -> "Sustainable Development";
             default -> "Unit " + unitNumber;
         };
-        String context = unitNumber == 3 ? UNIT_3_CONTEXT : CONTEXT;
-        List<VocabularyLessonResponse.CommonMistake> mistakes = unitNumber == 3 ? List.of() : MISTAKES;
+        String context = switch (unitNumber) {
+            case 3 -> UNIT_3_CONTEXT;
+            case 4 -> UNIT_4_CONTEXT;
+            default -> CONTEXT;
+        };
+        List<VocabularyLessonResponse.CommonMistake> mistakes = unitNumber == 3 || unitNumber == 4 ? List.of() : MISTAKES;
         return new VocabularyLessonResponse(unitNumber, unitTitle, context, words, wordGroups, collocations, mistakes, pairs);
     }
 
     private static final String CONTEXT = "Amina, an 18-year-old student from Casablanca, has the energy and determination to achieve her ambition of helping young people. Her creativity and curiosity led her to design an innovative reading club, and her enthusiasm soon inspired classmates to join. She is punctual, reliable, and patient when the group faces a challenge. By volunteering, they show maturity, cooperation, and tolerance while building useful skills. Amina believes that youth can bring vitality to a community and overcome obstacles together.";
     private static final String UNIT_3_CONTEXT = "Education can be formal, non-formal, or informal. In Morocco, compulsory primary and secondary education provides a foundation for lifelong learning, while higher education, vocational training, and evening classes help learners gain qualifications and practical skills. Literacy campaigns, inclusive education, and equal opportunities can reduce the gender gap and support people who are self-taught. With digital literacy and active learning, students can build human capital and contribute to their communities.";
+    private static final String UNIT_4_CONTEXT = "Sustainable development depends on balancing economic growth, social equity, and environmental protection. Morocco is investing in renewable energy, including solar energy and wind power, while communities work to conserve natural resources, protect biodiversity, and reduce pollution. Recycling, reforestation, organic farming, and responsible waste management can reduce our ecological and carbon footprints. Good governance, fair trade, and social justice also support human development and help communities respond to drought, water scarcity, and climate change.";
     private static final List<VocabularyLessonResponse.CommonMistake> MISTAKES = List.of(
         new VocabularyLessonResponse.CommonMistake("She is very energy.", "She has a lot of energy.", "Energy is a noun. Say someone is energetic, or use have energy."),
         new VocabularyLessonResponse.CommonMistake("He has tolerance to differences.", "He shows tolerance toward differences.", "Tolerance is a noun; show tolerance toward is a useful pattern."),
