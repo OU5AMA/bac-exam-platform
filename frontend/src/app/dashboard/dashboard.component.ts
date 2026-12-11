@@ -7,9 +7,9 @@ import { AuthService } from '../auth/auth.service';
 import { randomLoadingMessage } from '../shared/loading-messages';
 import { DailyChallengeComponent } from './daily-challenge.component';
 import { ClassPanelComponent } from '../classes/class-panel.component';
+import { loadProgressMasteryCatalog, MasteryActivity, MasterySkill } from './progress-mastery-catalog';
 
 type TimeRange = 'week' | 'month' | 'all';
-type MasterySkill = 'Vocabulary' | 'Grammar' | 'Reading' | 'Function' | 'Writing';
 type ProgressAnalytics = {
   mastery: Array<{ skill: MasterySkill; percentage: number; attempts: number }>;
   timelineLabels: string[];
@@ -17,7 +17,8 @@ type ProgressAnalytics = {
 };
 type TimelineDataset = { label: string; data: Array<number | null>; color: string };
 type TimelineRangeData = { labels: string[]; datasets: TimelineDataset[] };
-type ProgressRecord = { unitNumber: number; skill: string; score: number; maxScore: number; recordedAt: string };
+type ProgressRecord = { unitNumber: number; skill: string; score: number; maxScore: number; activityId: string | null; recordedAt: string };
+type MasteryMetric = { label: MasterySkill; value: number; attempts: number; completed: number; total: number; active: boolean; color: string };
 type BadgeDisplay = { code: string; title: string; description: string; icon: string; background: string; foreground: string };
 type PointsSummary = { individualPoints: number; className: string | null; classPoints: number | null };
 
@@ -28,6 +29,9 @@ const TIMELINE_SERIES = [
   { label: 'Function', skill: 'Function' as MasterySkill, color: '#2563EB' },
   { label: 'Writing', skill: 'Writing' as MasterySkill, color: '#DC2626' },
 ];
+const SKILL_COLORS: Record<MasterySkill, string> = {
+  Vocabulary: '#7C3AED', Grammar: '#F97316', Reading: '#16A34A', Function: '#2563EB', Writing: '#DC2626',
+};
 
 const BADGE_CATALOG: Record<string, BadgeDisplay> = {
   GRAMMAR_GURU: { code: 'GRAMMAR_GURU', title: 'Grammar Guru', description: 'Scored 100% on a grammar exercise.', icon: '✓', background: '#E8F0FE', foreground: '#174EA6' },
@@ -124,7 +128,7 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 id="progress-heading" class="font-display text-lg font-extrabold tracking-[-0.025em] text-[#0B3B3B]">Your progress</h2>
-                <p class="mt-1 text-sm text-[#4B5B5B]">{{ currentChart() === 'timeline' ? 'Your saved exercise results over time.' : 'Mastery calculated from your saved exercise results.' }}</p>
+                <p class="mt-1 text-sm text-[#4B5B5B]">{{ currentChart() === 'timeline' ? 'Your saved exercise results over time.' : 'Mastery uses unique vocabulary and unit activities. Retries keep your best score.' }}</p>
               </div>
               <span class="rounded-full bg-[#E8F2F0] px-3 py-1.5 text-xs font-bold text-[#075B5B]">{{ currentChart() === 'timeline' ? 'Scores out of 100' : 'Mastery percentage' }}</span>
             </div>
@@ -146,6 +150,16 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
                   @for (unit of unitOptions; track unit.value) { <option [value]="unit.value" [selected]="selectedUnit() === unit.value">{{ unit.label }}</option> }
                 </select>
               </div>
+            }
+            @if (currentChart() === 'mastery' && !masteryCatalogLoading()) {
+              <ul class="mt-4 flex list-none flex-wrap gap-x-4 gap-y-2 p-0" aria-label="Skill mastery legend">
+                @for (skill of masterySkills(); track skill.label) {
+                  <li class="inline-flex items-center gap-2 text-xs font-semibold text-[#344C4B]"><span class="h-3 w-3 rounded-full" [style.background-color]="skill.color" aria-hidden="true"></span>{{ skill.label }} <span class="tabular-nums">{{ skill.active ? skill.completed + ' / ' + skill.total + ' · ' + skill.value + '%' : 'No activities' }}</span></li>
+                }
+              </ul>
+            }
+            @if (currentChart() === 'mastery' && masteryCatalogLoading()) {
+              <p class="mt-4 rounded-xl border border-[#DDE6E1] bg-[#F8FAF9] p-4 text-sm" role="status">Loading unit activity requirements…</p>
             }
             @if (analyticsLoading()) {
               <p class="mt-4 rounded-xl border border-[#DDE6E1] bg-[#F8FAF9] p-4 text-sm" role="status" aria-live="polite">Loading your saved progress…</p>
@@ -184,7 +198,16 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
                           <span class="text-sm font-semibold text-[#173E3D]">Unit {{ unit.unitNumber }}</span>
                           <span class="text-sm font-bold tabular-nums text-[#075B5B]">{{ unit.progress }}%</span>
                         </div>
-                        <progress class="mt-3 h-2 w-full accent-[#0A6B6B]" [value]="unit.progress" max="100" [attr.aria-label]="'Unit ' + unit.unitNumber + ' progress'">{{ unit.progress }}%</progress>
+                        <div class="mt-3 flex h-3 overflow-hidden rounded-full bg-[#E8ECE9]" role="img" [attr.aria-label]="'Unit ' + unit.unitNumber + ' mastery: ' + unit.progress + ' percent. ' + unit.segmentSummary">
+                          @for (segment of unit.segments; track segment.label) {
+                            <span class="h-full transition-[width] duration-500" [style.width.%]="segment.width" [style.background-color]="segment.color" [attr.title]="segment.label + ': ' + segment.value + '%'" aria-hidden="true"></span>
+                          }
+                        </div>
+                        <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                          @for (segment of unit.segments; track segment.label) {
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#536361]"><span class="h-2 w-2 rounded-full" [style.background-color]="segment.color" aria-hidden="true"></span>{{ segment.label }} {{ segment.value }}%</span>
+                          }
+                        </div>
                       </li>
                     }
                   </ul>
@@ -207,7 +230,7 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
                   <table id="progress-chart-data" [attr.aria-label]="'Skill Mastery percentages for ' + selectedUnitLabel()" class="min-w-72 w-full border-collapse text-left text-sm">
                     <caption class="sr-only">Skill Mastery percentages for {{ selectedUnitLabel() }}</caption>
                     <thead><tr class="border-b border-[#DDE5E1] text-[#173E3D]"><th scope="col" class="px-2 py-2 font-bold">Skill</th><th scope="col" class="px-2 py-2 font-bold">Mastery</th></tr></thead>
-                    <tbody>@for (skill of masterySkills(); track skill.label) { <tr class="border-b border-[#EDF0EE] last:border-0"><th scope="row" class="px-2 py-2 font-semibold text-[#173E3D]">{{ skill.label }}</th><td class="px-2 py-2 text-[#4B5B5B]">{{ skill.attempts ? skill.value + '%' : 'Not started' }}</td></tr> }</tbody>
+                    <tbody>@for (skill of masterySkills(); track skill.label) { <tr class="border-b border-[#EDF0EE] last:border-0"><th scope="row" class="px-2 py-2 font-semibold text-[#173E3D]">{{ skill.label }}</th><td class="px-2 py-2 text-[#4B5B5B]">{{ skill.active ? skill.completed + ' / ' + skill.total + ' complete · ' + skill.value + '%' : 'No activities in this unit' }}</td></tr> }</tbody>
                   </table>
                 }
               </div>
@@ -228,6 +251,9 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   protected readonly pointsLoading = signal(true);
   protected readonly pointsError = signal(false);
   protected readonly progressRecords = signal<ProgressRecord[]>([]);
+  protected readonly masteryCatalog = signal<MasteryActivity[]>([]);
+  protected readonly masteredVocabularyActivityIds = signal(new Set<string>());
+  protected readonly masteryCatalogLoading = signal(true);
   protected readonly progressLoading = signal(true);
   protected readonly progressError = signal(false);
   protected readonly earnedBadges = computed(() => {
@@ -266,24 +292,25 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     };
   });
   protected readonly masterySkills = computed(() => {
-    const metrics = new Map((this.analytics()?.mastery ?? []).map((item) => [item.skill, item]));
-    return (['Vocabulary', 'Grammar', 'Reading', 'Function', 'Writing'] as MasterySkill[]).map((label) => ({
-      label,
-      value: metrics.get(label)?.percentage ?? 0,
-      attempts: metrics.get(label)?.attempts ?? 0,
-    }));
+    const unitFilter = this.selectedUnit() === 'all' ? null : this.selectedUnit() === 'current'
+      ? this.startedUnitNumbers().at(-1) ?? null : Number(this.selectedUnit());
+    return this.masteryForUnits(unitFilter === null ? null : [unitFilter]);
   });
   protected readonly hasChartData = computed(() => this.currentChart() === 'mastery'
-    ? this.masterySkills().some((skill) => skill.attempts > 0)
+    ? !this.masteryCatalogLoading() && !this.progressError() && this.masterySkills().some((skill) => skill.active)
     : this.activeTimeline().labels.length > 0 && this.activeTimeline().datasets.some((dataset) => dataset.data.some((score) => score !== null)));
   private readonly startedUnitNumbers = computed(() => [...new Set(this.progressRecords()
     .map((record) => record.unitNumber)
     .filter((unit) => Number.isInteger(unit) && unit >= 1 && unit <= 10))].sort((a, b) => a - b));
   protected readonly startedUnitProgress = computed(() => this.startedUnitNumbers().map((unitNumber) => {
-    const skills = (['Vocabulary', 'Grammar', 'Reading', 'Function', 'Writing'] as MasterySkill[])
-      .map((skill) => this.progressForUnitSkill(unitNumber, skill))
-      .filter((value): value is number => value !== null);
-    return { unitNumber, progress: this.averageScore(skills) };
+    const skills = this.masteryForUnits([unitNumber]).filter((skill) => skill.active);
+    const progress = this.averageScore(skills.map((skill) => skill.value));
+    return {
+      unitNumber,
+      progress,
+      segments: skills.map((skill) => ({ label: skill.label, color: skill.color, value: skill.value, width: skill.value / skills.length })),
+      segmentSummary: skills.map((skill) => `${skill.label} ${skill.value}%`).join(', '),
+    };
   }));
 
   private chart?: Chart;
@@ -303,6 +330,12 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
       });
     this.loadAnalytics();
     this.reloadProgress();
+    void loadProgressMasteryCatalog(this.http).then((catalog) => {
+      this.masteryCatalog.set(catalog.activities);
+      this.masteredVocabularyActivityIds.set(new Set(catalog.masteredVocabularyActivityIds));
+      this.masteryCatalogLoading.set(false);
+      requestAnimationFrame(() => this.renderChart());
+    }).catch(() => this.masteryCatalogLoading.set(false));
   }
 
   protected reloadProgress(): void {
@@ -376,21 +409,32 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
       });
   }
 
-  private progressForUnitSkill(unitNumber: number, skill: MasterySkill): number | null {
-    const records = this.progressRecords().filter((record) => record.unitNumber === unitNumber && this.normalizeSkill(record.skill) === skill);
-    const maxScore = records.reduce((total, record) => total + record.maxScore, 0);
-    if (!maxScore) return null;
-    const score = records.reduce((total, record) => total + record.score, 0);
-    return Math.round((score / maxScore) * 100);
-  }
-
-  private normalizeSkill(skill: string): MasterySkill | null {
-    const normalized = skill.trim().toUpperCase();
-    if (normalized === 'TENSES') return 'Grammar';
-    const mapping: Record<string, MasterySkill> = {
-      VOCABULARY: 'Vocabulary', GRAMMAR: 'Grammar', READING: 'Reading', FUNCTION: 'Function', WRITING: 'Writing',
-    };
-    return mapping[normalized] ?? null;
+  private masteryForUnits(units: number[] | null): MasteryMetric[] {
+    const activities = this.masteryCatalog().filter((activity) => units === null || units.includes(activity.unitNumber));
+    const records = this.progressRecords();
+    return (['Vocabulary', 'Grammar', 'Reading', 'Function', 'Writing'] as MasterySkill[]).map((label) => {
+      const required = activities.filter((activity) => activity.skill === label);
+      let earned = 0;
+      let attempts = 0;
+      let completed = 0;
+      for (const activity of required) {
+        const attemptsForActivity = records.filter((record) => record.unitNumber === activity.unitNumber && record.activityId === activity.activityId);
+        const markedVocabularyWord = activity.skill === 'Vocabulary' && this.masteredVocabularyActivityIds().has(activity.activityId);
+        if (attemptsForActivity.length || markedVocabularyWord) attempts++;
+        const best = Math.max(Number(markedVocabularyWord), attemptsForActivity.reduce((score, record) => Math.max(score, Math.min(1, Math.max(0, record.score / Math.max(1, record.maxScore)))), 0));
+        earned += best;
+        if (best >= 1) completed++;
+      }
+      return {
+        label,
+        value: required.length ? Math.round(earned * 100 / required.length) : 0,
+        attempts,
+        completed,
+        total: required.length,
+        active: required.length > 0,
+        color: SKILL_COLORS[label],
+      };
+    });
   }
 
   private averageScore(scores: number[]): number {
@@ -471,14 +515,14 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
         labels: masterySkills.map((skill) => skill.label),
         datasets: [{
           label: 'Mastery',
-          data: masterySkills.map((skill) => skill.attempts > 0 ? skill.value : null),
+          data: masterySkills.map((skill) => skill.active ? skill.value : null),
           borderColor: '#0A6B6B',
           backgroundColor: 'rgba(10, 107, 107, 0.3)',
           borderWidth: 3,
           pointStyle: 'circle',
           pointRadius: 5,
           pointHoverRadius: 7,
-          pointBackgroundColor: '#0A6B6B',
+          pointBackgroundColor: masterySkills.map((skill) => skill.color),
           pointBorderColor: '#FFFFFF',
           tension: 0.2,
         }],
@@ -508,7 +552,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
             min: 0,
             max: 100,
             ticks: { stepSize: 20, showLabelBackdrop: false, color: '#536361' },
-            pointLabels: { color: '#344747', font: { size: 12, weight: 'bold' } },
+            pointLabels: { color: (context) => masterySkills[context.index]?.color ?? '#344747', font: { size: 12, weight: 'bold' } },
             grid: { color: '#DDE5E1' },
             angleLines: { color: '#DDE5E1' },
           },

@@ -177,7 +177,7 @@ export class GrammarExerciseComponent {
   }
   private saveProgress(result: ExerciseResult): void {
     this.progressSaved.set(null); this.progressError.set('');
-    void this.loginGate.requestSave({ unitNumber: 2, skill: 'GRAMMAR', score: result.progressScore, maxScore: result.progressMaxScore }, { allowSkip: true })
+    void this.loginGate.requestSave({ unitNumber: 2, skill: 'GRAMMAR', score: result.progressScore, maxScore: result.progressMaxScore, activityId: `grammar-unit-2:${this.exercise()?.id}` }, { allowSkip: true })
       .then((choice) => this.progressSaved.set(choice === 'cancelled' ? false : choice))
       .catch(() => { this.progressSaved.set(false); this.progressError.set('Your result is ready, but we could not save your progress. Please try again.'); });
   }

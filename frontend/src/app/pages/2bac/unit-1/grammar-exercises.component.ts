@@ -245,6 +245,7 @@ export class GrammarExercisesComponent {
       skill: 'GRAMMAR',
       score: this.score(),
       maxScore: 20,
+      activityId: `grammar-unit-1:static-${this.activeExercise().id}`,
     }).subscribe({ error: (error) => console.error('Could not save grammar progress', error) });
   }
 

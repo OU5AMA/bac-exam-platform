@@ -212,6 +212,7 @@ export class VocabularyMatchingComponent implements OnDestroy {
       this.matchedIds.set(next);
       this.selectedEnglishId.set(null);
       this.selectedArabicId.set(null);
+      this.http.post(`/api/vocabulary/unit/${this.unitNumber()}/mastered/${id}`, {}).subscribe({ error: () => undefined });
       this.feedback.set(this.isComplete() ? 'All tiles used. Your result is ready.' : 'Correct match. Choose another English word.');
       if (this.isComplete()) this.saveProgress();
       return;
@@ -237,6 +238,7 @@ export class VocabularyMatchingComponent implements OnDestroy {
       skill: 'VOCABULARY',
       score: this.matchedCount(),
       maxScore: 6,
+      activityId: 'vocabulary-match-round',
     }).subscribe({
       next: () => {
         this.progressState.set('saved');

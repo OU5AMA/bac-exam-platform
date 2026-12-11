@@ -24,13 +24,13 @@ export class StreakService {
     });
   }
 
-  recordProgress(unitNumber: number, skill: string, score: number, maxScore: number): void {
+  recordProgress(unitNumber: number, skill: string, score: number, maxScore: number, activityId?: string): void {
     const csrfReady = /(^|;\s*)XSRF-TOKEN=/.test(this.document.cookie)
       ? of(null)
       : this.http.get('/api/auth/me').pipe(catchError(() => of(null)));
 
     csrfReady.pipe(
-      switchMap(() => this.http.post('/api/progress/save', { unitNumber, skill, score, maxScore })),
+      switchMap(() => this.http.post('/api/progress/save', { unitNumber, skill, score, maxScore, activityId })),
       switchMap(() => this.auth.me()),
     ).subscribe({ error: () => undefined });
   }

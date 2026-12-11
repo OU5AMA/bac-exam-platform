@@ -9,5 +9,10 @@ public record ProgressSaveRequest(
         @Min(1) @Max(10) int unitNumber,
         @NotBlank @Size(max = 32) String skill,
         @Min(0) int score,
-        @Min(1) int maxScore
-) {}
+        @Min(1) int maxScore,
+        @Size(max = 160) String activityId
+) {
+    public ProgressSaveRequest(int unitNumber, String skill, int score, int maxScore) {
+        this(unitNumber, skill, score, maxScore, null);
+    }
+}

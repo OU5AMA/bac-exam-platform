@@ -10,6 +10,7 @@ export interface ProgressPayload {
   skill: string;
   score: number;
   maxScore: number;
+  activityId?: string;
 }
 
 export type SaveChoice = 'saved' | 'skipped' | 'cancelled';

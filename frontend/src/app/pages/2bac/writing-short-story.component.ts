@@ -285,7 +285,7 @@ export class WritingShortStoryComponent implements OnInit {
     this.completed.update((items) => [...new Set([...items, 5])].sort((a, b) => a - b));
     this.persist();
     try {
-      const choice = await this.gate.requestSave({ unitNumber: Number(this.unitId()), skill: 'WRITING', score, maxScore: 5 }, { allowSkip: true });
+      const choice = await this.gate.requestSave({ unitNumber: Number(this.unitId()), skill: 'WRITING', score, maxScore: 5, activityId: `writing-unit-${this.unitId()}:sequence` }, { allowSkip: true });
       this.saveStatus.set(choice);
     } catch {
       this.saveStatus.set('cancelled');
@@ -319,7 +319,7 @@ export class WritingShortStoryComponent implements OnInit {
           this.feedback.set(result);
           this.completed.update((items) => [...new Set([...items, 6])].sort((a, b) => a - b));
           this.persist();
-          void this.gate.requestSave({ unitNumber: Number(this.unitId()), skill: 'WRITING', score: result.score, maxScore: result.maxScore }, { allowSkip: false })
+          void this.gate.requestSave({ unitNumber: Number(this.unitId()), skill: 'WRITING', score: result.score, maxScore: result.maxScore, activityId: `writing-unit-${this.unitId()}:story` }, { allowSkip: false })
             .then((choice) => this.saveStatus.set(choice))
             .catch(() => this.error.set('Your feedback is ready, but we could not save the score. Please try again.'));
         },

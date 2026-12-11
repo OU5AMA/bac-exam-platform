@@ -1,8 +1,12 @@
 package com.examplatform.vocabulary;
 
+import com.examplatform.auth.CurrentUserService;
+import com.examplatform.user.User;
+import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -12,7 +16,38 @@ import java.util.List;
 @RequestMapping("/api/vocabulary")
 public class VocabularyController {
     private final JdbcTemplate jdbc;
-    public VocabularyController(JdbcTemplate jdbc) { this.jdbc = jdbc; }
+    private final CurrentUserService currentUserService;
+    public VocabularyController(JdbcTemplate jdbc, CurrentUserService currentUserService) {
+        this.jdbc = jdbc;
+        this.currentUserService = currentUserService;
+    }
+
+    @GetMapping("/mastery")
+    public List<VocabularyMasteryResponse> mastery() {
+        User user = currentUserService.getCurrentUser();
+        return jdbc.query("""
+            SELECT words.unit_number, words.id
+            FROM user_vocabulary_progress progress
+            JOIN vocabulary_words words ON words.id = progress.vocabulary_word_id
+            WHERE progress.user_id = ? AND progress.marked_known = TRUE
+            ORDER BY words.unit_number, words.id
+            """, (rs, row) -> new VocabularyMasteryResponse(rs.getInt("unit_number"), rs.getLong("id")), user.getId());
+    }
+
+    @PostMapping("/unit/{unitNumber}/mastered/{wordId}")
+    public ResponseEntity<Void> markMastered(@PathVariable int unitNumber, @PathVariable long wordId) {
+        User user = currentUserService.getCurrentUser();
+        int updated = jdbc.update("""
+            INSERT INTO user_vocabulary_progress (user_id, vocabulary_word_id, status, marked_known, last_seen_at, review_count, updated_at)
+            SELECT ?, id, 'KNOWN', TRUE, NOW(), 1, NOW()
+            FROM vocabulary_words
+            WHERE id = ? AND unit_number = ?
+            ON CONFLICT (user_id, vocabulary_word_id) DO UPDATE SET
+                status = 'KNOWN', marked_known = TRUE, last_seen_at = NOW(),
+                review_count = user_vocabulary_progress.review_count + 1, updated_at = NOW()
+            """, user.getId(), wordId, unitNumber);
+        return updated == 0 ? ResponseEntity.notFound().build() : ResponseEntity.noContent().build();
+    }
 
     @GetMapping("/unit/{unitNumber}")
     public VocabularyLessonResponse lesson(@PathVariable("unitNumber") int unitNumber) {

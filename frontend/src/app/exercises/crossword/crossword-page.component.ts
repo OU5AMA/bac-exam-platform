@@ -377,6 +377,7 @@ export class CrosswordPageComponent {
         skill: 'VOCABULARY',
         score,
         maxScore,
+        activityId: `vocabulary-crossword:${puzzle.id}`,
       }).subscribe({
         next: () => {
           this.savingProgress.set(false);

@@ -35,6 +35,9 @@ public class UserProgress {
     @Column(name = "max_score", nullable = false)
     private int maxScore;
 
+    @Column(name = "activity_id", length = 160)
+    private String activityId;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant recordedAt;
 
@@ -44,6 +47,7 @@ public class UserProgress {
         this.skill = request.skill().trim().toUpperCase(Locale.ROOT);
         this.score = request.score();
         this.maxScore = request.maxScore();
+        this.activityId = request.activityId();
     }
 
     @PrePersist

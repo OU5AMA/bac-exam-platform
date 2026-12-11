@@ -120,7 +120,7 @@ export class FunctionLessonComponent {
           this.resultMessage.set(percentage === 100 ? 'Wow! You are a true champion. Perfect score! 🏆' : percentage >= 70 ? "Great job! You're getting really good at this. Keep it up! 💪" : percentage >= 40 ? "Not bad! A quick review of the lesson and you'll ace it next time. 📚" : "Don't worry, even Shakespeare made mistakes. Try again! ✍️");
           if (percentage >= 70) confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#0A6B6B', '#F5A623', '#1565C0'] });
           this.feedback.set(response);
-          this.streak.recordProgress(1, 'FUNCTION', response.score, 10);
+          this.streak.recordProgress(1, 'FUNCTION', response.score, 10, 'function-unit-1:opinion-feedback');
         },
         error: () => this.error.set('We couldn’t get feedback just now. Please try again in a moment.'),
       });
