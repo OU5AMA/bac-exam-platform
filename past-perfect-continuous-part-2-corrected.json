@@ -1,0 +1,1386 @@
+[
+  {
+    "id": "ppc-past-aff-mc-01",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "She ___ (wait) for the bus before it finally arrived.",
+    "correct_answer": "had been waiting",
+    "accepted_answers": [
+      "had been waiting"
+    ],
+    "choices": [
+      "had been waiting",
+      "has been waiting",
+      "had being waiting"
+    ],
+    "difficulty": "easy",
+    "explanation": "Use had been + verb-ing for an action continuing before a past event."
+  },
+  {
+    "id": "ppc-past-aff-mc-02",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "They ___ (study) for hours when the exam began.",
+    "correct_answer": "had been studying",
+    "accepted_answers": [
+      "had been studying"
+    ],
+    "choices": [
+      "had been studying",
+      "were studying",
+      "had studied"
+    ],
+    "difficulty": "easy",
+    "explanation": "Use the continuous form to emphasize duration before the exam."
+  },
+  {
+    "id": "ppc-past-aff-mc-03",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "It ___ (rain) all night before the clouds cleared.",
+    "correct_answer": "had been raining",
+    "accepted_answers": [
+      "had been raining"
+    ],
+    "choices": [
+      "had been raining",
+      "has been raining",
+      "had rained"
+    ],
+    "difficulty": "easy",
+    "explanation": "Use had been + verb-ing for ongoing past weather."
+  },
+  {
+    "id": "ppc-past-aff-mc-04",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "He ___ (drive) for three hours before stopping for fuel.",
+    "correct_answer": "had been driving",
+    "accepted_answers": [
+      "had been driving"
+    ],
+    "choices": [
+      "had been driving",
+      "has been driving",
+      "had being driving"
+    ],
+    "difficulty": "easy",
+    "explanation": "Drop silent e before adding -ing."
+  },
+  {
+    "id": "ppc-past-aff-mc-05",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The chef ___ (cook) since dawn when the guests arrived.",
+    "correct_answer": "had been cooking",
+    "accepted_answers": [
+      "had been cooking"
+    ],
+    "choices": [
+      "had been cooking",
+      "has been cooking",
+      "had cooked"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had been + verb-ing for an ongoing action before arrival."
+  },
+  {
+    "id": "ppc-past-aff-mc-06",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The children ___ (swim) for an hour when it started raining.",
+    "correct_answer": "had been swimming",
+    "accepted_answers": [
+      "had been swimming"
+    ],
+    "choices": [
+      "had been swimming",
+      "were swimming",
+      "had swimmed"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had been + verb-ing to show duration before interruption."
+  },
+  {
+    "id": "ppc-past-aff-mc-07",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "I ___ (run) for twenty minutes before I felt tired.",
+    "correct_answer": "had been running",
+    "accepted_answers": [
+      "had been running"
+    ],
+    "choices": [
+      "had been running",
+      "have been running",
+      "had ran"
+    ],
+    "difficulty": "easy",
+    "explanation": "Double the final n before adding -ing."
+  },
+  {
+    "id": "ppc-past-aff-mc-08",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The painters ___ (paint) the hall for days before the opening.",
+    "correct_answer": "had been painting",
+    "accepted_answers": [
+      "had been painting"
+    ],
+    "choices": [
+      "had been painting",
+      "were painting",
+      "had being painting"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use the continuous form for work continuing over several days."
+  },
+  {
+    "id": "ppc-past-aff-mc-09",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The dog ___ (bark) for an hour before its owner returned.",
+    "correct_answer": "had been barking",
+    "accepted_answers": [
+      "had been barking"
+    ],
+    "choices": [
+      "had been barking",
+      "has been barking",
+      "had barked"
+    ],
+    "difficulty": "easy",
+    "explanation": "Use had been + verb-ing for duration before a past event."
+  },
+  {
+    "id": "ppc-past-aff-mc-10",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "You ___ (sit) in the waiting room before the doctor called you.",
+    "correct_answer": "had been sitting",
+    "accepted_answers": [
+      "had been sitting"
+    ],
+    "choices": [
+      "had been sitting",
+      "have been sitting",
+      "had sat"
+    ],
+    "difficulty": "medium",
+    "explanation": "Double the final t before adding -ing."
+  },
+  {
+    "id": "ppc-past-aff-mc-11",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "Mina ___ (write) her report for hours before the computer crashed.",
+    "correct_answer": "had been writing",
+    "accepted_answers": [
+      "had been writing"
+    ],
+    "choices": [
+      "had been writing",
+      "was writing",
+      "had wrote"
+    ],
+    "difficulty": "medium",
+    "explanation": "Drop silent e before adding -ing."
+  },
+  {
+    "id": "ppc-past-aff-mc-12",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The boys ___ (play) outside before their parents called them in.",
+    "correct_answer": "had been playing",
+    "accepted_answers": [
+      "had been playing"
+    ],
+    "choices": [
+      "had been playing",
+      "has been playing",
+      "had played"
+    ],
+    "difficulty": "easy",
+    "explanation": "Use had been + verb-ing for activity continuing before another past event."
+  },
+  {
+    "id": "ppc-past-aff-mc-13",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The builders ___ (build) the bridge for months before it opened.",
+    "correct_answer": "had been building",
+    "accepted_answers": [
+      "had been building"
+    ],
+    "choices": [
+      "had been building",
+      "have been building",
+      "had builded"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had been + verb-ing for a project continuing over time."
+  },
+  {
+    "id": "ppc-past-aff-mc-14",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "Nadia ___ (practice) the piano before the concert began.",
+    "correct_answer": "had been practicing",
+    "accepted_answers": [
+      "had been practicing"
+    ],
+    "choices": [
+      "had been practicing",
+      "has been practicing",
+      "had practiced"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had been + verb-ing for preparation continuing before an event."
+  },
+  {
+    "id": "ppc-past-aff-mc-15",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "A cold wind ___ (blow) all morning before the sun appeared.",
+    "correct_answer": "had been blowing",
+    "accepted_answers": [
+      "had been blowing"
+    ],
+    "choices": [
+      "had been blowing",
+      "was blowing",
+      "had blew"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had been + verb-ing for continuing past weather."
+  },
+  {
+    "id": "ppc-past-aff-mc-16",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "They ___ (travel) for weeks before reaching the coast.",
+    "correct_answer": "had been traveling",
+    "accepted_answers": [
+      "had been traveling",
+      "had been travelling"
+    ],
+    "choices": [
+      "had been traveling",
+      "have been traveling",
+      "had traveled"
+    ],
+    "difficulty": "hard",
+    "explanation": "Use had been + verb-ing to emphasize the journey's duration."
+  },
+  {
+    "id": "ppc-past-aff-mc-17",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "We ___ (clean) the house before our relatives arrived.",
+    "correct_answer": "had been cleaning",
+    "accepted_answers": [
+      "had been cleaning"
+    ],
+    "choices": [
+      "had been cleaning",
+      "were cleaning",
+      "had being cleaning"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had been + verb-ing for an action before a past arrival."
+  },
+  {
+    "id": "ppc-past-aff-mc-18",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The farmers ___ (dig) the field before the rain began.",
+    "correct_answer": "had been digging",
+    "accepted_answers": [
+      "had been digging"
+    ],
+    "choices": [
+      "had been digging",
+      "have been digging",
+      "had dug"
+    ],
+    "difficulty": "hard",
+    "explanation": "Use the continuous form for activity underway before interruption."
+  },
+  {
+    "id": "ppc-past-aff-mc-19",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The athletes ___ (train) for months before the competition.",
+    "correct_answer": "had been training",
+    "accepted_answers": [
+      "had been training"
+    ],
+    "choices": [
+      "had been training",
+      "were training",
+      "had trained"
+    ],
+    "difficulty": "hard",
+    "explanation": "Use had been + verb-ing for preparation over a period."
+  },
+  {
+    "id": "ppc-past-aff-mc-20",
+    "exercise_id": "ppc-past-aff-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The gardeners ___ (water) the plants before the heat intensified.",
+    "correct_answer": "had been watering",
+    "accepted_answers": [
+      "had been watering"
+    ],
+    "choices": [
+      "had been watering",
+      "have been watering",
+      "had watered"
+    ],
+    "difficulty": "hard",
+    "explanation": "Use had been + verb-ing for ongoing work before a past change."
+  },
+  {
+    "id": "ppc-past-neg-mc-01",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "I ___ (sleep) well before the exams began.",
+    "correct_answer": "had not been sleeping",
+    "accepted_answers": [
+      "had not been sleeping",
+      "hadn't been sleeping"
+    ],
+    "choices": [
+      "had not been sleeping",
+      "have not been sleeping",
+      "had not slept"
+    ],
+    "difficulty": "easy",
+    "explanation": "Negative Past Perfect Continuous uses had not been + verb-ing"
+  },
+  {
+    "id": "ppc-past-neg-mc-02",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "He ___ (listen) carefully before the teacher asked a question.",
+    "correct_answer": "had not been listening",
+    "accepted_answers": [
+      "had not been listening",
+      "hadn't been listening"
+    ],
+    "choices": [
+      "had not been listening",
+      "was not listening",
+      "had not listen"
+    ],
+    "difficulty": "easy",
+    "explanation": "Use had not been + verb-ing for a prior ongoing negative."
+  },
+  {
+    "id": "ppc-past-neg-mc-03",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "They ___ (watch) much television before the trip.",
+    "correct_answer": "had not been watching",
+    "accepted_answers": [
+      "had not been watching",
+      "hadn't been watching"
+    ],
+    "choices": [
+      "had not been watching",
+      "have not been watching",
+      "had not watched"
+    ],
+    "difficulty": "easy",
+    "explanation": "Use had not been + verb-ing for ongoing non-action before a past event."
+  },
+  {
+    "id": "ppc-past-neg-mc-04",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "It ___ (snow) before February that year.",
+    "correct_answer": "had not been snowing",
+    "accepted_answers": [
+      "had not been snowing",
+      "hadn't been snowing"
+    ],
+    "choices": [
+      "had not been snowing",
+      "has not been snowing",
+      "had not snowed"
+    ],
+    "difficulty": "easy",
+    "explanation": "Use had not been + verb-ing for weather before a past time."
+  },
+  {
+    "id": "ppc-past-neg-mc-05",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "We ___ (eat) regularly before our schedule changed.",
+    "correct_answer": "had not been eating",
+    "accepted_answers": [
+      "had not been eating",
+      "hadn't been eating"
+    ],
+    "choices": [
+      "had not been eating",
+      "were not eating",
+      "had not ate"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had not been + verb-ing for repeated past non-action."
+  },
+  {
+    "id": "ppc-past-neg-mc-06",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "You ___ (drink) enough water before the hike.",
+    "correct_answer": "had not been drinking",
+    "accepted_answers": [
+      "had not been drinking",
+      "hadn't been drinking"
+    ],
+    "choices": [
+      "had not been drinking",
+      "have not been drinking",
+      "had not drank"
+    ],
+    "difficulty": "easy",
+    "explanation": "Use had not been + verb-ing for an ongoing lack before a past event."
+  },
+  {
+    "id": "ppc-past-neg-mc-07",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "Lina ___ (feel) well for days before visiting the doctor.",
+    "correct_answer": "had not been feeling",
+    "accepted_answers": [
+      "had not been feeling",
+      "hadn't been feeling"
+    ],
+    "choices": [
+      "had not been feeling",
+      "has not been feeling",
+      "had not felt"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had not been + verb-ing for a continuing prior condition."
+  },
+  {
+    "id": "ppc-past-neg-mc-08",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The train ___ (whistle) on time before the repairs.",
+    "correct_answer": "had not been whistling",
+    "accepted_answers": [
+      "had not been whistling",
+      "hadn't been whistling"
+    ],
+    "choices": [
+      "had not been whistling",
+      "was not whistling",
+      "had not whistled"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had not been + verb-ing for a prior ongoing negative."
+  },
+  {
+    "id": "ppc-past-neg-mc-09",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The students ___ (do) practice tests before the final week.",
+    "correct_answer": "had not been doing",
+    "accepted_answers": [
+      "had not been doing",
+      "hadn't been doing"
+    ],
+    "choices": [
+      "had not been doing",
+      "have not been doing",
+      "had not did"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had not been + verb-ing for activities not continuing before then."
+  },
+  {
+    "id": "ppc-past-neg-mc-10",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "My cousin ___ (shop) online before getting a new card.",
+    "correct_answer": "had not been shopping",
+    "accepted_answers": [
+      "had not been shopping",
+      "hadn't been shopping"
+    ],
+    "choices": [
+      "had not been shopping",
+      "was not shopping",
+      "had not shopped"
+    ],
+    "difficulty": "medium",
+    "explanation": "Double p in shopping; use had not been + verb-ing."
+  },
+  {
+    "id": "ppc-past-neg-mc-11",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "We ___ (use) the new laboratory before the term ended.",
+    "correct_answer": "had not been using",
+    "accepted_answers": [
+      "had not been using",
+      "hadn't been using"
+    ],
+    "choices": [
+      "had not been using",
+      "have not been using",
+      "had not used"
+    ],
+    "difficulty": "medium",
+    "explanation": "Drop silent e before adding -ing."
+  },
+  {
+    "id": "ppc-past-neg-mc-12",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "He ___ (answer) his messages for hours before we met.",
+    "correct_answer": "had not been answering",
+    "accepted_answers": [
+      "had not been answering",
+      "hadn't been answering"
+    ],
+    "choices": [
+      "had not been answering",
+      "was not answering",
+      "had not answered"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had not been + verb-ing for prior ongoing non-action."
+  },
+  {
+    "id": "ppc-past-neg-mc-13",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "They ___ (wander) abroad before that summer.",
+    "correct_answer": "had not been wandering",
+    "accepted_answers": [
+      "had not been wandering",
+      "hadn't been wandering"
+    ],
+    "choices": [
+      "had not been wandering",
+      "have not been wandering",
+      "had not wandered"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had not been + verb-ing for prior ongoing non-action."
+  },
+  {
+    "id": "ppc-past-neg-mc-14",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The shop ___ (sell) coats before the cold weather arrived.",
+    "correct_answer": "had not been selling",
+    "accepted_answers": [
+      "had not been selling",
+      "hadn't been selling"
+    ],
+    "choices": [
+      "had not been selling",
+      "has not been selling",
+      "had not sold"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had not been + verb-ing for ongoing non-action before a past event."
+  },
+  {
+    "id": "ppc-past-neg-mc-15",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "I ___ (take) the tram before it began operating.",
+    "correct_answer": "had not been taking",
+    "accepted_answers": [
+      "had not been taking",
+      "hadn't been taking"
+    ],
+    "choices": [
+      "had not been taking",
+      "was not taking",
+      "had not took"
+    ],
+    "difficulty": "medium",
+    "explanation": "Drop silent e before adding -ing."
+  },
+  {
+    "id": "ppc-past-neg-mc-16",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "She ___ (wear) her glasses before her appointment.",
+    "correct_answer": "had not been wearing",
+    "accepted_answers": [
+      "had not been wearing",
+      "hadn't been wearing"
+    ],
+    "choices": [
+      "had not been wearing",
+      "has not been wearing",
+      "had not wore"
+    ],
+    "difficulty": "hard",
+    "explanation": "Use had not been + verb-ing for prior ongoing non-action."
+  },
+  {
+    "id": "ppc-past-neg-mc-17",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "Our team ___ (win) many games before changing its strategy.",
+    "correct_answer": "had not been winning",
+    "accepted_answers": [
+      "had not been winning",
+      "hadn't been winning"
+    ],
+    "choices": [
+      "had not been winning",
+      "were not winning",
+      "had not won"
+    ],
+    "difficulty": "hard",
+    "explanation": "Double n in winning; use had not been + verb-ing."
+  },
+  {
+    "id": "ppc-past-neg-mc-18",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "You ___ (pay) attention before the instructor called your name.",
+    "correct_answer": "had not been paying",
+    "accepted_answers": [
+      "had not been paying",
+      "hadn't been paying"
+    ],
+    "choices": [
+      "had not been paying",
+      "have not been paying",
+      "had not paid"
+    ],
+    "difficulty": "hard",
+    "explanation": "Keep y before -ing in paying."
+  },
+  {
+    "id": "ppc-past-neg-mc-19",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The factory ___ (produce) enough parts before the upgrade.",
+    "correct_answer": "had not been producing",
+    "accepted_answers": [
+      "had not been producing",
+      "hadn't been producing"
+    ],
+    "choices": [
+      "had not been producing",
+      "was not producing",
+      "had not produced"
+    ],
+    "difficulty": "hard",
+    "explanation": "Drop silent e before adding -ing."
+  },
+  {
+    "id": "ppc-past-neg-mc-20",
+    "exercise_id": "ppc-past-neg-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The neighbors ___ (argue) much before moving away.",
+    "correct_answer": "had not been arguing",
+    "accepted_answers": [
+      "had not been arguing",
+      "hadn't been arguing"
+    ],
+    "choices": [
+      "had not been arguing",
+      "have not been arguing",
+      "had not argued"
+    ],
+    "difficulty": "hard",
+    "explanation": "Use had not been + verb-ing for prior ongoing non-action."
+  },
+  {
+    "id": "ppc-past-all-mc-01",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "___ (how long / you / stroll) before the taxi arrived?",
+    "correct_answer": "How long had you been strolling",
+    "accepted_answers": [
+      "How long had you been strolling"
+    ],
+    "choices": [
+      "How long had you been strolling",
+      "How long you had been strolling",
+      "How long have you been strolling"
+    ],
+    "difficulty": "easy",
+    "explanation": "Wh-questions put had before the subject."
+  },
+  {
+    "id": "ppc-past-all-mc-02",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "___ (she / cry) before her friend arrived?",
+    "correct_answer": "Had she been crying",
+    "accepted_answers": [
+      "Had she been crying"
+    ],
+    "choices": [
+      "Had she been crying",
+      "She had been crying",
+      "Has she been crying"
+    ],
+    "difficulty": "easy",
+    "explanation": "Yes/no questions begin with had before the subject."
+  },
+  {
+    "id": "ppc-past-all-mc-03",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The workers ___ (repair) the road before traffic returned.",
+    "correct_answer": "had been repairing",
+    "accepted_answers": [
+      "had been repairing"
+    ],
+    "choices": [
+      "had been repairing",
+      "have been repairing",
+      "had repaired"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use the continuous form for work underway before another past event."
+  },
+  {
+    "id": "ppc-past-all-mc-04",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "___ (what / they / discuss) before the meeting ended?",
+    "correct_answer": "What had they been discussing",
+    "accepted_answers": [
+      "What had they been discussing"
+    ],
+    "choices": [
+      "What had they been discussing",
+      "What they had been discussing",
+      "What have they been discussing"
+    ],
+    "difficulty": "medium",
+    "explanation": "Wh-questions put had between the question word and subject."
+  },
+  {
+    "id": "ppc-past-all-mc-05",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "I ___ (work) there long before the company closed.",
+    "correct_answer": "had not been working",
+    "accepted_answers": [
+      "had not been working",
+      "hadn't been working"
+    ],
+    "choices": [
+      "had not been working",
+      "was not working",
+      "had not worked"
+    ],
+    "difficulty": "medium",
+    "explanation": "Negative form is had not been + verb-ing."
+  },
+  {
+    "id": "ppc-past-all-mc-06",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "___ (they / shiver) long before they stopped to rest?",
+    "correct_answer": "Had they been shivering",
+    "accepted_answers": [
+      "Had they been shivering"
+    ],
+    "choices": [
+      "Had they been shivering",
+      "They had been shivering",
+      "Have they been shivering"
+    ],
+    "difficulty": "easy",
+    "explanation": "Yes/no questions begin with had before the subject."
+  },
+  {
+    "id": "ppc-past-all-mc-07",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "___ (why / the alarm / ring) before you woke up?",
+    "correct_answer": "Why had the alarm been ringing",
+    "accepted_answers": [
+      "Why had the alarm been ringing"
+    ],
+    "choices": [
+      "Why had the alarm been ringing",
+      "Why the alarm had been ringing",
+      "Why has the alarm been ringing"
+    ],
+    "difficulty": "medium",
+    "explanation": "Wh-questions put had before the subject."
+  },
+  {
+    "id": "ppc-past-all-mc-08",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "He ___ (look) for his passport before he found it.",
+    "correct_answer": "had been looking",
+    "accepted_answers": [
+      "had been looking"
+    ],
+    "choices": [
+      "had been looking",
+      "has been looking",
+      "had looked"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had been + verb-ing for an ongoing search before discovery."
+  },
+  {
+    "id": "ppc-past-all-mc-09",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The musicians ___ (rehearse) before the audience entered.",
+    "correct_answer": "had been rehearsing",
+    "accepted_answers": [
+      "had been rehearsing"
+    ],
+    "choices": [
+      "had been rehearsing",
+      "have been rehearsing",
+      "had rehearsed"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use the continuous form for rehearsal continuing before arrival."
+  },
+  {
+    "id": "ppc-past-all-mc-10",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "___ (the baby / whisper) long before the noise started?",
+    "correct_answer": "Had the baby been whispering",
+    "accepted_answers": [
+      "Had the baby been whispering"
+    ],
+    "choices": [
+      "Had the baby been whispering",
+      "The baby had been whispering",
+      "Has the baby been whispering"
+    ],
+    "difficulty": "easy",
+    "explanation": "Yes/no questions begin with had before the subject."
+  },
+  {
+    "id": "ppc-past-all-mc-11",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "___ (where / Omar / sketch) before he transferred?",
+    "correct_answer": "Where had Omar been sketching",
+    "accepted_answers": [
+      "Where had Omar been sketching"
+    ],
+    "choices": [
+      "Where had Omar been sketching",
+      "Where Omar had been sketching",
+      "Where has Omar been sketching"
+    ],
+    "difficulty": "medium",
+    "explanation": "Wh-questions put had before the subject."
+  },
+  {
+    "id": "ppc-past-all-mc-12",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "We ___ (pack) for hours before the taxi arrived.",
+    "correct_answer": "had been packing",
+    "accepted_answers": [
+      "had been packing"
+    ],
+    "choices": [
+      "had been packing",
+      "were packing",
+      "had packed"
+    ],
+    "difficulty": "medium",
+    "explanation": "Use had been + verb-ing for duration before a past event."
+  },
+  {
+    "id": "ppc-past-all-mc-13",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The children ___ (shout) before the teacher entered.",
+    "correct_answer": "had not been shouting",
+    "accepted_answers": [
+      "had not been shouting",
+      "hadn't been shouting"
+    ],
+    "choices": [
+      "had not been shouting",
+      "were not shouting",
+      "had not shouted"
+    ],
+    "difficulty": "medium",
+    "explanation": "Negative form uses had not been + verb-ing."
+  },
+  {
+    "id": "ppc-past-all-mc-14",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "___ (you / carry) the boxes before the truck arrived?",
+    "correct_answer": "Had you been carrying",
+    "accepted_answers": [
+      "Had you been carrying"
+    ],
+    "choices": [
+      "Had you been carrying",
+      "You had been carrying",
+      "Have you been carrying"
+    ],
+    "difficulty": "medium",
+    "explanation": "Yes/no questions begin with had before the subject."
+  },
+  {
+    "id": "ppc-past-all-mc-15",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The crowd ___ (cheer) before the match was paused.",
+    "correct_answer": "had been cheering",
+    "accepted_answers": [
+      "had been cheering"
+    ],
+    "choices": [
+      "had been cheering",
+      "has been cheering",
+      "had cheered"
+    ],
+    "difficulty": "hard",
+    "explanation": "Use the continuous form for an activity underway before interruption."
+  },
+  {
+    "id": "ppc-past-all-mc-16",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "___ (how long / the team / sprint) before kickoff?",
+    "correct_answer": "How long had the team been sprinting",
+    "accepted_answers": [
+      "How long had the team been sprinting"
+    ],
+    "choices": [
+      "How long had the team been sprinting",
+      "How long the team had been sprinting",
+      "How long has the team been sprinting"
+    ],
+    "difficulty": "hard",
+    "explanation": "Use How long + had + subject + been + verb-ing."
+  },
+  {
+    "id": "ppc-past-all-mc-17",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "Maya ___ (collect) stamps for years before she stopped.",
+    "correct_answer": "had been collecting",
+    "accepted_answers": [
+      "had been collecting"
+    ],
+    "choices": [
+      "had been collecting",
+      "has been collecting",
+      "had collected"
+    ],
+    "difficulty": "hard",
+    "explanation": "Use had been + verb-ing to emphasize the activity's duration."
+  },
+  {
+    "id": "ppc-past-all-mc-18",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The guests ___ (dance) before the music stopped.",
+    "correct_answer": "had not been dancing",
+    "accepted_answers": [
+      "had not been dancing",
+      "hadn't been dancing"
+    ],
+    "choices": [
+      "had not been dancing",
+      "were not dancing",
+      "had not danced"
+    ],
+    "difficulty": "hard",
+    "explanation": "Negative Past Perfect Continuous uses had not been + verb-ing."
+  },
+  {
+    "id": "ppc-past-all-mc-19",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "___ (what / the mechanic / inspect) before finding the leak?",
+    "correct_answer": "What had the mechanic been inspecting",
+    "accepted_answers": [
+      "What had the mechanic been inspecting"
+    ],
+    "choices": [
+      "What had the mechanic been inspecting",
+      "What the mechanic had been inspecting",
+      "What has the mechanic been inspecting"
+    ],
+    "difficulty": "hard",
+    "explanation": "Wh-questions put had before the subject."
+  },
+  {
+    "id": "ppc-past-all-mc-20",
+    "exercise_id": "ppc-past-all-mc",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "multiple_choice",
+    "prompt": "The gardeners ___ (trim) the hedges before the guests arrived.",
+    "correct_answer": "had been trimming",
+    "accepted_answers": [
+      "had been trimming"
+    ],
+    "choices": [
+      "had been trimming",
+      "have been trimming",
+      "had trimmed"
+    ],
+    "difficulty": "hard",
+    "explanation": "Use had been + verb-ing for ongoing work before arrival."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-01",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "She ___ (finish) her report before the meeting began.",
+    "correct_answer": "had finished",
+    "accepted_answers": [
+      "had finished"
+    ],
+    "choices": null,
+    "difficulty": "easy",
+    "explanation": "Use Past Perfect for a completed action before another past event."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-02",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "They ___ (sweep) for two hours when the rain started.",
+    "correct_answer": "had been sweeping",
+    "accepted_answers": [
+      "had been sweeping"
+    ],
+    "choices": null,
+    "difficulty": "easy",
+    "explanation": "Use Past Perfect Continuous to emphasize duration before interruption."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-03",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "The phone ___ (sing) while I was making dinner.",
+    "correct_answer": "sang",
+    "accepted_answers": [
+      "sang"
+    ],
+    "choices": null,
+    "difficulty": "easy",
+    "explanation": "Use Past Simple for a short completed event."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-04",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "He ___ (search) for his keys all morning before finding them.",
+    "correct_answer": "had been searching",
+    "accepted_answers": [
+      "had been searching"
+    ],
+    "choices": null,
+    "difficulty": "medium",
+    "explanation": "Use Past Perfect Continuous for an ongoing search before discovery."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-05",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "We ___ (visit) that museum three times before 2020.",
+    "correct_answer": "had visited",
+    "accepted_answers": [
+      "had visited"
+    ],
+    "choices": null,
+    "difficulty": "easy",
+    "explanation": "Use Past Perfect for completed visits before a past date."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-06",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "The chef ___ (chop) vegetables for an hour before dinner.",
+    "correct_answer": "had been chopping",
+    "accepted_answers": [
+      "had been chopping"
+    ],
+    "choices": null,
+    "difficulty": "medium",
+    "explanation": "Use Past Perfect Continuous for duration leading up to dinner."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-07",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "The chef ___ (scatter) ten onions before the guests arrived.",
+    "correct_answer": "had scattered",
+    "accepted_answers": [
+      "had scattered"
+    ],
+    "choices": null,
+    "difficulty": "medium",
+    "explanation": "Use Past Perfect for a completed quantity before arrival."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-08",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "I ___ (know) the answer before the teacher explained it.",
+    "correct_answer": "had known",
+    "accepted_answers": [
+      "had known"
+    ],
+    "choices": null,
+    "difficulty": "medium",
+    "explanation": "Stative know takes Past Perfect, not a continuous form."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-09",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "The glass ___ (break) when it fell from the shelf.",
+    "correct_answer": "broke",
+    "accepted_answers": [
+      "broke"
+    ],
+    "choices": null,
+    "difficulty": "easy",
+    "explanation": "Use Past Simple for a completed event in a past sequence."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-10",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "We ___ (drift) outside for forty minutes before the doors opened.",
+    "correct_answer": "had been drifting",
+    "accepted_answers": [
+      "had been drifting"
+    ],
+    "choices": null,
+    "difficulty": "medium",
+    "explanation": "Use Past Perfect Continuous to emphasize the waiting duration."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-11",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "They ___ (own) the farm for years before selling it.",
+    "correct_answer": "had owned",
+    "accepted_answers": [
+      "had owned"
+    ],
+    "choices": null,
+    "difficulty": "medium",
+    "explanation": "Stative own takes Past Perfect, not a continuous form."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-12",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "Mariam ___ (leave) before the guests reached her house.",
+    "correct_answer": "had left",
+    "accepted_answers": [
+      "had left"
+    ],
+    "choices": null,
+    "difficulty": "medium",
+    "explanation": "Use Past Perfect for an earlier completed action."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-13",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "The children ___ (feed) the ducks before the pond froze.",
+    "correct_answer": "had fed",
+    "accepted_answers": [
+      "had fed"
+    ],
+    "choices": null,
+    "difficulty": "medium",
+    "explanation": "Use Past Perfect for a completed action before another past event."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-14",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "She ___ (believe) the story before she learned the truth.",
+    "correct_answer": "had believed",
+    "accepted_answers": [
+      "had believed"
+    ],
+    "choices": null,
+    "difficulty": "medium",
+    "explanation": "Stative believe takes Past Perfect, not a continuous form."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-15",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "The mechanic ___ (hammer) the engine for hours before it worked.",
+    "correct_answer": "had been hammering",
+    "accepted_answers": [
+      "had been hammering"
+    ],
+    "choices": null,
+    "difficulty": "hard",
+    "explanation": "Use Past Perfect Continuous for effort continuing before a result."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-16",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "The bus ___ (arrive) five minutes late yesterday.",
+    "correct_answer": "arrived",
+    "accepted_answers": [
+      "arrived"
+    ],
+    "choices": null,
+    "difficulty": "easy",
+    "explanation": "Use Past Simple for a completed event at a stated past time."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-17",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "The students ___ (prepare) for weeks before opening night.",
+    "correct_answer": "had been preparing",
+    "accepted_answers": [
+      "had been preparing"
+    ],
+    "choices": null,
+    "difficulty": "hard",
+    "explanation": "Use Past Perfect Continuous to emphasize preparation duration."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-18",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "He ___ (want) a bicycle before his birthday.",
+    "correct_answer": "had wanted",
+    "accepted_answers": [
+      "had wanted"
+    ],
+    "choices": null,
+    "difficulty": "medium",
+    "explanation": "Stative want takes Past Perfect, not a continuous form."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-19",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "The baker ___ (fold) all the bread before noon.",
+    "correct_answer": "had folded",
+    "accepted_answers": [
+      "had folded"
+    ],
+    "choices": null,
+    "difficulty": "medium",
+    "explanation": "Use Past Perfect for a completed action before a past time."
+  },
+  {
+    "id": "mix-3-perfect-past-fi-20",
+    "exercise_id": "mix-3-perfect-past-fi",
+    "topic_slug": "past-perfect-continuous",
+    "question_type": "fill_in",
+    "prompt": "I ___ (like) that song before I heard the full album.",
+    "correct_answer": "had liked",
+    "accepted_answers": [
+      "had liked"
+    ],
+    "choices": null,
+    "difficulty": "hard",
+    "explanation": "Stative like takes Past Perfect, not a continuous form."
+  }
+]
