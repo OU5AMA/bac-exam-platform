@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
 import { randomLoadingMessage } from '../shared/loading-messages';
 import { DailyChallenge, DailyChallengeService } from './daily-challenge.service';
@@ -6,6 +7,7 @@ import { DailyChallenge, DailyChallengeService } from './daily-challenge.service
 @Component({
   selector: 'app-daily-challenge',
   standalone: true,
+  imports: [RouterLink],
   template: `
     <article aria-labelledby="daily-challenge-title" class="relative mb-8 overflow-hidden rounded-2xl border border-[#F5C56D] bg-gradient-to-br from-[#FFF7E5] via-white to-[#E8F2F0] p-5 shadow-[0_8px_32px_rgba(245,166,35,0.15)] sm:p-7">
       <div class="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-[#F5A623]/15 blur-2xl" aria-hidden="true"></div>
@@ -69,6 +71,11 @@ import { DailyChallenge, DailyChallengeService } from './daily-challenge.service
               </button>
               @if (!allAnswered() && secondsLeft() > 0) { <p class="text-sm text-[#667575]" role="status">Choose one answer for each question.</p> }
             </div>
+          }
+        }
+        @if (challenge(); as daily) {
+          @if (!daily.startedAt || daily.completedAt) {
+            <a [routerLink]="['/2-bac/unit/1/vocabulary/exercises/matching']" [queryParams]="{ returnTo: 'dashboard' }" class="mt-4 inline-flex min-h-10 items-center rounded-lg border border-[#0A6B6B] bg-white/90 px-4 text-sm font-bold text-[#075B5B] hover:bg-[#E8F2F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Try a vocabulary match <span class="ml-2" aria-hidden="true">→</span></a>
           }
         }
         @if (loading() && challenge()) { <p class="mt-3 text-sm font-semibold text-[#667575]" role="status">{{ loadingMessage() }}</p> }

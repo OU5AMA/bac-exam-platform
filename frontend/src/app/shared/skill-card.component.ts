@@ -18,7 +18,7 @@ import { RouterLink } from '@angular/router';
         @if (subtitle()) { <p [class]="featured() ? 'mt-1 text-base font-semibold text-white' : 'mt-1 text-sm font-semibold text-[#5B3FA3]'">{{ subtitle() }}</p> }
         <p [class]="featured() ? 'mt-2 flex-1 text-sm leading-6 text-white' : 'mt-2 flex-1 text-sm leading-6 text-[#4B5B5B]'">{{ description() }}</p>
       </a>
-      <a [routerLink]="practiceUrl()" class="mx-6 mb-6 inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-lg bg-[#0A6B6B] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">Practice <span aria-hidden="true">→</span></a>
+      <a [routerLink]="practiceUrl()" [queryParams]="practiceQueryParams()" class="mx-6 mb-6 inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-lg bg-[#0A6B6B] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">Practice <span aria-hidden="true">→</span></a>
     </article>
   `,
 })
@@ -28,6 +28,7 @@ export class SkillCardComponent {
   readonly description = input.required<string>();
   readonly lessonUrl = input.required<string[]>();
   readonly practiceUrl = input.required<string[]>();
+  readonly practiceQueryParams = input<Record<string, string>>({});
   readonly subtitle = input<string>();
   readonly available = input(true);
   readonly featured = input(false);
