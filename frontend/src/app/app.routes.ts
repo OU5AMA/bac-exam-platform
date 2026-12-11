@@ -31,6 +31,11 @@ export const routes: Routes = [
     title: 'Vocabulary · Unit 1 · 9issemi',
   },
   {
+    path: '2-bac/unit/:unitId/vocabulary/exercises/matching',
+    loadComponent: () => import('./pages/2bac/vocabulary-matching.component').then((m) => m.VocabularyMatchingComponent),
+    title: 'Vocabulary Matching · 9issemi',
+  },
+  {
     path: '2-bac/unit/:unitId/vocabulary/exercises',
     loadComponent: () => import('./pages/2bac/unit-placeholder.component').then((m) => m.UnitPlaceholderComponent),
     data: { title: 'Vocabulary Practice', description: 'Vocabulary practice is coming soon. Unit 1 crosswords are ready to explore.' },

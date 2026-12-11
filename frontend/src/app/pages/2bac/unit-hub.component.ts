@@ -85,7 +85,7 @@ export class UnitHubComponent {
   }
 
   protected practicePath(unitId: number, skill: UnitSkill): string[] {
-    if (skill === 'vocabulary') return ['/2-bac', 'unit', String(unitId), 'vocabulary', 'exercises', 'crosswords'];
+    if (skill === 'vocabulary') return ['/2-bac', 'unit', String(unitId), 'vocabulary', 'exercises', 'matching'];
     if (skill === 'grammar' && unitId === 1) return ['/2-bac/unit/1/grammar/exercises'];
     if (skill === 'reading') return ['/2-bac', 'unit', String(unitId), 'reading'];
     return exercisesPath(unitId, skill);
@@ -93,7 +93,7 @@ export class UnitHubComponent {
 
   protected cards(): UnitCard[] {
     return [
-      { title: 'Vocabulary', skill: 'vocabulary', icon: 'Aa', description: 'Build unit vocabulary with interactive crosswords.', available: true },
+      { title: 'Vocabulary', skill: 'vocabulary', icon: 'Aa', description: 'Match English words with their Arabic translations and build unit vocabulary.', available: true },
       { title: 'Grammar', skill: 'grammar', icon: '✎', description: 'Review grammar rules and practice using them in context.', available: true },
       { title: 'Reading', skill: 'reading', icon: '▤', description: 'Practice reading comprehension and analyzing texts.', available: true },
       { title: 'Function', skill: 'function', icon: '✦', description: 'Learn clear opinion starters and build a convincing argument.', subtitle: UNIT_DATA[Number(this.unitId())]?.function ?? 'Expressing Opinion', available: true },
