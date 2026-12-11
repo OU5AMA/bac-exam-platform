@@ -69,7 +69,7 @@ interface GrammarExercise {
                       </div>
                       @if (checked()) {
                         <p class="mt-3 rounded-lg p-3 text-sm font-semibold" role="status" [class.bg-[#E8F3EC]]="answers()[item.question.id] === item.question.answer" [class.text-[#176346]]="answers()[item.question.id] === item.question.answer" [class.bg-[#FFF4DC]]="answers()[item.question.id] !== item.question.answer" [class.text-[#805300]]="answers()[item.question.id] !== item.question.answer">
-                          {{ answers()[item.question.id] === item.question.answer ? 'Correct.' : 'Not quite.' }} {{ item.question.explanation }}
+                          {{ answers()[item.question.id] === item.question.answer ? 'Correct.' : answers()[item.question.id] ? 'Not quite.' : 'Not answered.' }} {{ item.question.explanation }}
                         </p>
                       }
                     </fieldset>
@@ -80,8 +80,7 @@ interface GrammarExercise {
           </div>
 
           @if (!checked()) {
-            <button type="button" (click)="checkAnswers()" [disabled]="!complete()" class="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#0A6B6B] px-5 text-sm font-bold text-white hover:bg-[#084F4F] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Check Answers</button>
-            @if (!complete()) { <p class="mt-2 text-sm text-[#667575]" role="status">Answer every question to check your work.</p> }
+            <button type="button" (click)="checkAnswers()" class="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#0A6B6B] px-5 text-sm font-bold text-white hover:bg-[#084F4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Submit Answers</button>
           } @else {
             <p class="mt-5 rounded-xl border border-[#B8D7D0] bg-[#E8F2F0] p-4 text-base font-semibold text-[#084F4F]" role="status" aria-live="polite">{{ resultMessage() }}</p>
             <div class="mt-5 flex flex-wrap items-center gap-3 rounded-xl bg-[#F4F7F5] p-4">
@@ -219,7 +218,6 @@ export class GrammarExercisesComponent {
   protected readonly answers = signal<Record<string, string>>({});
   protected readonly checked = signal(false);
   protected readonly resultMessage = signal('');
-  protected readonly complete = computed(() => this.activeExercise().questions.every((question) => Boolean(this.answers()[question.id])));
   protected readonly score = computed(() => this.activeExercise().questions.filter((question) => this.answers()[question.id] === question.answer).length);
 
   protected selectExercise(event: Event): void {
@@ -235,7 +233,7 @@ export class GrammarExercisesComponent {
   }
 
   protected checkAnswers(): void {
-    if (!this.complete() || this.checked()) return;
+    if (this.checked()) return;
     const percentage = (this.score() / this.activeExercise().questions.length) * 100;
     this.resultMessage.set(percentage === 100 ? 'Wow! You are a true champion. Perfect score! 🏆' : percentage >= 70 ? "Great job! You're getting really good at this. Keep it up! 💪" : percentage >= 40 ? "Not bad! A quick review of the lesson and you'll ace it next time. 📚" : "Don't worry, even Shakespeare made mistakes. Try again! ✍️");
     if (percentage >= 70) confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#0A6B6B', '#F5A623', '#1565C0'] });
