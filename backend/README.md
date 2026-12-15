@@ -16,6 +16,12 @@ The dev profile expects PostgreSQL at `jdbc:postgresql://localhost:5432/examplat
 
 For production, set `DB_URL`, `DB_USER`, `DB_PASSWORD`, and `JWT_SECRET`; there is no default for these in [`application-prod.yaml`](src/main/resources/application-prod.yaml). The production YAML does not define the Google client registration or OpenRouter properties that appear in dev, so those integrations need configuration before they can be used there. See the property-name caveat under [Known gaps](#10-known-gaps--placeholders).
 
+### Deploying the database on Neon
+
+Create a Neon PostgreSQL project and use its connection details as deployment secrets. Set `SPRING_PROFILES_ACTIVE=prod`, `DB_USER`, `DB_PASSWORD`, and `JWT_SECRET` in the backend service environment. Set `DB_URL` to the Neon host and database in JDBC form, for example `jdbc:postgresql://<host>/<database>?sslmode=require`; copy the host, database, role, and password from Neon rather than committing them to this repository. If Neon supplies a pooled endpoint, it can be used for the application connection as well.
+
+On the first application startup, Spring Boot runs all Flyway migrations in `src/main/resources/db/migration` and Hibernate validates the resulting schema. This expects a new, empty database/schema: `baseline-on-migrate` is disabled, so an existing non-empty schema without Flyway history will stop startup rather than be adopted automatically. Keep the Neon credentials in the hosting provider's secret/environment settings, not in chat, source control, or a checked-in `.env` file. After deployment, check the service logs for Flyway's completed migration and the health endpoint for database connectivity.
+
 The repository also has `application-local-h2.yaml`, but it does not disable the common Flyway configuration. Its compatibility with the PostgreSQL-specific migration SQL is therefore **needs confirmation**. Automated tests use the separate test configuration described under [Testing](#9-testing).
 
 ## 3. Configuration
