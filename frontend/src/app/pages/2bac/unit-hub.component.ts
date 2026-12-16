@@ -77,6 +77,7 @@ export class UnitHubComponent {
     if (skill === 'grammar' || skill === 'function') {
       if (unitId === 1) return ['/2-bac', 'unit', String(unitId), skill];
       if (skill === 'grammar' && unitId === 2) return ['/2-bac', 'unit', '2', 'grammar'];
+      if (skill === 'grammar' && (unitId === 3 || unitId === 4)) return ['/2-bac', 'unit', String(unitId), 'grammar'];
       return lessonPath(unitId, skill);
     }
     if (skill === 'reading') return ['/2-bac', 'unit', String(unitId), 'reading'];
@@ -87,6 +88,7 @@ export class UnitHubComponent {
   protected practicePath(unitId: number, skill: UnitSkill): string[] {
     if (skill === 'vocabulary') return ['/2-bac', 'unit', String(unitId), 'vocabulary', 'exercises'];
     if (skill === 'grammar' && unitId === 1) return ['/2-bac/unit/1/grammar/exercises'];
+    if (skill === 'grammar' && (unitId === 3 || unitId === 4)) return ['/2-bac', 'unit', String(unitId), 'grammar', 'exercises'];
     if (skill === 'reading') return ['/2-bac', 'unit', String(unitId), 'reading'];
     return exercisesPath(unitId, skill);
   }

@@ -66,6 +66,18 @@ export const routes: Routes = [
     title: 'Grammar Exercises · Unit 2 · 9issemi',
   },
   {
+    path: '2-bac/unit/:unitId/grammar',
+    data: { grammarPage: 'lesson' },
+    loadComponent: () => import('./pages/2bac/perfect-grammar.component').then((m) => m.PerfectGrammarLessonComponent),
+    title: 'Perfect Tenses · 9issemi',
+  },
+  {
+    path: '2-bac/unit/:unitId/grammar/exercises',
+    data: { grammarPage: 'exercises' },
+    loadComponent: () => import('./pages/2bac/perfect-grammar.component').then((m) => m.PerfectGrammarExercisesComponent),
+    title: 'Perfect Tense Practice · 9issemi',
+  },
+  {
     path: '2-bac/unit/:unitId/writing/lesson/short-story',
     loadComponent: () => import('./pages/2bac/writing-short-story.component').then((m) => m.WritingShortStoryComponent),
     title: 'Short Story Writing · 9issemi',
