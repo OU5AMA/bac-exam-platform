@@ -72,8 +72,7 @@ export const routes: Routes = [
   },
   {
     path: '2-bac/unit/5/grammar/exercises',
-    data: { startCard: 8 },
-    loadComponent: () => import('./pages/2bac/unit-5/grammar-lesson.component').then((m) => m.Unit5GrammarLessonComponent),
+    loadComponent: () => import('./pages/2bac/unit-5/grammar-exercises.component').then((m) => m.Unit5GrammarExercisesComponent),
     title: 'Grammar Practice · Unit 5 · 9issemi',
   },
   {
