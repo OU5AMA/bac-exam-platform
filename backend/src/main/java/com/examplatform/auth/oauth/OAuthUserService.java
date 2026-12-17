@@ -4,6 +4,7 @@ import com.examplatform.user.User;
 import com.examplatform.user.UserRepository;
 import com.examplatform.user.AccountStatus;
 import com.examplatform.user.UserRole;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,17 +15,32 @@ public class OAuthUserService {
 
     private static final String GOOGLE_PROVIDER = "GOOGLE";
     private static final int USERNAME_MAX_LENGTH = 30;
+    private final String adminEmail;
 
     private final UserRepository userRepository;
 
-    public OAuthUserService(UserRepository userRepository) {
+    public OAuthUserService(UserRepository userRepository,
+                            @Value("${app.admin-email:ousamalasri@gmail.com}") String adminEmail) {
         this.userRepository = userRepository;
+        this.adminEmail = adminEmail;
     }
 
     @Transactional
-    public User findOrCreateFromGoogle(String email, String name, String googleSubject) {
-        return userRepository.findByOauthProviderAndOauthSubject(GOOGLE_PROVIDER, googleSubject)
+    public User findOrCreateFromGoogle(String email, String name, String googleSubject, boolean emailVerified) {
+        User user = userRepository.findByOauthProviderAndOauthSubject(GOOGLE_PROVIDER, googleSubject)
                 .orElseGet(() -> findOrLinkByEmail(email, name, googleSubject));
+        if (emailVerified && isConfiguredAdmin(email)) {
+            user.setRole(UserRole.ADMIN);
+            user.setAccountStatus(AccountStatus.ACTIVE);
+            user.setEnabled(true);
+            return userRepository.save(user);
+        }
+        return user;
+    }
+
+    private boolean isConfiguredAdmin(String email) {
+        return email != null && adminEmail != null
+                && email.trim().equalsIgnoreCase(adminEmail.trim());
     }
 
     private User findOrLinkByEmail(String email, String name, String googleSubject) {

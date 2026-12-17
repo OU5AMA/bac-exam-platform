@@ -30,6 +30,9 @@ public class ClassMember {
     @Column(name = "joined_at", nullable = false, updatable = false)
     private Instant joinedAt;
 
+    @Column(name = "is_leader", nullable = false)
+    private boolean leader;
+
     public ClassMember(SchoolClass schoolClass, User user) {
         this.id = new ClassMemberId(schoolClass.getId(), user.getId());
         this.schoolClass = schoolClass;

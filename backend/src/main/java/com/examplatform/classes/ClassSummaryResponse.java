@@ -1,5 +1,7 @@
 package com.examplatform.classes;
 
+import java.util.List;
+
 public record ClassSummaryResponse(
         Long id,
         String name,
@@ -7,5 +9,8 @@ public record ClassSummaryResponse(
         int memberCount,
         int maxMembers,
         long totalPoints,
-        int rank
+        int rank,
+        boolean currentUserLeader,
+        boolean currentUserStudent,
+        List<ClassMemberSummary> members
 ) {}
