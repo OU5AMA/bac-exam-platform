@@ -1,0 +1,90 @@
+import { DatePipe } from '@angular/common';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { finalize } from 'rxjs';
+
+import { ClassApiService, ClassChatMessage } from './class-api.service';
+
+@Component({
+  selector: 'app-class-chat',
+  standalone: true,
+  imports: [DatePipe, FormsModule],
+  template: `
+    <section aria-labelledby="class-chat-heading" class="rounded-2xl border border-[#E1E7E3] bg-white p-5 shadow-sm sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="class-chat-heading" class="font-display text-lg font-extrabold text-[#0B3B3B]">Class chat</h2>
+          <p class="mt-1 text-xs text-[#667575]">Members can read and send messages here. New messages refresh automatically.</p>
+        </div>
+        <button type="button" (click)="loadChat()" [disabled]="chatLoading()" class="min-h-10 rounded-lg px-3 text-sm font-semibold text-[#075B5B] hover:bg-[#E8F2F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:opacity-50">Refresh</button>
+      </div>
+      <div class="mt-4 max-h-[28rem] min-h-48 overflow-y-auto rounded-xl border border-[#E5E7E5] bg-[#FAFCFB] p-3" role="log" aria-label="Class chat messages" aria-live="polite" aria-relevant="additions text">
+        @if (chatLoading() && !chatMessages().length) {
+          <p class="py-12 text-center text-sm text-[#667575]" role="status">Loading chat…</p>
+        } @else if (chatError() && !chatMessages().length) {
+          <div class="py-8 text-center"><p class="text-sm font-semibold text-[#7A1810]" role="alert">{{ chatError() }}</p><button type="button" (click)="loadChat()" class="mt-3 min-h-10 rounded-lg px-3 text-sm font-bold text-[#075B5B] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Try again</button></div>
+        } @else if (!chatMessages().length) {
+          <p class="py-12 text-center text-sm text-[#667575]">No messages yet. Start the conversation.</p>
+        } @else {
+          <ol class="space-y-3">
+            @for (message of chatMessages(); track message.id) {
+              <li class="rounded-lg bg-white p-3 shadow-sm">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <span class="text-xs font-extrabold text-[#0A6B6B]">{{ message.senderName }}</span>
+                  <time class="text-xs text-[#667575]" [attr.datetime]="message.createdAt">{{ message.createdAt | date:'short' }}</time>
+                </div>
+                <p class="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-[#173E3D]">{{ message.content }}</p>
+              </li>
+            }
+          </ol>
+        }
+      </div>
+      @if (chatError() && chatMessages().length) { <p class="mt-2 text-sm font-semibold text-[#A61B1B]" role="status">{{ chatError() }}</p> }
+      <form class="mt-3 flex flex-col gap-2 sm:flex-row" (ngSubmit)="sendMessage()">
+        <label class="sr-only" for="class-chat-message">Write a class chat message</label>
+        <textarea id="class-chat-message" name="chatMessage" [(ngModel)]="chatDraft" maxlength="500" rows="2" required placeholder="Write a message…" class="min-h-11 min-w-0 flex-1 resize-y rounded-lg border border-[#C9D1CF] bg-white px-3 py-2 text-sm text-[#173E3D] placeholder:text-[#667575] focus:border-[#0A6B6B] focus:outline-none focus:ring-4 focus:ring-[#0A6B6B]/15"></textarea>
+        <button type="submit" [disabled]="sendingMessage() || !chatDraft.trim()" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#0A6B6B] px-5 text-sm font-bold text-white hover:bg-[#075B5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-wait disabled:opacity-50">{{ sendingMessage() ? 'Sending…' : 'Send' }}</button>
+      </form>
+      <p class="mt-1 text-right text-xs text-[#667575]">{{ chatDraft.length }}/500</p>
+    </section>
+  `,
+})
+export class ClassChatComponent implements OnInit, OnDestroy {
+  private readonly api = inject(ClassApiService);
+  protected readonly chatMessages = signal<ClassChatMessage[]>([]);
+  protected readonly chatLoading = signal(false);
+  protected readonly sendingMessage = signal(false);
+  protected readonly chatError = signal('');
+  protected chatDraft = '';
+  private chatPoll?: ReturnType<typeof setInterval>;
+
+  ngOnInit(): void {
+    this.loadChat();
+    this.chatPoll = setInterval(() => this.loadChat(false), 7000);
+  }
+
+  ngOnDestroy(): void { if (this.chatPoll) clearInterval(this.chatPoll); }
+
+  protected loadChat(showLoading = true): void {
+    if (showLoading) this.chatLoading.set(true);
+    this.chatError.set('');
+    this.api.chat().pipe(finalize(() => this.chatLoading.set(false))).subscribe({
+      next: (response) => this.chatMessages.set(response.messages),
+      error: () => this.chatError.set('Chat could not be loaded. Check your connection and retry.'),
+    });
+  }
+
+  protected sendMessage(): void {
+    const content = this.chatDraft.trim();
+    if (!content || this.sendingMessage()) return;
+    this.sendingMessage.set(true);
+    this.chatError.set('');
+    this.api.sendChatMessage(content).pipe(finalize(() => this.sendingMessage.set(false))).subscribe({
+      next: (message) => {
+        this.chatMessages.update((messages) => [...messages, message].slice(-100));
+        this.chatDraft = '';
+      },
+      error: (err: { error?: { message?: string } }) => this.chatError.set(err.error?.message ?? 'Your message could not be sent. Please try again.'),
+    });
+  }
+}

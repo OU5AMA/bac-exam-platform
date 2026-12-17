@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { authGuard } from './auth/auth.guard';
+import { adminGuard } from './auth/admin.guard';
 import { ShellComponent } from './shell/shell.component';
 
 export const routes: Routes = [
@@ -325,6 +326,12 @@ export const routes: Routes = [
         path: 'leaderboard',
         title: 'Class Leaderboard · 9issemi',
         loadComponent: () => import('./pages/leaderboard/leaderboard.component').then((m) => m.LeaderboardComponent),
+      },
+      {
+        path: 'admin',
+        canActivate: [adminGuard],
+        title: 'Teacher Requests · Admin · 9issemi',
+        loadComponent: () => import('./admin/admin-page.component').then((m) => m.AdminPageComponent),
       },
       // future feature routes go here
     ],

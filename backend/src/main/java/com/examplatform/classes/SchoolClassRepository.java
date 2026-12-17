@@ -11,5 +11,8 @@ public interface SchoolClassRepository extends JpaRepository<SchoolClass, Long> 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select schoolClass from SchoolClass schoolClass where upper(schoolClass.joinCode) = upper(:joinCode)")
     Optional<SchoolClass> findByJoinCodeForUpdate(@Param("joinCode") String joinCode);
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select schoolClass from SchoolClass schoolClass where schoolClass.id = :id")
+    Optional<SchoolClass> findByIdForUpdate(@Param("id") Long id);
     boolean existsByJoinCode(String joinCode);
 }

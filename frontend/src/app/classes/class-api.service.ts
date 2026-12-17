@@ -11,6 +11,24 @@ export interface ClassSummary {
   maxMembers: number;
   totalPoints: number;
   rank: number;
+  currentUserLeader: boolean;
+  currentUserStudent: boolean;
+  members: ClassMemberSummary[];
+}
+
+export interface ClassMemberSummary {
+  userId: number;
+  username: string;
+  displayName: string | null;
+  student: boolean;
+  leader: boolean;
+}
+
+export interface ClassChatMessage {
+  id: number;
+  senderName: string;
+  content: string;
+  createdAt: string;
 }
 
 export interface ClassLeaderboardEntry {
@@ -22,9 +40,29 @@ export interface ClassLeaderboardEntry {
   currentClass: boolean;
 }
 
+export interface ClassMemberLeaderboardEntry {
+  rank: number;
+  userId: number;
+  name: string;
+  totalPoints: number;
+  currentUser: boolean;
+  leader: boolean;
+}
+
+export interface LeaderBadgeRequest {
+  id: number;
+  userId: number;
+  name: string;
+  createdAt: string;
+}
+
 export interface LeaderboardResponse {
   topClasses: ClassLeaderboardEntry[];
   myClass: ClassLeaderboardEntry | null;
+  classMembers: ClassMemberLeaderboardEntry[];
+  currentUserLeader: boolean;
+  currentUserHasPendingLeaderRequest: boolean;
+  pendingLeaderRequests: LeaderBadgeRequest[];
 }
 
 @Injectable({ providedIn: 'root' })
@@ -47,6 +85,30 @@ export class ClassApiService {
 
   join(joinCode: string): Observable<ClassSummary> {
     return this.post<ClassSummary>('/join', { joinCode });
+  }
+
+  assignLeader(userId: number): Observable<void> {
+    return this.post<void>('/leader', { userId });
+  }
+
+  requestLeaderBadge(): Observable<void> {
+    return this.post<void>('/leader/request', {});
+  }
+
+  reviewLeaderBadgeRequest(requestId: number, approve: boolean): Observable<void> {
+    return this.post<void>(`/leader/requests/${requestId}/${approve ? 'approve' : 'decline'}`, {});
+  }
+
+  leave(): Observable<void> {
+    return this.post<void>('/leave', {});
+  }
+
+  chat(): Observable<{ messages: ClassChatMessage[] }> {
+    return this.http.get<{ messages: ClassChatMessage[] }>(`${this.base}/chat`);
+  }
+
+  sendChatMessage(content: string): Observable<ClassChatMessage> {
+    return this.post<ClassChatMessage>('/chat', { content });
   }
 
   private post<T>(path: string, body: unknown): Observable<T> {

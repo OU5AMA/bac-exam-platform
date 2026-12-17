@@ -6,6 +6,8 @@ import com.examplatform.user.AccountStatus;
 import com.examplatform.user.User;
 import com.examplatform.user.UserRepository;
 import com.examplatform.user.UserRole;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,6 +48,9 @@ public class AdminService {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found: " + userId));
         if (user.getRole() != UserRole.TEACHER) {
             throw new IllegalArgumentException("User " + userId + " is not a teacher");
+        }
+        if (user.getAccountStatus() != AccountStatus.PENDING_APPROVAL) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Teacher request is no longer pending");
         }
         return user;
     }

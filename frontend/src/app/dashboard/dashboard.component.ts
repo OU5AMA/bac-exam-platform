@@ -4,6 +4,7 @@ import Chart from 'chart.js/auto';
 import { finalize, Subscription } from 'rxjs';
 
 import { AuthService } from '../auth/auth.service';
+import { AdminTeacherRequestsComponent } from '../admin/admin-teacher-requests.component';
 import { randomLoadingMessage } from '../shared/loading-messages';
 import { DailyChallengeComponent } from './daily-challenge.component';
 import { ClassPanelComponent } from '../classes/class-panel.component';
@@ -45,10 +46,14 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [DailyChallengeComponent, ClassPanelComponent],
+  imports: [DailyChallengeComponent, ClassPanelComponent, AdminTeacherRequestsComponent],
   template: `
     <section aria-labelledby="dashboard-title">
       @if (auth.currentUser(); as user) {
+        @if (user.roles.includes('ADMIN')) {
+          <header class="mb-6"><p class="text-sm font-semibold text-[#0A6B6B]">Administration</p><h1 id="dashboard-title" class="font-display mt-2 text-3xl font-extrabold tracking-[-0.04em] text-[#0B3B3B] sm:text-4xl">Admin dashboard</h1><p class="mt-2 max-w-2xl text-sm leading-6 text-[#53615F]">Review teacher applications and manage access to teaching tools.</p></header>
+          <app-admin-teacher-requests />
+        } @else {
         <div class="mb-8">
           <p class="text-sm font-semibold text-[#0A6B6B]">Your learning space</p>
           <h1 id="dashboard-title" class="font-display mt-2 text-3xl font-extrabold tracking-[-0.04em] text-[#0B3B3B] sm:text-4xl">Welcome back</h1>
@@ -237,6 +242,7 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
             </details>
           </article>
         </section>
+        }
       }
     </section>
   `,
@@ -316,6 +322,8 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
   private chart?: Chart;
 
   constructor() {
+    if (this.auth.currentUser()?.roles.includes('ADMIN')) return;
+
     this.http.get<{ currentStreak: number; streakFreezes: number }>('/api/progress/dashboard')
       .pipe(finalize(() => this.dashboardDataLoading.set(false)))
       .subscribe({

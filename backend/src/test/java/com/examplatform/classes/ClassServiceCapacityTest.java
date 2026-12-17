@@ -26,14 +26,15 @@ class ClassServiceCapacityTest {
     @InjectMocks private ClassService classService;
 
     @Test
-    void refusesToJoinWhenClassAlreadyHasTwentyMembers() {
+    void refusesToJoinWhenClassAlreadyHasTenStudents() {
         SchoolClass schoolClass = mock(SchoolClass.class);
         when(schoolClassRepository.findByJoinCodeForUpdate("ABC-123")).thenReturn(Optional.of(schoolClass));
         when(schoolClass.getId()).thenReturn(19L);
         when(classMemberRepository.findByUser_Id(55L)).thenReturn(Optional.empty());
-        when(classMemberRepository.countBySchoolClass_Id(19L)).thenReturn(20L);
+        when(classMemberRepository.countBySchoolClass_IdAndUser_Role(19L, com.examplatform.user.UserRole.STUDENT)).thenReturn(10L);
         User student = new User();
         student.setId(55L);
+        student.setRole(com.examplatform.user.UserRole.STUDENT);
 
         assertThrows(DuplicateResourceException.class, () -> classService.joinClass("ABC123", student));
         verify(classMemberRepository, never()).save(org.mockito.ArgumentMatchers.any());

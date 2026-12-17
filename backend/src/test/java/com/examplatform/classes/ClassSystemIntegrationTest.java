@@ -33,7 +33,7 @@ class ClassSystemIntegrationTest {
                         .content("{\"name\":\"2Bac SM-A\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.memberCount").value(1))
-                .andExpect(jsonPath("$.maxMembers").value(20))
+                .andExpect(jsonPath("$.maxMembers").value(10))
                 .andReturn();
         String joinCode = com.jayway.jsonpath.JsonPath.read(created.getResponse().getContentAsString(), "$.joinCode");
 

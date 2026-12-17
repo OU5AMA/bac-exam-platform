@@ -45,8 +45,9 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
             String email = principal.getAttribute("email");
             String name = principal.getAttribute("name");
             String subject = principal.getAttribute("sub");
+            Boolean emailVerified = principal.getAttribute("email_verified");
 
-            User user = oauthUserService.findOrCreateFromGoogle(email, name, subject);
+            User user = oauthUserService.findOrCreateFromGoogle(email, name, subject, Boolean.TRUE.equals(emailVerified));
             String accessToken = jwtService.createAccessToken(user);
             String refreshToken = refreshTokenService.issueNewSession(user).rawToken();
             authCookieWriter.setAuthCookies(response, accessToken, refreshToken);

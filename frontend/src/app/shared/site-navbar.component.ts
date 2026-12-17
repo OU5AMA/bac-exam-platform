@@ -4,6 +4,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { catchError, of } from 'rxjs';
 
 import { AuthService } from '../auth/auth.service';
+import { isAvatarEmoji } from './avatar-options';
 import { EasterEggService } from './easter-egg.service';
 
 @Component({
@@ -27,7 +28,15 @@ import { EasterEggService } from './easter-egg.service';
         <div #accountBoundary class="relative hidden shrink-0 items-center gap-2 lg:flex">
           @if (auth.currentUser(); as user) {
             <button #accountButton type="button" (click)="toggleAccountMenu()" [attr.aria-label]="'Open account menu for ' + accountName()" aria-controls="account-menu" [attr.aria-expanded]="menuOpen()" [attr.title]="accountName()" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E5E7E5] bg-white py-1.5 pl-1.5 pr-3 text-sm font-semibold text-[#12302F] transition-colors hover:border-[#0A6B6B]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0A6B6B] px-1 text-xs font-extrabold text-white" aria-hidden="true">{{ accountAbbreviation() }}</span>
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#0A6B6B] px-1 text-xs font-extrabold text-white" aria-hidden="true">
+                @if (user.profilePictureUrl && !isAvatarEmoji(user.profilePictureUrl)) {
+                  <img [src]="user.profilePictureUrl" alt="" class="h-full w-full object-cover" />
+                } @else if (isAvatarEmoji(user.profilePictureUrl)) {
+                  <span class="text-lg">{{ user.profilePictureUrl }}</span>
+                } @else {
+                  {{ accountAbbreviation() }}
+                }
+              </span>
               @if (accountName().length <= 14) { <span class="hidden max-w-40 truncate sm:inline">{{ accountName() }}</span> }
               <svg class="h-4 w-4 shrink-0 text-[var(--navbar-text)] transition-transform" [class.rotate-180]="menuOpen()" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
             </button>
@@ -35,7 +44,15 @@ import { EasterEggService } from './easter-egg.service';
               <div id="account-menu" class="absolute right-0 top-full z-50 mt-2 w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#E5E7E5] bg-white shadow-xl shadow-[#0B3B3B]/15">
                 <nav aria-label="Account" class="p-2">
                   <a routerLink="/profile" (click)="closeMenu()" class="flex min-h-14 items-center gap-3 rounded-xl px-3 py-2 hover:bg-[#F1F8F5] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A6B6B]">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E8F2F0] text-xs font-extrabold text-[#0A6B6B]" aria-hidden="true">{{ accountAbbreviation() }}</span>
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E8F2F0] text-xs font-extrabold text-[#0A6B6B]" aria-hidden="true">
+                      @if (user.profilePictureUrl && !isAvatarEmoji(user.profilePictureUrl)) {
+                        <img [src]="user.profilePictureUrl" alt="" class="h-full w-full object-cover" />
+                      } @else if (isAvatarEmoji(user.profilePictureUrl)) {
+                        <span class="text-xl">{{ user.profilePictureUrl }}</span>
+                      } @else {
+                        {{ accountAbbreviation() }}
+                      }
+                    </span>
                     <span class="min-w-0"><span class="block truncate font-bold text-[#0B3B3B]">{{ accountName() }}</span><span class="block text-xs text-[#667575]">Profile</span></span>
                   </a>
                   <a routerLink="/dashboard" (click)="closeMenu()" class="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-[#173E3D] hover:bg-[#F1F8F5] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A6B6B]">Dashboard</a>
@@ -72,10 +89,18 @@ import { EasterEggService } from './easter-egg.service';
 
       <nav id="mobile-navigation" aria-label="Mobile navigation" [class.hidden]="!mobileNavOpen()" [attr.inert]="mobileNavOpen() ? null : ''" [attr.aria-hidden]="mobileNavOpen() ? null : 'true'" class="border-t border-[var(--navbar-text)]/15 px-4 py-3 lg:hidden">
         <div class="mx-auto flex max-w-7xl flex-col gap-1">
-          @if (auth.currentUser()) {
+          @if (auth.currentUser(); as user) {
             <div #mobileAccountBoundary class="mb-2 border-b border-[var(--navbar-text)]/15 pb-3">
               <button #mobileAccountButton type="button" (click)="toggleMobileAccountMenu()" aria-controls="mobile-account-menu" [attr.aria-expanded]="menuOpen()" [attr.aria-label]="'Account menu for ' + accountName()" class="flex min-h-12 w-full items-center gap-3 rounded-lg px-3 text-left text-sm font-bold text-[var(--navbar-text)] hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0A6B6B] px-1 text-xs font-extrabold text-white" aria-hidden="true">{{ accountAbbreviation() }}</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#0A6B6B] px-1 text-xs font-extrabold text-white" aria-hidden="true">
+                  @if (user.profilePictureUrl && !isAvatarEmoji(user.profilePictureUrl)) {
+                    <img [src]="user.profilePictureUrl" alt="" class="h-full w-full object-cover" />
+                  } @else if (isAvatarEmoji(user.profilePictureUrl)) {
+                    <span class="text-xl">{{ user.profilePictureUrl }}</span>
+                  } @else {
+                    {{ accountAbbreviation() }}
+                  }
+                </span>
                 <span class="min-w-0 flex-1 truncate">{{ accountName() }}</span>
                 <svg class="h-4 w-4 shrink-0 transition-transform" [class.rotate-180]="menuOpen()" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
               </button>
@@ -117,6 +142,7 @@ import { EasterEggService } from './easter-egg.service';
 export class SiteNavbarComponent {
   protected readonly auth = inject(AuthService);
   protected readonly easterEgg = inject(EasterEggService);
+  protected readonly isAvatarEmoji = isAvatarEmoji;
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   protected readonly navHidden = signal(false);
