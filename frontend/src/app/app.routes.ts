@@ -71,9 +71,37 @@ export const routes: Routes = [
     title: 'Grammar · Unit 5 · Passive Voice · 9issemi',
   },
   {
-    path: '2-bac/unit/5/grammar/exercises',
+    path: '2-bac/unit/5/grammar/exercises/fill-in-the-blank',
+    data: { exerciseMode: 'fill' },
     loadComponent: () => import('./pages/2bac/unit-5/grammar-exercises.component').then((m) => m.Unit5GrammarExercisesComponent),
-    title: 'Grammar Practice · Unit 5 · 9issemi',
+    title: 'Fill in the Blank · Unit 5 Grammar · 9issemi',
+  },
+  {
+    path: '2-bac/unit/5/grammar/exercises/choose-the-right-answer',
+    data: { exerciseMode: 'multiple-choice' },
+    loadComponent: () => import('./pages/2bac/unit-5/grammar-exercises.component').then((m) => m.Unit5GrammarExercisesComponent),
+    title: 'Choose the Right Answer · Unit 5 Grammar · 9issemi',
+  },
+  {
+    path: '2-bac/unit/5/grammar/exercises/transformations/simple',
+    data: { transformationLevel: 'simple' },
+    loadComponent: () => import('./pages/2bac/unit-5/grammar-transformations.component').then((m) => m.Unit5GrammarTransformationsComponent),
+    title: 'Simple Passive Transformations · Unit 5 · 9issemi',
+  },
+  {
+    path: '2-bac/unit/5/grammar/exercises/transformations/advanced',
+    data: { transformationLevel: 'advanced' },
+    loadComponent: () => import('./pages/2bac/unit-5/grammar-transformations.component').then((m) => m.Unit5GrammarTransformationsComponent),
+    title: 'Advanced Passive Transformations · Unit 5 · 9issemi',
+  },
+  {
+    path: '2-bac/unit/5/grammar/exercises/transformations',
+    redirectTo: '/2-bac/unit/5/grammar/exercises',
+  },
+  {
+    path: '2-bac/unit/5/grammar/exercises',
+    loadComponent: () => import('./pages/2bac/unit-5/grammar-exercise-list.component').then((m) => m.Unit5GrammarExerciseListComponent),
+    title: 'Grammar Exercises · Unit 5 · 9issemi',
   },
   {
     path: '2-bac/unit/:unitId/grammar',
@@ -86,6 +114,16 @@ export const routes: Routes = [
     data: { grammarPage: 'exercises' },
     loadComponent: () => import('./pages/2bac/perfect-grammar.component').then((m) => m.PerfectGrammarExercisesComponent),
     title: 'Perfect Tense Practice · 9issemi',
+  },
+  {
+    path: '2-bac/unit/:unitId/quizzes/:testId',
+    loadComponent: () => import('./pages/2bac/unit-3-4-test.component').then((m) => m.Unit34TestComponent),
+    title: 'English Language Test · 2nd Baccalaureate · 9issemi',
+  },
+  {
+    path: '2-bac/unit/:unitId/quizzes',
+    loadComponent: () => import('./pages/2bac/unit-quiz-list.component').then((m) => m.UnitQuizListComponent),
+    title: 'Unit Tests · 2nd Baccalaureate · 9issemi',
   },
   {
     path: '2-bac/unit/:unitId/writing/lesson/short-story',

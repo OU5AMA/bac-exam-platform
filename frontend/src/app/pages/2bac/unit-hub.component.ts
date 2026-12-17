@@ -26,6 +26,7 @@ interface UnitCard {
   skill: UnitSkill;
   available: boolean;
   featured?: boolean;
+  quizCard?: boolean;
 }
 
 @Component({
@@ -50,7 +51,7 @@ interface UnitCard {
             <h2 id="skills-title" class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[#0B3B3B]">Explore this unit</h2>
             <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               @for (card of cards(); track card.title) {
-                <app-skill-card [title]="card.title" [icon]="card.icon" [description]="card.description" [subtitle]="card.subtitle" [available]="card.available" [featured]="card.featured ?? false" [lessonUrl]="lessonCardPath(selectedUnit.id, card.skill)" [practiceUrl]="practicePath(selectedUnit.id, card.skill)" [practiceQueryParams]="practiceQueryParams(card.skill)" />
+                <app-skill-card [title]="card.title" [icon]="card.icon" [description]="card.description" [subtitle]="card.subtitle" [available]="card.available" [featured]="card.featured ?? false" [lessonUrl]="card.quizCard ? quizListPath(selectedUnit.id) : lessonCardPath(selectedUnit.id, card.skill)" [practiceUrl]="card.quizCard ? quizListPath(selectedUnit.id) : practicePath(selectedUnit.id, card.skill)" [practiceQueryParams]="practiceQueryParams(card.skill)" />
               }
             </div>
           </section>
@@ -95,17 +96,23 @@ export class UnitHubComponent {
     return exercisesPath(unitId, skill);
   }
 
+  protected quizListPath(unitId: number): string[] { return ['/2-bac', 'unit', String(unitId), 'quizzes']; }
+
   protected practiceQueryParams(skill: UnitSkill): Record<string, string> {
     return skill === 'vocabulary' ? { returnTo: 'vocabulary' } : {};
   }
 
   protected cards(): UnitCard[] {
-    return [
+    const cards: UnitCard[] = [
       { title: 'Vocabulary', skill: 'vocabulary', icon: 'Aa', description: 'Match English words with their Arabic translations and build unit vocabulary.', available: true },
       { title: 'Grammar', skill: 'grammar', icon: '✎', description: 'Review grammar rules and practice using them in context.', available: true },
       { title: 'Reading', skill: 'reading', icon: '▤', description: 'Practice reading comprehension and analyzing texts.', available: true },
       { title: 'Function', skill: 'function', icon: '✦', description: 'Learn clear opinion starters and build a convincing argument.', subtitle: UNIT_DATA[Number(this.unitId())]?.function ?? 'Expressing Opinion', available: true },
       { title: 'Writing', skill: 'writing', icon: '↗', description: 'Explore guided writing lessons and practice activities.', available: true },
     ];
+    if (Number(this.unitId()) === 3 || Number(this.unitId()) === 4) {
+      cards.push({ title: 'Quiz', skill: 'grammar', icon: '✓', description: 'Take tests covering grammar, language functions, and unit vocabulary.', available: true, quizCard: true });
+    }
+    return cards;
   }
 }
