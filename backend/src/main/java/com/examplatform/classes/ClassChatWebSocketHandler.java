@@ -2,7 +2,9 @@ package com.examplatform.classes;
 
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
+import com.examplatform.common.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Component;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
@@ -70,18 +72,58 @@ public class ClassChatWebSocketHandler extends TextWebSocketHandler {
 
         try {
             JsonNode payload = objectMapper.readTree(message.getPayload());
-            JsonNode content = payload == null ? null : payload.get("content");
-            if (content == null || !content.isTextual()) {
-                sendError(session, "Send a message with a text content field.");
+            if (payload == null || !payload.isObject()) {
+                sendError(session, "Send a valid chat action.");
                 return;
             }
-            ClassChatMessageResponse saved = classService.sendChatMessage(userId, content.textValue());
-            broadcast(classId, Map.of("type", "message", "message", saved));
-        } catch (IllegalArgumentException exception) {
-            sendError(session, exception.getMessage() == null ? "That message is not valid." : exception.getMessage());
+            JsonNode typeNode = payload.get("type");
+            String type = typeNode == null || !typeNode.isTextual() ? "send" : typeNode.textValue();
+            switch (type) {
+                case "send" -> sendMessage(session, classId, userId, payload);
+                case "edit" -> editMessage(session, classId, userId, payload);
+                case "delete" -> deleteMessage(session, classId, userId, payload);
+                default -> sendError(session, "That chat action is not supported.");
+            }
+        } catch (IllegalArgumentException | AccessDeniedException | ResourceNotFoundException exception) {
+            sendError(session, exception.getMessage() == null ? "That chat action could not be completed." : exception.getMessage());
         } catch (IOException exception) {
             sendError(session, "The message could not be read or sent.");
         }
+    }
+
+    private void sendMessage(WebSocketSession session, Long classId, Long userId, JsonNode payload) throws IOException {
+        JsonNode content = payload.get("content");
+        if (content == null || !content.isTextual()) {
+            sendError(session, "Send a message with a text content field.");
+            return;
+        }
+        ClassChatMessageResponse saved = classService.sendChatMessage(userId, content.textValue());
+        broadcast(classId, Map.of("type", "message", "message", saved));
+    }
+
+    private void editMessage(WebSocketSession session, Long classId, Long userId, JsonNode payload) throws IOException {
+        Long messageId = messageId(payload);
+        JsonNode content = payload.get("content");
+        if (content == null || !content.isTextual()) {
+            sendError(session, "Send the updated message text.");
+            return;
+        }
+        ClassChatMessageResponse updated = classService.editChatMessage(userId, messageId, content.textValue());
+        broadcast(classId, Map.of("type", "updated", "message", updated));
+    }
+
+    private void deleteMessage(WebSocketSession session, Long classId, Long userId, JsonNode payload) throws IOException {
+        Long messageId = messageId(payload);
+        classService.deleteChatMessage(userId, messageId);
+        broadcast(classId, Map.of("type", "deleted", "messageId", messageId));
+    }
+
+    private Long messageId(JsonNode payload) {
+        JsonNode id = payload.get("messageId");
+        if (id == null || !id.isNumber() || id.longValue() <= 0) {
+            throw new IllegalArgumentException("Choose a valid chat message.");
+        }
+        return id.longValue();
     }
 
     @Override

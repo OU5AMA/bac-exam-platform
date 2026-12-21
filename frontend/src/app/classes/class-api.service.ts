@@ -26,6 +26,7 @@ export interface ClassMemberSummary {
 
 export interface ClassChatMessage {
   id: number;
+  senderId: number;
   senderName: string;
   content: string;
   createdAt: string;

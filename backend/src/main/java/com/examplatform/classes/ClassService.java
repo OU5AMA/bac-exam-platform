@@ -5,6 +5,7 @@ import com.examplatform.common.exception.ResourceNotFoundException;
 import com.examplatform.user.User;
 import com.examplatform.user.UserRole;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -288,10 +289,7 @@ public class ClassService {
         ClassMember membership = classMemberRepository.findByUser_Id(user.getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Join a class to access its chat."));
         List<ClassChatMessageResponse> messages = chatMessageRepository.findRecentByClassId(membership.getSchoolClass().getId()).stream()
-                .map(message -> new ClassChatMessageResponse(message.getId(),
-                        message.getSender().getDisplayName() == null || message.getSender().getDisplayName().isBlank()
-                                ? message.getSender().getUsername() : message.getSender().getDisplayName(),
-                        message.getContent(), message.getCreatedAt()))
+                .map(this::chatMessageResponse)
                 .toList();
         return new ClassChatResponse(messages);
     }
@@ -306,8 +304,51 @@ public class ClassService {
         }
         User user = membership.getUser();
         ClassChatMessage saved = chatMessageRepository.saveAndFlush(new ClassChatMessage(membership.getSchoolClass(), user, cleanContent));
-        String senderName = user.getDisplayName() == null || user.getDisplayName().isBlank() ? user.getUsername() : user.getDisplayName();
-        return new ClassChatMessageResponse(saved.getId(), senderName, saved.getContent(), saved.getCreatedAt());
+        return chatMessageResponse(saved);
+    }
+
+    @Transactional
+    public ClassChatMessageResponse editChatMessage(Long userId, Long messageId, String content) {
+        ClassMember membership = requireChatMembership(userId);
+        ClassChatMessage message = requireOwnedChatMessage(messageId, userId, membership.getSchoolClass().getId());
+        String cleanContent = content == null ? "" : content.trim();
+        if (cleanContent.isBlank() || cleanContent.length() > 500) {
+            throw new IllegalArgumentException("Messages must contain 1 to 500 characters.");
+        }
+        message.setContent(cleanContent);
+        return chatMessageResponse(chatMessageRepository.saveAndFlush(message));
+    }
+
+    @Transactional
+    public void deleteChatMessage(Long userId, Long messageId) {
+        ClassMember membership = requireChatMembership(userId);
+        ClassChatMessage message = requireOwnedChatMessage(messageId, userId, membership.getSchoolClass().getId());
+        chatMessageRepository.delete(message);
+    }
+
+    private ClassMember requireChatMembership(Long userId) {
+        return classMemberRepository.findByUser_Id(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Join a class to manage chat messages."));
+    }
+
+    private ClassChatMessage requireOwnedChatMessage(Long messageId, Long userId, Long classId) {
+        ClassChatMessage message = chatMessageRepository.findById(messageId)
+                .orElseThrow(() -> new ResourceNotFoundException("That chat message was not found."));
+        if (!message.getSchoolClass().getId().equals(classId)) {
+            throw new ResourceNotFoundException("That chat message was not found.");
+        }
+        if (!message.getSender().getId().equals(userId)) {
+            throw new AccessDeniedException("You can only change or delete your own messages.");
+        }
+        return message;
+    }
+
+    private ClassChatMessageResponse chatMessageResponse(ClassChatMessage message) {
+        User sender = message.getSender();
+        String senderName = sender.getDisplayName() == null || sender.getDisplayName().isBlank()
+                ? sender.getUsername() : sender.getDisplayName();
+        return new ClassChatMessageResponse(message.getId(), sender.getId(), senderName,
+                message.getContent(), message.getCreatedAt());
     }
 
     private ClassSummaryResponse summaryFor(Long classId, User currentUser) {
