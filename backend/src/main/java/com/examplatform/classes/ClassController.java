@@ -69,11 +69,6 @@ public class ClassController {
         return classService.getChat(currentUserService.getCurrentUser());
     }
 
-    @PostMapping("/chat")
-    public ClassChatMessageResponse sendChat(@Valid @RequestBody ClassChatMessageRequest request) {
-        return classService.sendChatMessage(request.content(), currentUserService.getCurrentUser());
-    }
-
     @GetMapping("/leaderboard")
     public LeaderboardResponse leaderboard() {
         return classService.getLeaderboard(currentUserService.getCurrentUser());

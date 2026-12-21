@@ -107,10 +107,6 @@ export class ClassApiService {
     return this.http.get<{ messages: ClassChatMessage[] }>(`${this.base}/chat`);
   }
 
-  sendChatMessage(content: string): Observable<ClassChatMessage> {
-    return this.post<ClassChatMessage>('/chat', { content });
-  }
-
   private post<T>(path: string, body: unknown): Observable<T> {
     const csrfReady = /(^|;\s*)XSRF-TOKEN=/.test(this.document.cookie)
       ? of(null)
