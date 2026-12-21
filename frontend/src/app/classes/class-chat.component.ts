@@ -55,27 +55,23 @@ const SENDER_COLORS = [
                   <div
                     class="flex items-start justify-between gap-2 rounded-lg"
                     [class.cursor-pointer]="isOwnMessage(message)"
-                    [class.focus-visible:outline-2]="isOwnMessage(message)"
-                    [class.focus-visible:outline-offset-2]="isOwnMessage(message)"
-                    [class.focus-visible:outline-[#0A6B6B]]="isOwnMessage(message)"
-                    [attr.role]="isOwnMessage(message) ? 'button' : null"
-                    [attr.tabindex]="isOwnMessage(message) ? 0 : null"
-                    [attr.aria-label]="isOwnMessage(message) ? 'Your message. Activate to show message options.' : null"
-                    [attr.aria-expanded]="isOwnMessage(message) ? activeMessageOptionsId() === message.id : null"
-                    [attr.aria-controls]="isOwnMessage(message) ? 'chat-message-options-' + message.id : null"
                     (pointerdown)="startMessagePress(message.id, $event, isOwnMessage(message))"
                     (pointerup)="cancelMessagePress()"
                     (pointerleave)="cancelMessagePress()"
                     (pointercancel)="cancelMessagePress()"
                     (click)="onMessageClick(message.id, $event, isOwnMessage(message))"
-                    (keydown)="onMessageKeydown(message.id, $event, isOwnMessage(message))"
                     (contextmenu)="onMessageContextMenu($event, isOwnMessage(message))"
                   >
                     <p class="min-w-0 text-sm leading-6">
                       <span class="font-extrabold" [style.color]="senderColor(message.senderName)">{{ message.senderName }}:</span>
                       <span class="ml-1 whitespace-pre-wrap break-words text-[#173E3D]">{{ message.content }}</span>
                     </p>
-                    <time class="shrink-0 pt-1 text-[11px] text-[#667575]" [attr.datetime]="message.createdAt">{{ message.createdAt | date:'short' }}</time>
+                    <div class="flex shrink-0 items-center gap-1">
+                      <time class="pt-1 text-[11px] text-[#667575]" [attr.datetime]="message.createdAt">{{ message.createdAt | date:'short' }}</time>
+                      @if (isOwnMessage(message)) {
+                        <button type="button" (click)="openMessageOptionsFromButton(message.id, $event)" [attr.aria-expanded]="activeMessageOptionsId() === message.id || confirmDeleteMessageId() === message.id" [attr.aria-controls]="activeMessageOptionsId() === message.id || confirmDeleteMessageId() === message.id ? 'chat-message-options-' + message.id : null" aria-label="Show message options" title="Show message options" class="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-lg font-extrabold leading-none text-[#53615F] hover:bg-[#E8F2F0] hover:text-[#075B5B] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0A6B6B]">⋯</button>
+                      }
+                    </div>
                   </div>
                 }
                 @if (auth.currentUser()?.id === message.senderId) {
@@ -248,16 +244,9 @@ export class ClassChatComponent implements OnInit, OnDestroy {
     this.toggleMessageOptions(messageId);
   }
 
-  protected onMessageKeydown(messageId: number, event: KeyboardEvent, isOwner: boolean): void {
-    if (!isOwner) return;
-    if (event.key === 'Escape') {
-      this.activeMessageOptionsId.set(null);
-      return;
-    }
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      this.toggleMessageOptions(messageId);
-    }
+  protected openMessageOptionsFromButton(messageId: number, event: MouseEvent): void {
+    event.stopPropagation();
+    this.toggleMessageOptions(messageId);
   }
 
   protected onMessageContextMenu(event: MouseEvent, isOwner: boolean): void {
