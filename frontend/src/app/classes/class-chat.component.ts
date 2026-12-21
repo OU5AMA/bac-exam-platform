@@ -1,10 +1,15 @@
 import { DatePipe, DOCUMENT } from '@angular/common';
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 import { ClassApiService, ClassChatMessage } from './class-api.service';
+
+const SENDER_COLORS = [
+  '#0A6B6B', '#8F3D00', '#5A3E9A', '#176B38', '#9A284A',
+  '#2656A5', '#7A4E00', '#006D77', '#6F3A75', '#315B46',
+];
 
 @Component({
   selector: 'app-class-chat',
@@ -29,12 +34,14 @@ import { ClassApiService, ClassChatMessage } from './class-api.service';
         } @else {
           <ol class="space-y-3">
             @for (message of chatMessages(); track message.id) {
-              <li class="rounded-lg bg-white p-3 shadow-sm">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <span class="text-xs font-extrabold text-[#0A6B6B]">{{ message.senderName }}</span>
-                  <time class="text-xs text-[#667575]" [attr.datetime]="message.createdAt">{{ message.createdAt | date:'short' }}</time>
+              <li class="rounded-xl border border-[#E8ECE9] bg-white px-3 py-2.5 shadow-sm sm:px-4">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="min-w-0 text-sm leading-6">
+                    <span class="font-extrabold" [style.color]="senderColor(message.senderName)">{{ message.senderName }}:</span>
+                    <span class="ml-1 whitespace-pre-wrap break-words text-[#173E3D]">{{ message.content }}</span>
+                  </p>
+                  <time class="shrink-0 pt-1 text-[11px] text-[#667575]" [attr.datetime]="message.createdAt">{{ message.createdAt | date:'short' }}</time>
                 </div>
-                <p class="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-[#173E3D]">{{ message.content }}</p>
               </li>
             }
           </ol>
@@ -59,6 +66,24 @@ export class ClassChatComponent implements OnInit, OnDestroy {
   protected readonly sendingMessage = signal(false);
   protected readonly chatError = signal('');
   protected readonly connectionLabel = signal('Connecting to live chat…');
+  private readonly senderColors = computed(() => {
+    const names = [...new Set(this.chatMessages().map((message) => message.senderName))]
+      .sort((first, second) => first.localeCompare(second));
+    const used = new Set<number>();
+    const colors = new Map<string, string>();
+
+    for (const name of names) {
+      let hash = 0;
+      for (const character of name) hash = (hash * 31 + character.codePointAt(0)!) >>> 0;
+      let colorIndex = hash % SENDER_COLORS.length;
+      while (used.has(colorIndex) && used.size < SENDER_COLORS.length) {
+        colorIndex = (colorIndex + 1) % SENDER_COLORS.length;
+      }
+      used.add(colorIndex);
+      colors.set(name, SENDER_COLORS[colorIndex]);
+    }
+    return colors;
+  });
   protected chatDraft = '';
   private socket?: WebSocket;
   private reconnectTimer?: ReturnType<typeof setTimeout>;
@@ -109,6 +134,10 @@ export class ClassChatComponent implements OnInit, OnDestroy {
     if (keyboardEvent.shiftKey || keyboardEvent.isComposing) return;
     event.preventDefault();
     this.sendMessage();
+  }
+
+  protected senderColor(senderName: string): string {
+    return this.senderColors().get(senderName) ?? SENDER_COLORS[0];
   }
 
   private connect(): void {
