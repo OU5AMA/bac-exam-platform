@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
 
 import { environment } from '../../environments/environment';
+import { AuthService } from '../auth/auth.service';
 import { ClassApiService, ClassChatMessage } from './class-api.service';
 
 const SENDER_COLORS = [
@@ -35,13 +36,34 @@ const SENDER_COLORS = [
           <ol class="space-y-3">
             @for (message of chatMessages(); track message.id) {
               <li class="rounded-xl border border-[#E8ECE9] bg-white px-3 py-2.5 shadow-sm sm:px-4">
-                <div class="flex items-start justify-between gap-2">
-                  <p class="min-w-0 text-sm leading-6">
-                    <span class="font-extrabold" [style.color]="senderColor(message.senderName)">{{ message.senderName }}:</span>
-                    <span class="ml-1 whitespace-pre-wrap break-words text-[#173E3D]">{{ message.content }}</span>
-                  </p>
-                  <time class="shrink-0 pt-1 text-[11px] text-[#667575]" [attr.datetime]="message.createdAt">{{ message.createdAt | date:'short' }}</time>
-                </div>
+                @if (editingMessageId() === message.id) {
+                  <label class="sr-only" [for]="'edit-chat-message-' + message.id">Edit your message</label>
+                  <textarea [id]="'edit-chat-message-' + message.id" [name]="'editChatMessage' + message.id" [(ngModel)]="editDraft" maxlength="500" rows="2" class="min-h-11 w-full resize-y rounded-lg border border-[#C9D1CF] px-3 py-2 text-sm text-[#173E3D] focus:border-[#0A6B6B] focus:outline-none focus:ring-4 focus:ring-[#0A6B6B]/15"></textarea>
+                  <div class="mt-2 flex flex-wrap gap-2">
+                    <button type="button" (click)="saveMessageEdit(message.id)" [disabled]="!editDraft.trim()" class="min-h-9 rounded-lg bg-[#0A6B6B] px-3 text-xs font-bold text-white hover:bg-[#075B5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:opacity-50">Save edit</button>
+                    <button type="button" (click)="cancelMessageEdit()" class="min-h-9 rounded-lg px-3 text-xs font-bold text-[#53615F] hover:bg-[#F2F5F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Cancel</button>
+                  </div>
+                } @else {
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="min-w-0 text-sm leading-6">
+                      <span class="font-extrabold" [style.color]="senderColor(message.senderName)">{{ message.senderName }}:</span>
+                      <span class="ml-1 whitespace-pre-wrap break-words text-[#173E3D]">{{ message.content }}</span>
+                    </p>
+                    <time class="shrink-0 pt-1 text-[11px] text-[#667575]" [attr.datetime]="message.createdAt">{{ message.createdAt | date:'short' }}</time>
+                  </div>
+                }
+                @if (auth.currentUser()?.id === message.senderId) {
+                  <div class="mt-2 flex flex-wrap items-center gap-2">
+                    @if (confirmDeleteMessageId() === message.id) {
+                      <span class="text-xs font-semibold text-[#53615F]">Delete this message?</span>
+                      <button type="button" (click)="deleteMessage(message.id)" class="min-h-9 rounded-lg bg-[#A12A35] px-3 text-xs font-bold text-white hover:bg-[#7E2029] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A12A35]">Confirm delete</button>
+                      <button type="button" (click)="cancelDeleteMessage()" class="min-h-9 rounded-lg px-3 text-xs font-bold text-[#53615F] hover:bg-[#F2F5F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Cancel</button>
+                    } @else {
+                      <button type="button" (click)="startMessageEdit(message)" class="min-h-9 rounded-lg px-2.5 text-xs font-bold text-[#075B5B] hover:bg-[#E8F2F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Edit</button>
+                      <button type="button" (click)="requestMessageDelete(message.id)" class="min-h-9 rounded-lg px-2.5 text-xs font-bold text-[#8C2630] hover:bg-[#FCEBED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A12A35]">Delete</button>
+                    }
+                  </div>
+                }
               </li>
             }
           </ol>
@@ -59,6 +81,7 @@ const SENDER_COLORS = [
   `,
 })
 export class ClassChatComponent implements OnInit, OnDestroy {
+  protected readonly auth = inject(AuthService);
   private readonly api = inject(ClassApiService);
   private readonly document = inject(DOCUMENT);
   protected readonly chatMessages = signal<ClassChatMessage[]>([]);
@@ -66,6 +89,9 @@ export class ClassChatComponent implements OnInit, OnDestroy {
   protected readonly sendingMessage = signal(false);
   protected readonly chatError = signal('');
   protected readonly connectionLabel = signal('Connecting to live chat…');
+  protected readonly editingMessageId = signal<number | null>(null);
+  protected readonly confirmDeleteMessageId = signal<number | null>(null);
+  protected editDraft = '';
   private readonly senderColors = computed(() => {
     const names = [...new Set(this.chatMessages().map((message) => message.senderName))]
       .sort((first, second) => first.localeCompare(second));
@@ -140,6 +166,51 @@ export class ClassChatComponent implements OnInit, OnDestroy {
     return this.senderColors().get(senderName) ?? SENDER_COLORS[0];
   }
 
+  protected startMessageEdit(message: ClassChatMessage): void {
+    this.editingMessageId.set(message.id);
+    this.confirmDeleteMessageId.set(null);
+    this.editDraft = message.content;
+    this.chatError.set('');
+  }
+
+  protected cancelMessageEdit(): void {
+    this.editingMessageId.set(null);
+    this.editDraft = '';
+  }
+
+  protected saveMessageEdit(messageId: number): void {
+    const content = this.editDraft.trim();
+    if (!content || content.length > 500) return;
+    this.sendChatAction({ type: 'edit', messageId, content });
+  }
+
+  protected requestMessageDelete(messageId: number): void {
+    this.editingMessageId.set(null);
+    this.editDraft = '';
+    this.confirmDeleteMessageId.set(messageId);
+  }
+
+  protected cancelDeleteMessage(): void {
+    this.confirmDeleteMessageId.set(null);
+  }
+
+  protected deleteMessage(messageId: number): void {
+    this.sendChatAction({ type: 'delete', messageId });
+  }
+
+  private sendChatAction(action: Record<string, string | number>): void {
+    if (!this.socket || this.socket.readyState !== WebSocket.OPEN) {
+      this.chatError.set('Chat is disconnected. Reconnect before changing this message.');
+      return;
+    }
+    this.chatError.set('');
+    try {
+      this.socket.send(JSON.stringify(action));
+    } catch {
+      this.chatError.set('That message could not be changed. Please try again when chat reconnects.');
+    }
+  }
+
   private connect(): void {
     if (this.destroyed) return;
     const view = this.document.defaultView;
@@ -173,13 +244,23 @@ export class ClassChatComponent implements OnInit, OnDestroy {
 
   private handleSocketMessage(raw: string): void {
     try {
-      const event = JSON.parse(raw) as { type?: string; message?: ClassChatMessage | string };
-      if (event.type === 'message' && typeof event.message === 'object' && event.message) {
+      const event = JSON.parse(raw) as { type?: string; message?: ClassChatMessage | string; messageId?: number };
+      if ((event.type === 'message' || event.type === 'updated') && typeof event.message === 'object' && event.message) {
         const message = event.message;
         this.chatMessages.update((messages) => {
-          if (messages.some((existing) => existing.id === message.id)) return messages;
-          return [...messages, message].slice(-100);
+          const existingIndex = messages.findIndex((existing) => existing.id === message.id);
+          if (existingIndex >= 0) {
+            const updated = [...messages];
+            updated[existingIndex] = message;
+            return updated;
+          }
+          return event.type === 'updated' ? messages : [...messages, message].slice(-100);
         });
+        if (event.type === 'updated' && this.editingMessageId() === message.id) this.cancelMessageEdit();
+      } else if (event.type === 'deleted' && typeof event.messageId === 'number') {
+        this.chatMessages.update((messages) => messages.filter((message) => message.id !== event.messageId));
+        if (this.editingMessageId() === event.messageId) this.cancelMessageEdit();
+        if (this.confirmDeleteMessageId() === event.messageId) this.confirmDeleteMessageId.set(null);
       } else if (event.type === 'error') {
         this.chatError.set(typeof event.message === 'string' ? event.message : 'Your message could not be sent. Please check it and try again.');
       }
