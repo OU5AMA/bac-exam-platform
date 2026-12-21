@@ -297,13 +297,14 @@ public class ClassService {
     }
 
     @Transactional
-    public ClassChatMessageResponse sendChatMessage(String content, User user) {
-        ClassMember membership = classMemberRepository.findByUser_Id(user.getId())
+    public ClassChatMessageResponse sendChatMessage(Long userId, String content) {
+        ClassMember membership = classMemberRepository.findByUser_Id(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Join a class to send messages."));
         String cleanContent = content == null ? "" : content.trim();
         if (cleanContent.isBlank() || cleanContent.length() > 500) {
             throw new IllegalArgumentException("Messages must contain 1 to 500 characters.");
         }
+        User user = membership.getUser();
         ClassChatMessage saved = chatMessageRepository.saveAndFlush(new ClassChatMessage(membership.getSchoolClass(), user, cleanContent));
         String senderName = user.getDisplayName() == null || user.getDisplayName().isBlank() ? user.getUsername() : user.getDisplayName();
         return new ClassChatMessageResponse(saved.getId(), senderName, saved.getContent(), saved.getCreatedAt());

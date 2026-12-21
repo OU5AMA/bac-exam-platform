@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, DOCUMENT } from '@angular/common';
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
@@ -14,7 +14,7 @@ import { ClassApiService, ClassChatMessage } from './class-api.service';
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 id="class-chat-heading" class="font-display text-lg font-extrabold text-[#0B3B3B]">Class chat</h2>
-          <p class="mt-1 text-xs text-[#667575]">Members can read and send messages here. New messages refresh automatically.</p>
+          <p class="mt-1 text-xs text-[#667575]">Messages appear here as members send them. <span role="status">{{ connectionLabel() }}</span></p>
         </div>
         <button type="button" (click)="loadChat()" [disabled]="chatLoading()" class="min-h-10 rounded-lg px-3 text-sm font-semibold text-[#075B5B] hover:bg-[#E8F2F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:opacity-50">Refresh</button>
       </div>
@@ -51,19 +51,28 @@ import { ClassApiService, ClassChatMessage } from './class-api.service';
 })
 export class ClassChatComponent implements OnInit, OnDestroy {
   private readonly api = inject(ClassApiService);
+  private readonly document = inject(DOCUMENT);
   protected readonly chatMessages = signal<ClassChatMessage[]>([]);
   protected readonly chatLoading = signal(false);
   protected readonly sendingMessage = signal(false);
   protected readonly chatError = signal('');
+  protected readonly connectionLabel = signal('Connecting to live chat…');
   protected chatDraft = '';
-  private chatPoll?: ReturnType<typeof setInterval>;
+  private socket?: WebSocket;
+  private reconnectTimer?: ReturnType<typeof setTimeout>;
+  private reconnectDelay = 1000;
+  private destroyed = false;
 
   ngOnInit(): void {
     this.loadChat();
-    this.chatPoll = setInterval(() => this.loadChat(false), 7000);
+    this.connect();
   }
 
-  ngOnDestroy(): void { if (this.chatPoll) clearInterval(this.chatPoll); }
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+    this.socket?.close(1000, 'Chat component closed');
+  }
 
   protected loadChat(showLoading = true): void {
     if (showLoading) this.chatLoading.set(true);
@@ -77,14 +86,64 @@ export class ClassChatComponent implements OnInit, OnDestroy {
   protected sendMessage(): void {
     const content = this.chatDraft.trim();
     if (!content || this.sendingMessage()) return;
+    if (!this.socket || this.socket.readyState !== WebSocket.OPEN) {
+      this.chatError.set('Chat is reconnecting. Your message is still here; try again when connected.');
+      return;
+    }
     this.sendingMessage.set(true);
     this.chatError.set('');
-    this.api.sendChatMessage(content).pipe(finalize(() => this.sendingMessage.set(false))).subscribe({
-      next: (message) => {
-        this.chatMessages.update((messages) => [...messages, message].slice(-100));
-        this.chatDraft = '';
-      },
-      error: (err: { error?: { message?: string } }) => this.chatError.set(err.error?.message ?? 'Your message could not be sent. Please try again.'),
-    });
+    try {
+      this.socket.send(JSON.stringify({ content }));
+      this.chatDraft = '';
+    } catch {
+      this.chatError.set('Your message could not be sent. Please try again when chat reconnects.');
+    } finally {
+      this.sendingMessage.set(false);
+    }
+  }
+
+  private connect(): void {
+    if (this.destroyed) return;
+    const view = this.document.defaultView;
+    if (!view) {
+      this.connectionLabel.set('Live chat is unavailable in this browser.');
+      return;
+    }
+
+    const address = new URL('/ws/class-chat', view.location.origin);
+    address.protocol = address.protocol === 'https:' ? 'wss:' : 'ws:';
+    this.connectionLabel.set('Connecting to live chat…');
+    const socket = new WebSocket(address);
+    this.socket = socket;
+    socket.onopen = () => {
+      this.reconnectDelay = 1000;
+      this.connectionLabel.set('Live chat connected.');
+      this.chatError.set('');
+    };
+    socket.onmessage = (event: MessageEvent<string>) => this.handleSocketMessage(event.data);
+    socket.onerror = () => this.connectionLabel.set('Live chat connection interrupted. Reconnecting…');
+    socket.onclose = () => {
+      if (this.destroyed) return;
+      this.connectionLabel.set('Live chat disconnected. Reconnecting…');
+      this.reconnectTimer = setTimeout(() => this.connect(), this.reconnectDelay);
+      this.reconnectDelay = Math.min(this.reconnectDelay * 2, 30000);
+    };
+  }
+
+  private handleSocketMessage(raw: string): void {
+    try {
+      const event = JSON.parse(raw) as { type?: string; message?: ClassChatMessage | string };
+      if (event.type === 'message' && typeof event.message === 'object' && event.message) {
+        const message = event.message;
+        this.chatMessages.update((messages) => {
+          if (messages.some((existing) => existing.id === message.id)) return messages;
+          return [...messages, message].slice(-100);
+        });
+      } else if (event.type === 'error') {
+        this.chatError.set(typeof event.message === 'string' ? event.message : 'Your message could not be sent. Please check it and try again.');
+      }
+    } catch {
+      this.chatError.set('A live chat update could not be displayed.');
+    }
   }
 }
