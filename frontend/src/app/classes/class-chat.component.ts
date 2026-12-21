@@ -1,5 +1,5 @@
 import { DatePipe, DOCUMENT } from '@angular/common';
-import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
 
@@ -33,7 +33,7 @@ const SENDER_COLORS = [
         </div>
         <button type="button" (click)="loadChat()" [disabled]="chatLoading()" class="min-h-10 rounded-lg px-3 text-sm font-semibold text-[#075B5B] hover:bg-[#E8F2F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:opacity-50">Refresh</button>
       </div>
-      <div class="mt-4 max-h-[28rem] min-h-48 overflow-y-auto rounded-xl border border-[#E5E7E5] bg-[#FAFCFB] p-3" role="log" aria-label="Class chat messages" aria-live="polite" aria-relevant="additions text">
+      <div #messageViewport class="mt-4 h-72 overflow-y-auto overscroll-contain rounded-xl border border-[#E5E7E5] bg-[#FAFCFB] p-3 sm:h-80" role="log" aria-label="Class chat messages" aria-live="polite" aria-relevant="additions text" tabindex="0">
         @if (chatLoading() && !chatMessages().length) {
           <p class="py-12 text-center text-sm text-[#667575]" role="status">Loading chat…</p>
         } @else if (chatError() && !chatMessages().length) {
@@ -43,7 +43,7 @@ const SENDER_COLORS = [
         } @else {
           <ol class="space-y-3">
             @for (message of chatMessages(); track message.id) {
-              <li class="rounded-xl border border-[#E8ECE9] bg-white px-3 py-2.5 shadow-sm sm:px-4">
+              <li class="relative rounded-xl border border-[#E8ECE9] bg-white px-3 py-2.5 shadow-sm sm:px-4">
                 @if (editingMessageId() === message.id) {
                   <label class="sr-only" [for]="'edit-chat-message-' + message.id">Edit your message</label>
                   <textarea [id]="'edit-chat-message-' + message.id" [name]="'editChatMessage' + message.id" [(ngModel)]="editDraft" maxlength="500" rows="2" class="min-h-11 w-full resize-y rounded-lg border border-[#C9D1CF] px-3 py-2 text-sm text-[#173E3D] focus:border-[#0A6B6B] focus:outline-none focus:ring-4 focus:ring-[#0A6B6B]/15"></textarea>
@@ -52,7 +52,25 @@ const SENDER_COLORS = [
                     <button type="button" (click)="cancelMessageEdit()" class="min-h-9 rounded-lg px-3 text-xs font-bold text-[#53615F] hover:bg-[#F2F5F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">Cancel</button>
                   </div>
                 } @else {
-                  <div class="flex items-start justify-between gap-2">
+                  <div
+                    class="flex items-start justify-between gap-2 rounded-lg"
+                    [class.cursor-pointer]="isOwnMessage(message)"
+                    [class.focus-visible:outline-2]="isOwnMessage(message)"
+                    [class.focus-visible:outline-offset-2]="isOwnMessage(message)"
+                    [class.focus-visible:outline-[#0A6B6B]]="isOwnMessage(message)"
+                    [attr.role]="isOwnMessage(message) ? 'button' : null"
+                    [attr.tabindex]="isOwnMessage(message) ? 0 : null"
+                    [attr.aria-label]="isOwnMessage(message) ? 'Your message. Activate to show message options.' : null"
+                    [attr.aria-expanded]="isOwnMessage(message) ? activeMessageOptionsId() === message.id : null"
+                    [attr.aria-controls]="isOwnMessage(message) ? 'chat-message-options-' + message.id : null"
+                    (pointerdown)="startMessagePress(message.id, $event, isOwnMessage(message))"
+                    (pointerup)="cancelMessagePress()"
+                    (pointerleave)="cancelMessagePress()"
+                    (pointercancel)="cancelMessagePress()"
+                    (click)="onMessageClick(message.id, $event, isOwnMessage(message))"
+                    (keydown)="onMessageKeydown(message.id, $event, isOwnMessage(message))"
+                    (contextmenu)="onMessageContextMenu($event, isOwnMessage(message))"
+                  >
                     <p class="min-w-0 text-sm leading-6">
                       <span class="font-extrabold" [style.color]="senderColor(message.senderName)">{{ message.senderName }}:</span>
                       <span class="ml-1 whitespace-pre-wrap break-words text-[#173E3D]">{{ message.content }}</span>
@@ -61,7 +79,8 @@ const SENDER_COLORS = [
                   </div>
                 }
                 @if (auth.currentUser()?.id === message.senderId) {
-                  <div class="mt-2 flex flex-wrap items-center gap-2">
+                  @if (activeMessageOptionsId() === message.id || confirmDeleteMessageId() === message.id) {
+                  <div [id]="'chat-message-options-' + message.id" class="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-[#F5F8F6] px-2 py-1.5" role="group" aria-label="Message options">
                     @if (confirmDeleteMessageId() === message.id) {
                       <span class="text-xs font-semibold text-[#53615F]">Delete this message?</span>
                       <button type="button" (click)="deleteMessage(message.id)" class="min-h-9 rounded-lg bg-[#A12A35] px-3 text-xs font-bold text-white hover:bg-[#7E2029] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A12A35]">Confirm delete</button>
@@ -71,6 +90,7 @@ const SENDER_COLORS = [
                       <button type="button" (click)="requestMessageDelete(message.id)" class="min-h-9 rounded-lg px-2.5 text-xs font-bold text-[#8C2630] hover:bg-[#FCEBED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A12A35]">Delete</button>
                     }
                   </div>
+                  }
                 }
               </li>
             }
@@ -89,6 +109,7 @@ const SENDER_COLORS = [
   `,
 })
 export class ClassChatComponent implements OnInit, OnDestroy {
+  @ViewChild('messageViewport') private messageViewport?: ElementRef<HTMLDivElement>;
   protected readonly auth = inject(AuthService);
   private readonly api = inject(ClassApiService);
   private readonly document = inject(DOCUMENT);
@@ -98,6 +119,7 @@ export class ClassChatComponent implements OnInit, OnDestroy {
   protected readonly chatError = signal('');
   protected readonly connectionLabel = signal('Connecting to live chat…');
   protected readonly editingMessageId = signal<number | null>(null);
+  protected readonly activeMessageOptionsId = signal<number | null>(null);
   protected readonly confirmDeleteMessageId = signal<number | null>(null);
   protected editDraft = '';
   private readonly senderColors = computed(() => {
@@ -123,6 +145,9 @@ export class ClassChatComponent implements OnInit, OnDestroy {
   private reconnectTimer?: ReturnType<typeof setTimeout>;
   private reconnectDelay = 1000;
   private destroyed = false;
+  private longPressTimer?: ReturnType<typeof setTimeout>;
+  private lastMessagePointerType: string | null = null;
+  private scrollFrame?: number;
 
   ngOnInit(): void {
     this.loadChat();
@@ -132,6 +157,8 @@ export class ClassChatComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroyed = true;
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+    this.cancelMessagePress();
+    if (this.scrollFrame !== undefined) this.document.defaultView?.cancelAnimationFrame(this.scrollFrame);
     this.socket?.close(1000, 'Chat component closed');
   }
 
@@ -139,7 +166,10 @@ export class ClassChatComponent implements OnInit, OnDestroy {
     if (showLoading) this.chatLoading.set(true);
     this.chatError.set('');
     this.api.chat().pipe(finalize(() => this.chatLoading.set(false))).subscribe({
-      next: (response) => this.chatMessages.set(response.messages),
+      next: (response) => {
+        this.chatMessages.set(response.messages);
+        this.scrollToBottom();
+      },
       error: () => this.chatError.set('Chat could not be loaded. Check your connection and retry.'),
     });
   }
@@ -174,8 +204,74 @@ export class ClassChatComponent implements OnInit, OnDestroy {
     return this.senderColors().get(senderName) ?? SENDER_COLORS[0];
   }
 
+  protected isOwnMessage(message: ClassChatMessage): boolean {
+    return this.auth.currentUser()?.id === message.senderId;
+  }
+
+  private isNearBottom(): boolean {
+    const viewport = this.messageViewport?.nativeElement;
+    if (!viewport) return true;
+    return viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 80;
+  }
+
+  private scrollToBottom(): void {
+    const view = this.document.defaultView;
+    if (!view) return;
+    if (this.scrollFrame !== undefined) view.cancelAnimationFrame(this.scrollFrame);
+    this.scrollFrame = view.requestAnimationFrame(() => {
+      const viewport = this.messageViewport?.nativeElement;
+      if (viewport) viewport.scrollTop = viewport.scrollHeight;
+      this.scrollFrame = undefined;
+    });
+  }
+
+  protected startMessagePress(messageId: number, event: PointerEvent, isOwner: boolean): void {
+    this.lastMessagePointerType = event.pointerType;
+    if (!isOwner || event.pointerType !== 'touch') return;
+    this.cancelMessagePress();
+    this.lastMessagePointerType = 'touch';
+    this.longPressTimer = setTimeout(() => {
+      this.activeMessageOptionsId.set(messageId);
+      this.longPressTimer = undefined;
+    }, 600);
+  }
+
+  protected cancelMessagePress(): void {
+    if (this.longPressTimer) clearTimeout(this.longPressTimer);
+    this.longPressTimer = undefined;
+  }
+
+  protected onMessageClick(messageId: number, event: MouseEvent, isOwner: boolean): void {
+    const pointerType = this.lastMessagePointerType;
+    this.lastMessagePointerType = null;
+    if (!isOwner || pointerType === 'touch' || event.button !== 0) return;
+    this.toggleMessageOptions(messageId);
+  }
+
+  protected onMessageKeydown(messageId: number, event: KeyboardEvent, isOwner: boolean): void {
+    if (!isOwner) return;
+    if (event.key === 'Escape') {
+      this.activeMessageOptionsId.set(null);
+      return;
+    }
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.toggleMessageOptions(messageId);
+    }
+  }
+
+  protected onMessageContextMenu(event: MouseEvent, isOwner: boolean): void {
+    if (isOwner) event.preventDefault();
+  }
+
+  private toggleMessageOptions(messageId: number): void {
+    this.activeMessageOptionsId.update((activeId) => activeId === messageId ? null : messageId);
+    this.confirmDeleteMessageId.set(null);
+  }
+
   protected startMessageEdit(message: ClassChatMessage): void {
     this.editingMessageId.set(message.id);
+    this.activeMessageOptionsId.set(null);
     this.confirmDeleteMessageId.set(null);
     this.editDraft = message.content;
     this.chatError.set('');
@@ -194,6 +290,7 @@ export class ClassChatComponent implements OnInit, OnDestroy {
 
   protected requestMessageDelete(messageId: number): void {
     this.editingMessageId.set(null);
+    this.activeMessageOptionsId.set(null);
     this.editDraft = '';
     this.confirmDeleteMessageId.set(messageId);
   }
@@ -255,6 +352,8 @@ export class ClassChatComponent implements OnInit, OnDestroy {
       const event = JSON.parse(raw) as { type?: string; message?: ClassChatMessage | string; messageId?: number };
       if ((event.type === 'message' || event.type === 'updated') && typeof event.message === 'object' && event.message) {
         const message = event.message;
+        const followNewMessage = event.type === 'message' && this.isNearBottom();
+        let appended = false;
         this.chatMessages.update((messages) => {
           const existingIndex = messages.findIndex((existing) => existing.id === message.id);
           if (existingIndex >= 0) {
@@ -262,8 +361,11 @@ export class ClassChatComponent implements OnInit, OnDestroy {
             updated[existingIndex] = message;
             return updated;
           }
-          return event.type === 'updated' ? messages : [...messages, message].slice(-100);
+          if (event.type === 'updated') return messages;
+          appended = true;
+          return [...messages, message].slice(-100);
         });
+        if (appended && followNewMessage) this.scrollToBottom();
         if (event.type === 'updated' && this.editingMessageId() === message.id) this.cancelMessageEdit();
       } else if (event.type === 'deleted' && typeof event.messageId === 'number') {
         this.chatMessages.update((messages) => messages.filter((message) => message.id !== event.messageId));
