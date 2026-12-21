@@ -8,8 +8,16 @@ import { AuthService } from '../auth/auth.service';
 import { ClassApiService, ClassChatMessage } from './class-api.service';
 
 const SENDER_COLORS = [
-  '#0A6B6B', '#8F3D00', '#5A3E9A', '#176B38', '#9A284A',
-  '#2656A5', '#7A4E00', '#006D77', '#6F3A75', '#315B46',
+  '#A51C30', // red
+  '#A64700', // orange
+  '#735500', // gold
+  '#28613D', // green
+  '#006D68', // teal
+  '#1F5A99', // blue
+  '#5B3E9B', // purple
+  '#9B376F', // magenta
+  '#704214', // brown
+  '#475569', // slate
 ];
 
 @Component({
