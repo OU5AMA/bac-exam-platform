@@ -105,6 +105,16 @@ export const routes: Routes = [
     title: 'Grammar Exercises · Unit 5 · 9issemi',
   },
   {
+    path: '2-bac/unit/6/grammar/exercises/:exerciseId',
+    loadComponent: () => import('./pages/2bac/unit-6/phrasal-verb-activity.component').then((m) => m.Unit6PhrasalVerbActivityComponent),
+    title: 'Phrasal Verb Activity · Unit 6 · 9issemi',
+  },
+  {
+    path: '2-bac/unit/6/grammar/exercises',
+    loadComponent: () => import('./pages/2bac/unit-6/phrasal-verbs-exercises.component').then((m) => m.Unit6PhrasalVerbsExercisesComponent),
+    title: 'Phrasal Verbs Practice · Unit 6 · 9issemi',
+  },
+  {
     path: '2-bac/unit/:unitId/grammar',
     data: { grammarPage: 'lesson' },
     loadComponent: () => import('./pages/2bac/perfect-grammar.component').then((m) => m.PerfectGrammarLessonComponent),
