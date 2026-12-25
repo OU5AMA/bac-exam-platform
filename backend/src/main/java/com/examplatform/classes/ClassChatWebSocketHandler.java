@@ -82,6 +82,7 @@ public class ClassChatWebSocketHandler extends TextWebSocketHandler {
                 case "send" -> sendMessage(session, classId, userId, payload);
                 case "edit" -> editMessage(session, classId, userId, payload);
                 case "delete" -> deleteMessage(session, classId, userId, payload);
+                case "typing" -> broadcastTyping(classId, userId, payload);
                 default -> sendError(session, "That chat action is not supported.");
             }
         } catch (IllegalArgumentException | AccessDeniedException | ResourceNotFoundException exception) {
@@ -116,6 +117,17 @@ public class ClassChatWebSocketHandler extends TextWebSocketHandler {
         Long messageId = messageId(payload);
         classService.deleteChatMessage(userId, messageId);
         broadcast(classId, Map.of("type", "deleted", "messageId", messageId));
+    }
+
+    private void broadcastTyping(Long classId, Long userId, JsonNode payload) throws IOException {
+        JsonNode activeNode = payload.get("active");
+        if (activeNode == null || !activeNode.isBoolean()) return;
+        broadcast(classId, Map.of(
+                "type", "typing",
+                "userId", userId,
+                "senderName", classService.chatParticipantName(userId),
+                "active", activeNode.booleanValue()
+        ));
     }
 
     private Long messageId(JsonNode payload) {

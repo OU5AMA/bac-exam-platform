@@ -4,12 +4,11 @@ import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { ClassApiService, ClassSummary } from './class-api.service';
-import { ClassChatComponent } from './class-chat.component';
 
 @Component({
   selector: 'app-class-panel',
   standalone: true,
-  imports: [ClassChatComponent, FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink],
   template: `
     <section aria-labelledby="my-class-heading" class="mt-8">
       <div class="mb-4">
@@ -34,25 +33,6 @@ import { ClassChatComponent } from './class-chat.component';
             </div>
             <a routerLink="/leaderboard" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-[#0A6B6B] px-5 text-sm font-bold text-white transition hover:bg-[#075B5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">View class leaderboard</a>
           </div>
-          <section aria-labelledby="class-members-heading" class="mt-6 border-t border-[#E5E7E5] pt-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 id="class-members-heading" class="text-sm font-extrabold text-[#0B3B3B]">Class members</h4>
-              <p class="text-xs text-[#667575]">👑 Leader badge marks who leads the class.</p>
-            </div>
-            <ul class="mt-3 divide-y divide-[#EEF1EF]" aria-label="Class members">
-              @for (member of info.members; track member.userId) {
-                <li class="flex flex-wrap items-center justify-between gap-3 py-3">
-                  <div class="flex min-w-0 items-center gap-2">
-                    <span class="truncate text-sm font-semibold text-[#173E3D]">{{ member.displayName || '@' + member.username }}</span>
-                    @if (member.leader) {
-                      <span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFF3D6] px-2 py-1 text-xs font-bold text-[#71420C]" aria-label="Class leader">👑 Leader</span>
-                    }
-                  </div>
-                </li>
-              }
-            </ul>
-          </section>
-          <app-class-chat class="mt-6 block border-t border-[#E5E7E5] pt-5" />
         </article>
       } @else {
         <article class="rounded-2xl border border-[#D9E8E2] bg-white p-5 shadow-sm sm:p-6">

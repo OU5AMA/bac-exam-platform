@@ -102,12 +102,10 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
 
         <app-daily-challenge />
 
-        <app-class-panel />
-
         <section aria-labelledby="achievements-heading" class="mt-8">
           <div>
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#0A6B6B]">Keep building your skills</p>
-            <h2 id="achievements-heading" class="font-display mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#0B3B3B]">Your Achievements</h2>
+            <h2 id="achievements-heading" class="font-display mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#0B3B3B]">My Achievements</h2>
           </div>
           @if (earnedBadges().length > 0) {
             <ul class="mt-5 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
@@ -127,6 +125,8 @@ const BADGE_CATALOG: Record<string, BadgeDisplay> = {
             <p class="mt-4 rounded-xl border border-dashed border-[#C9D8D1] bg-white/70 p-5 text-sm leading-6 text-[#4B5B5B]" role="status">Complete exercises to earn badges!</p>
           }
         </section>
+
+        <app-class-panel />
 
         <section aria-labelledby="progress-heading" class="mt-8">
           <article class="rounded-2xl border border-[#E5E7E5] bg-white p-5 shadow-sm sm:p-7">

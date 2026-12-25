@@ -66,7 +66,7 @@ Dev:   ng serve :4200 → proxy.config.json → backend localhost:8080
 | `exam-platform-frontend/` | Editor and formatting metadata (nested despite root-level Angular app) | `.editorconfig`, `.gitignore`, `.prettierrc`, `.vscode/launch.json`, `.vscode/tasks.json`, `.vscode/extensions.json` |
 | `public/` | Static assets copied as-is into the app | `tiny_logo.png`, `tiny_logo.svg`, `favicon.ico` |
 | `public/crosswords/unit-1/` | Crossword manifest and puzzle content | `index.json`; `easy-1..7.json`, `normal-1..5.json`, `hard-1.json` |
-| `src/` | Angular app entry and environment configs | `main.ts`, `index.html`, `styles.scss`, `environments/` |
+| `src/` | Angular app entry and environment configs | `main.ts`, `index.html`, `styles.css`, `environments/` |
 | `src/app/` | Root component, providers, route graph | `app.ts`, `app.html`, `app.config.ts`, `app.routes.ts`, `app.scss`, `app.spec.ts` |
 | `src/app/auth/` | Authentication, profile identity, streak service | `auth.service.ts`, `auth.guard.ts`, `auth.interceptor.ts`, `sign-in.component.ts`, `sign-up.component.ts`, `streak.service.ts` |
 | `src/app/classes/` | Class API and dashboard panel | `class-api.service.ts`, `class-panel.component.ts` |

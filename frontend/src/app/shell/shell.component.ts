@@ -6,7 +6,7 @@ import { RouterOutlet } from '@angular/router';
   standalone: true,
   imports: [RouterOutlet],
   template: `
-    <main class="mx-auto w-full max-w-7xl px-5 py-8 text-[#4B5B5B] sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+    <main class="mx-auto w-full max-w-7xl px-4 py-7 text-[#475569] sm:px-6 sm:py-10 lg:px-10 lg:py-12">
       <router-outlet />
     </main>
   `,

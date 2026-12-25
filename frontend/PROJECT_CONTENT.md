@@ -159,7 +159,7 @@ The maintained/configuration tree is shown below. The requested generated/vendor
 │   ├── environments/environment.prod.ts
 │   ├── index.html
 │   ├── main.ts
-│   └── styles.scss
+│   └── styles.css
 ├── tsconfig.app.json
 ├── tsconfig.json
 └── tsconfig.spec.json
@@ -171,7 +171,7 @@ The maintained/configuration tree is shown below. The requested generated/vendor
 
 - **Framework:** Angular 22 standalone application, Angular CLI 22.1.7. Main bootstrap is `src/main.ts`, with providers in `src/app/app.config.ts`.
 - **Language:** TypeScript 6 (`~6.0.2`), strict-ish compiler checks configured in `tsconfig.json`, with separate app and spec configs.
-- **UI:** Angular template syntax and component SCSS; Tailwind CSS 4 via `@tailwindcss/postcss` in `.postcssrc.json`; global styles in `src/styles.scss` and auth primitives in `src/app/app.scss`. Fonts are Inter and Montserrat loaded from Google Fonts in `src/index.html`.
+- **UI:** Angular template syntax and component SCSS; Tailwind CSS 4 via `@tailwindcss/postcss` in `.postcssrc.json`; global styles in `src/styles.css` and auth primitives in `src/app/app.scss`. Fonts are Inter and Montserrat loaded from Google Fonts in `src/index.html`.
 - **Other dependencies:** RxJS 7.8, Chart.js 4.6, canvas-confetti 1.9.4. Unit tests use Vitest 4 and jsdom.
 - **Lockfile:** npm lockfile v3, 539 package entries. Direct locked versions include Angular core 22.1.5, CLI 22.1.7, TypeScript 6.0.3, Vitest 4.1.11, Tailwind 4.3.3, Chart.js 4.6.1, and canvas-confetti 1.9.4.
 - **CLI scripts:** `npm start` (`ng serve`), `npm run build` (`ng build`), `npm run watch` (development watch build), and `npm test` (`ng test`). Production is the default build configuration; build budgets warn at 500 kB initial JS and error at 1 MB, and component styles warn at 4 kB/error at 8 kB.
@@ -331,6 +331,6 @@ Tests/build were **not run** while preparing this handoff. The codebase was read
 - **Reading engine/content:** `src/app/reading/*.ts`; `src/app/reading/unit-{1..10}/*.ts`.
 - **Vocabulary crosswords:** `src/app/exercises/crossword/*.ts`; `public/crosswords/unit-1/*.json`.
 - **Dashboard/class/rewards:** `src/app/dashboard/*.ts`; `src/app/classes/*.ts`; `src/app/pages/leaderboard/leaderboard.component.ts`; `src/app/shared/{easter-egg.service.ts,loading-messages.ts,login-gate-modal.component.ts,login-gate.service.ts}`.
-- **Static/global UI:** `src/styles.scss`, `src/index.html`, `public/tiny_logo.{png,svg}`, `public/favicon.ico`.
+- **Static/global UI:** `src/styles.css`, `src/index.html`, `public/tiny_logo.{png,svg}`, `public/favicon.ico`.
 - **Build/deployment/editor config:** `package.json`, `package-lock.json`, `angular.json`, `.postcssrc.json`, `proxy.config.json`, `tsconfig*.json`, `Dockerfile`, `nginx.conf`, `.dockerignore`, and `exam-platform-frontend/` metadata.
 

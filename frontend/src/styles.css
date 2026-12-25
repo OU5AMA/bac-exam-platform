@@ -3,8 +3,8 @@
 /* You can add global styles to this file, and also import other style files */
 
 :root {
-  --navbar-bg: rgb(247 245 240 / 95%);
-  --navbar-text: #4B5B5B;
+  --navbar-bg: rgb(255 255 255 / 96%);
+  --navbar-text: #475569;
   --navbar-brand: #0B3B3B;
   --navbar-link: #0A6B6B;
   --navbar-hover: #0A6B6B;
@@ -43,9 +43,9 @@
 /* ---------- Fonts ---------- */
 body {
   font-family: 'Inter', system-ui, sans-serif;
-  background: #F7F5F0;
+  background: #F8FAFC;
   margin: 0;
-  color: #4B5B5B;
+  color: #475569;
 }
 
 /* ---------- Auth form primitives ---------- */

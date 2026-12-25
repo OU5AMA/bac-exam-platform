@@ -12,7 +12,7 @@ import { EasterEggService } from './easter-egg.service';
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
   template: `
-    <header #navbarHeader [class.-translate-y-full]="navHidden()" [attr.inert]="navHidden() ? '' : null" class="sticky top-0 z-40 border-b border-[#E5E7E5] bg-[var(--navbar-bg)] text-[var(--navbar-text)] transition-[background-color,color,transform] duration-300 ease-out motion-reduce:transition-none">
+    <header #navbarHeader [class.-translate-y-full]="navHidden()" [attr.inert]="navHidden() ? '' : null" class="sticky top-0 z-40 border-b border-[#E6ECEA] bg-[var(--navbar-bg)] text-[var(--navbar-text)] shadow-[0_2px_10px_rgba(11,59,59,0.035)] backdrop-blur-md transition-[background-color,color,transform] duration-300 ease-out motion-reduce:transition-none">
       <div class="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
         <a routerLink="/" (click)="easterEgg.registerLogoClick()" aria-label="9issemi home" class="inline-flex shrink-0 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6B6B]">
           <img src="tiny_logo.png" alt="" class="h-12 w-auto object-contain sm:h-14" />

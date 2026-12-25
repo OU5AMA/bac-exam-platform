@@ -294,6 +294,16 @@ public class ClassService {
         return new ClassChatResponse(messages);
     }
 
+    @Transactional(readOnly = true)
+    public String chatParticipantName(Long userId) {
+        User user = classMemberRepository.findByUser_Id(userId)
+                .map(ClassMember::getUser)
+                .orElseThrow(() -> new ResourceNotFoundException("Join a class to access its chat."));
+        return user.getDisplayName() == null || user.getDisplayName().isBlank()
+                ? user.getUsername()
+                : user.getDisplayName().trim();
+    }
+
     @Transactional
     public ClassChatMessageResponse sendChatMessage(Long userId, String content) {
         ClassMember membership = classMemberRepository.findByUser_Id(userId)

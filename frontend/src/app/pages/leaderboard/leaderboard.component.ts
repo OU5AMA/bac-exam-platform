@@ -85,7 +85,7 @@ import { ClassChatComponent } from '../../classes/class-chat.component';
               <ol class="divide-y divide-[#EEF1EF]">@for (member of classMembers(); track member.userId) { <li class="flex min-h-16 items-center gap-3 px-4 py-3 sm:px-6" [class.bg-[#F2F8F5]]="member.currentUser" [attr.aria-current]="member.currentUser ? 'true' : null"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E8F2F0] text-sm font-extrabold text-[#075B5B]">{{ member.rank }}</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-[#12302F]">{{ member.name }} @if (member.currentUser) { <span class="ml-1 rounded-full bg-white px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#075B5B]">You</span> }</p>@if (member.leader) { <p class="mt-1 text-xs font-semibold text-[#71420C]">👑 Class leader</p> }</div><p class="shrink-0 text-right text-sm font-extrabold tabular-nums text-[#0B3B3B]">{{ member.totalPoints }}<span class="block text-[10px] font-semibold uppercase tracking-wide text-[#667575]">points</span></p></li> }</ol>
             } @else { <p class="p-6 text-sm text-[#667575]">No student members yet.</p> }
           </section>
-          <app-class-chat class="mt-8 block" />
+          <app-class-chat class="mt-0 block" />
         }
       }
 

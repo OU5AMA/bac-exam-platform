@@ -25,7 +25,7 @@ const SENDER_COLORS = [
   standalone: true,
   imports: [DatePipe, FormsModule],
   template: `
-    <section aria-labelledby="class-chat-heading" class="rounded-2xl border border-[#E1E7E3] bg-white p-5 shadow-sm sm:p-6">
+    <section aria-labelledby="class-chat-heading" class="-mx-4 rounded-none border-0 bg-white px-4 py-3 shadow-none sm:mx-0 sm:rounded-2xl sm:border sm:border-[#E1E7E3] sm:p-5 sm:shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 id="class-chat-heading" class="font-display text-lg font-extrabold text-[#0B3B3B]">Class chat</h2>
@@ -33,7 +33,7 @@ const SENDER_COLORS = [
         </div>
         <button type="button" (click)="loadChat()" [disabled]="chatLoading()" class="min-h-10 rounded-lg px-3 text-sm font-semibold text-[#075B5B] hover:bg-[#E8F2F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:opacity-50">Refresh</button>
       </div>
-      <div #messageViewport class="mt-4 h-72 overflow-y-auto overscroll-contain rounded-xl border border-[#E5E7E5] bg-[#FAFCFB] p-3 sm:h-80" role="log" aria-label="Class chat messages" aria-live="polite" aria-relevant="additions text" tabindex="0">
+      <div #messageViewport class="mt-3 h-72 overflow-y-auto overscroll-contain rounded-2xl border border-[#E3EBE8] bg-[#F5F8F7] p-2 sm:mt-4 sm:h-80 sm:p-3" role="log" aria-label="Class chat messages" aria-live="polite" aria-relevant="additions text" tabindex="0">
         @if (chatLoading() && !chatMessages().length) {
           <p class="py-12 text-center text-sm text-[#667575]" role="status">Loading chat…</p>
         } @else if (chatError() && !chatMessages().length) {
@@ -41,9 +41,9 @@ const SENDER_COLORS = [
         } @else if (!chatMessages().length) {
           <p class="py-12 text-center text-sm text-[#667575]">No messages yet. Start the conversation.</p>
         } @else {
-          <ol class="space-y-3">
+          <ol class="space-y-2">
             @for (message of chatMessages(); track message.id) {
-              <li class="relative rounded-xl border border-[#E8ECE9] bg-white px-3 py-2.5 shadow-sm sm:px-4">
+              <li class="relative w-fit max-w-[90%] rounded-2xl border border-[#E5EAE8] bg-white px-3 py-2 shadow-sm sm:max-w-[82%] sm:px-4 sm:py-2.5" [class.ml-auto]="isOwnMessage(message)" [class.rounded-br-md]="isOwnMessage(message)" [class.border-[#B8D7D0]]="isOwnMessage(message)" [class.bg-[#E6F4F0]]="isOwnMessage(message)">
                 @if (editingMessageId() === message.id) {
                   <label class="sr-only" [for]="'edit-chat-message-' + message.id">Edit your message</label>
                   <textarea [id]="'edit-chat-message-' + message.id" [name]="'editChatMessage' + message.id" [(ngModel)]="editDraft" maxlength="500" rows="2" class="min-h-11 w-full resize-y rounded-lg border border-[#C9D1CF] px-3 py-2 text-sm text-[#173E3D] focus:border-[#0A6B6B] focus:outline-none focus:ring-4 focus:ring-[#0A6B6B]/15"></textarea>
@@ -53,7 +53,7 @@ const SENDER_COLORS = [
                   </div>
                 } @else {
                   <div
-                    class="flex items-start justify-between gap-2 rounded-lg"
+                    class="rounded-lg"
                     [class.cursor-pointer]="isOwnMessage(message)"
                     (pointerdown)="startMessagePress(message.id, $event, isOwnMessage(message))"
                     (pointerup)="cancelMessagePress()"
@@ -62,16 +62,14 @@ const SENDER_COLORS = [
                     (click)="onMessageClick(message.id, $event, isOwnMessage(message))"
                     (contextmenu)="onMessageContextMenu($event, isOwnMessage(message))"
                   >
-                    <p class="min-w-0 text-sm leading-6">
-                      <span class="font-extrabold" [style.color]="senderColor(message.senderName)">{{ message.senderName }}:</span>
-                      <span class="ml-1 whitespace-pre-wrap break-words text-[#173E3D]">{{ message.content }}</span>
-                    </p>
-                    <div class="flex shrink-0 items-center gap-1">
-                      <time class="pt-1 text-[11px] text-[#667575]" [attr.datetime]="message.createdAt">{{ message.createdAt | date:'short' }}</time>
+                    <div class="flex items-center gap-2" [class.justify-end]="isOwnMessage(message)">
+                      <span class="truncate text-[11px] font-extrabold" [style.color]="senderColor(message.senderName)">{{ message.senderName }}</span>
+                      <time class="shrink-0 text-[10px] text-[#667575]" [attr.datetime]="message.createdAt">{{ message.createdAt | date:'shortTime' }}</time>
                       @if (isOwnMessage(message)) {
-                        <button type="button" (click)="openMessageOptionsFromButton(message.id, $event)" [attr.aria-expanded]="activeMessageOptionsId() === message.id || confirmDeleteMessageId() === message.id" [attr.aria-controls]="activeMessageOptionsId() === message.id || confirmDeleteMessageId() === message.id ? 'chat-message-options-' + message.id : null" aria-label="Show message options" title="Show message options" class="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-lg font-extrabold leading-none text-[#53615F] hover:bg-[#E8F2F0] hover:text-[#075B5B] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0A6B6B]">⋯</button>
+                        <button type="button" (click)="openMessageOptionsFromButton(message.id, $event)" [attr.aria-expanded]="activeMessageOptionsId() === message.id || confirmDeleteMessageId() === message.id" [attr.aria-controls]="activeMessageOptionsId() === message.id || confirmDeleteMessageId() === message.id ? 'chat-message-options-' + message.id : null" aria-label="Show message options" title="Show message options" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-lg font-extrabold leading-none text-[#53615F] hover:bg-[#E8F2F0] hover:text-[#075B5B] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0A6B6B]">⋯</button>
                       }
                     </div>
+                    <p class="mt-0.5 whitespace-pre-wrap break-words text-sm leading-5 text-[#173E3D]" [class.text-right]="isOwnMessage(message)">{{ message.content }}</p>
                   </div>
                 }
                 @if (auth.currentUser()?.id === message.senderId) {
@@ -91,16 +89,28 @@ const SENDER_COLORS = [
               </li>
             }
           </ol>
+          @if (typingUsers().length) {
+            <div class="mt-2 flex items-center gap-2 px-1 text-xs font-medium text-[#536361]" role="status" aria-live="polite">
+              <span class="inline-flex h-7 items-center gap-1 rounded-full bg-white px-3 shadow-sm" aria-hidden="true">
+                <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0A6B6B] motion-reduce:animate-none"></span>
+                <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0A6B6B] [animation-delay:120ms] motion-reduce:animate-none"></span>
+                <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0A6B6B] [animation-delay:240ms] motion-reduce:animate-none"></span>
+              </span>
+              <span>{{ typingLabel() }}</span>
+            </div>
+          }
         }
       </div>
       @if (chatError() && chatMessages().length) { <p class="mt-2 text-sm font-semibold text-[#A61B1B]" role="status">{{ chatError() }}</p> }
-      <form class="mt-3 flex flex-col gap-2 sm:flex-row" (ngSubmit)="sendMessage()">
+      <form class="mt-3 flex items-end gap-2 rounded-2xl border border-[#D7E3DF] bg-white p-2 shadow-sm focus-within:border-[#0A6B6B] focus-within:ring-4 focus-within:ring-[#0A6B6B]/10" (ngSubmit)="sendMessage()">
         <label class="sr-only" for="class-chat-message">Write a class chat message</label>
-        <textarea id="class-chat-message" name="chatMessage" [(ngModel)]="chatDraft" (keydown.enter)="sendOnEnter($event)" maxlength="500" rows="2" required placeholder="Write a message…" aria-describedby="class-chat-keyboard-help" class="min-h-11 min-w-0 flex-1 resize-y rounded-lg border border-[#C9D1CF] bg-white px-3 py-2 text-sm text-[#173E3D] placeholder:text-[#667575] focus:border-[#0A6B6B] focus:outline-none focus:ring-4 focus:ring-[#0A6B6B]/15"></textarea>
-        <button type="submit" [disabled]="sendingMessage() || !chatDraft.trim()" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#0A6B6B] px-5 text-sm font-bold text-white hover:bg-[#075B5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-wait disabled:opacity-50">{{ sendingMessage() ? 'Sending…' : 'Send' }}</button>
+        <textarea id="class-chat-message" name="chatMessage" [(ngModel)]="chatDraft" (input)="onDraftInput()" (blur)="sendTyping(false)" (keydown.enter)="sendOnEnter($event)" maxlength="500" rows="2" required placeholder="Write a message…" aria-describedby="class-chat-keyboard-help" class="min-h-11 min-w-0 flex-1 resize-y rounded-xl border-0 bg-transparent px-2 py-2 text-sm text-[#173E3D] placeholder:text-[#667575] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A6B6B]"></textarea>
+        <button type="submit" [disabled]="sendingMessage() || !chatDraft.trim()" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[#0A6B6B] px-4 text-sm font-bold text-white hover:bg-[#075B5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B] disabled:cursor-wait disabled:opacity-50">{{ sendingMessage() ? 'Sending…' : 'Send' }}</button>
       </form>
-      <p id="class-chat-keyboard-help" class="mt-1 text-xs text-[#667575]">Press Enter to send. Press Shift+Enter for a new line.</p>
-      <p class="mt-1 text-right text-xs text-[#667575]">{{ chatDraft.length }}/500</p>
+      <div class="mt-1 flex flex-wrap items-center justify-between gap-x-3 text-[11px] leading-5 text-[#667575]">
+        <p id="class-chat-keyboard-help">Press Enter to send · Shift+Enter for a new line.</p>
+        <p class="tabular-nums">{{ chatDraft.length }}/500</p>
+      </div>
     </section>
   `,
 })
@@ -117,6 +127,7 @@ export class ClassChatComponent implements OnInit, OnDestroy {
   protected readonly editingMessageId = signal<number | null>(null);
   protected readonly activeMessageOptionsId = signal<number | null>(null);
   protected readonly confirmDeleteMessageId = signal<number | null>(null);
+  protected readonly typingUsers = signal<Array<{ id: number; name: string }>>([]);
   protected editDraft = '';
   private readonly senderColors = computed(() => {
     const names = [...new Set(this.chatMessages().map((message) => message.senderName))]
@@ -144,6 +155,9 @@ export class ClassChatComponent implements OnInit, OnDestroy {
   private longPressTimer?: ReturnType<typeof setTimeout>;
   private lastMessagePointerType: string | null = null;
   private scrollFrame?: number;
+  private typingStopTimer?: ReturnType<typeof setTimeout>;
+  private readonly typingExpiryTimers = new Map<number, ReturnType<typeof setTimeout>>();
+  private localTyping = false;
 
   ngOnInit(): void {
     this.loadChat();
@@ -151,8 +165,11 @@ export class ClassChatComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.sendTyping(false);
     this.destroyed = true;
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+    if (this.typingStopTimer) clearTimeout(this.typingStopTimer);
+    for (const timer of this.typingExpiryTimers.values()) clearTimeout(timer);
     this.cancelMessagePress();
     if (this.scrollFrame !== undefined) this.document.defaultView?.cancelAnimationFrame(this.scrollFrame);
     this.socket?.close(1000, 'Chat component closed');
@@ -173,6 +190,7 @@ export class ClassChatComponent implements OnInit, OnDestroy {
   protected sendMessage(): void {
     const content = this.chatDraft.trim();
     if (!content || this.sendingMessage()) return;
+    this.sendTyping(false);
     if (!this.socket || this.socket.readyState !== WebSocket.OPEN) {
       this.chatError.set('Chat is reconnecting. Your message is still here; try again when connected.');
       return;
@@ -194,6 +212,25 @@ export class ClassChatComponent implements OnInit, OnDestroy {
     if (keyboardEvent.shiftKey || keyboardEvent.isComposing) return;
     event.preventDefault();
     this.sendMessage();
+  }
+
+  protected onDraftInput(): void {
+    this.sendTyping(Boolean(this.chatDraft.trim()));
+    if (this.typingStopTimer) clearTimeout(this.typingStopTimer);
+    if (this.chatDraft.trim()) this.typingStopTimer = setTimeout(() => this.sendTyping(false), 1500);
+  }
+
+  protected sendTyping(active: boolean): void {
+    if (!this.socket || this.socket.readyState !== WebSocket.OPEN || this.localTyping === active) return;
+    this.localTyping = active;
+    try { this.socket.send(JSON.stringify({ type: 'typing', active })); } catch { this.localTyping = false; }
+  }
+
+  protected typingLabel(): string {
+    const names = this.typingUsers().map((user) => user.name);
+    if (names.length === 1) return `${names[0]} is typing…`;
+    if (names.length === 2) return `${names[0]} and ${names[1]} are typing…`;
+    return `${names[0]} and ${names.length - 1} others are typing…`;
   }
 
   protected senderColor(senderName: string): string {
@@ -329,6 +366,7 @@ export class ClassChatComponent implements OnInit, OnDestroy {
     socket.onmessage = (event: MessageEvent<string>) => this.handleSocketMessage(event.data);
     socket.onerror = () => this.connectionLabel.set('Live chat connection interrupted. Reconnecting…');
     socket.onclose = () => {
+      this.localTyping = false;
       if (this.destroyed) return;
       this.connectionLabel.set('Live chat disconnected. Reconnecting…');
       this.reconnectTimer = setTimeout(() => this.connect(), this.reconnectDelay);
@@ -338,9 +376,14 @@ export class ClassChatComponent implements OnInit, OnDestroy {
 
   private handleSocketMessage(raw: string): void {
     try {
-      const event = JSON.parse(raw) as { type?: string; message?: ClassChatMessage | string; messageId?: number };
+      const event = JSON.parse(raw) as { type?: string; message?: ClassChatMessage | string; messageId?: number; userId?: number; senderName?: string; active?: boolean };
+      if (event.type === 'typing' && typeof event.userId === 'number' && event.userId !== this.auth.currentUser()?.id && typeof event.senderName === 'string' && typeof event.active === 'boolean') {
+        this.updateTypingUser(event.userId, event.senderName, event.active);
+        return;
+      }
       if ((event.type === 'message' || event.type === 'updated') && typeof event.message === 'object' && event.message) {
         const message = event.message;
+        if (event.type === 'message') this.updateTypingUser(message.senderId, message.senderName, false);
         const followNewMessage = event.type === 'message' && this.isNearBottom();
         let appended = false;
         this.chatMessages.update((messages) => {
@@ -366,5 +409,20 @@ export class ClassChatComponent implements OnInit, OnDestroy {
     } catch {
       this.chatError.set('A live chat update could not be displayed.');
     }
+  }
+
+  private updateTypingUser(userId: number, name: string, active: boolean): void {
+    const existingTimer = this.typingExpiryTimers.get(userId);
+    if (existingTimer) clearTimeout(existingTimer);
+    this.typingExpiryTimers.delete(userId);
+    if (!active) {
+      this.typingUsers.update((users) => users.filter((user) => user.id !== userId));
+      return;
+    }
+    this.typingUsers.update((users) => users.some((user) => user.id === userId) ? users : [...users, { id: userId, name }]);
+    this.typingExpiryTimers.set(userId, setTimeout(() => {
+      this.typingUsers.update((users) => users.filter((user) => user.id !== userId));
+      this.typingExpiryTimers.delete(userId);
+    }, 4000));
   }
 }
