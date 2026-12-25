@@ -9,10 +9,10 @@ type GameState = 'ready' | 'playing' | 'complete';
   selector: 'app-unit-6-particle-tug-of-war',
   standalone: true,
   template: `
-    <article class="overflow-hidden rounded-2xl border border-[#DDE6E1] bg-white shadow-sm">
-      <header class="flex flex-wrap items-start justify-between gap-3 border-b border-[#EEF1EF] px-4 py-4 sm:px-6">
-        <div><p class="text-xs font-bold uppercase tracking-[.16em] text-[#0A6B6B]">45-second sprint</p><h2 class="font-display mt-1 text-xl font-extrabold text-[#0B3B3B] sm:text-2xl">Particle Tug-of-War</h2></div>
-        <button type="button" (click)="toggleMute()" [attr.aria-pressed]="muted()" [attr.aria-label]="muted() ? 'Unmute sound effects' : 'Mute sound effects'" class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#DDE6E1] px-3 text-sm font-bold text-[#173E3D] hover:bg-[#F5F8F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">{{ muted() ? '🔇 Muted' : '🔊 Sound on' }}</button>
+    <article class="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-[#E8E2D8] bg-white shadow-md">
+      <header class="flex flex-wrap items-start justify-between gap-3 border-b border-[#F0EDE7] px-4 py-4 sm:px-6">
+        <div><p class="text-xs font-bold uppercase tracking-[.16em] text-[#0A6B6B]">45-second sprint</p><h2 class="font-display mt-1 text-xl font-extrabold text-[#172321] sm:text-2xl">Particle Tug-of-War</h2></div>
+        <button type="button" (click)="toggleMute()" [attr.aria-pressed]="muted()" [attr.aria-label]="muted() ? 'Unmute sound effects' : 'Mute sound effects'" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#E5DED4] bg-white px-3 text-sm font-bold text-[#46514D] hover:bg-[#F8F6F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]">{{ muted() ? '🔇 Muted' : '🔊 Sound on' }}</button>
       </header>
 
       @if (state() === 'ready') {
@@ -29,13 +29,13 @@ type GameState = 'ready' | 'playing' | 'complete';
             <div class="rounded-xl border border-[#E4E9E6] bg-[#F8FAF9] px-4 py-2 text-center"><p class="text-[11px] font-bold uppercase tracking-wide text-[#667575]">Time left</p><p class="font-mono text-2xl font-extrabold tabular-nums" [class.text-[#A12A35]]="secondsLeft() <= 10" [class.text-[#075B5B]]="secondsLeft() > 10" role="timer" aria-label="Seconds remaining">{{ secondsLeft() }}s</p></div>
             <div class="text-right"><p class="text-xs font-bold uppercase tracking-wide text-[#667575]">Streak</p><p class="text-xl font-extrabold tabular-nums text-[#075B5B]">{{ streak() }} <span class="text-sm">×{{ multiplier() }}</span></p></div>
           </div>
-          <div class="mt-5 rounded-2xl bg-[#F1F8F6] p-5 text-center sm:p-8">
+          <div class="mt-5 rounded-3xl bg-gradient-to-br from-[#163B38] to-[#263D38] p-5 text-center text-white shadow-lg sm:p-8">
             <p class="text-xs font-bold uppercase tracking-[.16em] text-[#0A6B6B]">Complete the phrase</p>
-            <h3 id="tug-question-heading" class="font-display mt-3 text-3xl font-extrabold text-[#0B3B3B] sm:text-4xl">{{ currentPrompt().baseVerb }} <span class="text-[#F5A623]">___</span></h3>
-            <p class="mt-2 text-sm text-[#53615F]">{{ currentPrompt().contextClue }}</p>
+            <h3 id="tug-question-heading" class="font-display mt-3 text-3xl font-extrabold text-white sm:text-4xl">{{ currentPrompt().baseVerb }} <span class="text-[#F5B644]">___</span></h3>
+            <p class="mt-2 text-sm text-white/80">{{ currentPrompt().contextClue }}</p>
             <div class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5">
               @for (particle of particleOptions(); track particle) {
-                <button type="button" (click)="answer(particle)" class="min-h-12 rounded-xl border border-white bg-white px-3 py-2 text-sm font-extrabold shadow-sm hover:border-[#0A6B6B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6B6B]" [class]="particleClass(particle)">{{ particle }}</button>
+                <button type="button" (click)="answer(particle)" class="min-h-12 rounded-2xl border-2 border-white/70 bg-white px-3 py-2 text-sm font-extrabold shadow-sm hover:-translate-y-0.5 hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B644]" [class]="particleClass(particle)">{{ particle }}</button>
               }
             </div>
             @if (feedback()) { <p class="mt-4 text-sm font-bold" [class.text-[#176346]]="feedback() === 'Correct'" [class.text-[#8A4B08]]="feedback() === 'Not quite'" role="status" aria-live="polite">{{ feedback() }}@if (feedback() === 'Correct') { ×{{ lastMultiplier() }} } @else { {{ lastCorrectParticle() }} }</p> }
